@@ -14,6 +14,13 @@ const USER_GROUPS = [
 	{ id: 'users', displayname: 'users' },
 ]
 
+/** Icons of the server, all icons are served as single icon files by `lib/icons.ts` */
+const ICONS_STATE = {
+	iconUrl: '/core/img/icons/{name}.svg',
+	spriteUrl: '/core/img/icons.svg',
+	spriteIcons: [],
+}
+
 /**
  * Mock a resolved link reference
  *
@@ -122,6 +129,7 @@ export function serverElementsHtml() {
 		<div id="initial-state-container" style="display: none;">
 			<input type="hidden" id="initial-state-core-active-app" value="${toInitialStateValue('nextcloud-vue')}" />
 			<input type="hidden" id="initial-state-core-apps" value="${toInitialStateValue([{ id: 'nextcloud-vue', name: 'Nextcloud Vue' }])}" />
+			<input type="hidden" id="initial-state-core-icons" value="${toInitialStateValue(ICONS_STATE)}" />
 		</div>`
 }
 
