@@ -161,4 +161,11 @@ describe('NcReferenceWidget.vue', () => {
 		await intersect(true)
 		expect(render).toHaveBeenCalledTimes(2)
 	})
+
+	it.each([true, false])('only offers the interactive view of a reference the viewer can access: %s', (accessible) => {
+		const wrapper = mount(NcReferenceWidget, { propsData: { reference: { ...reference, accessible }, interactiveOptIn: true } })
+
+		expect(wrapper.find('.toggle-interactive--button').exists()).toBe(accessible)
+		expect(wrapper.classes('toggle-interactive')).toBe(accessible)
+	})
 })
