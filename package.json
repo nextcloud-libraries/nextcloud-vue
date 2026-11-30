@@ -137,7 +137,7 @@
     "@playwright/experimental-ct-vue": "^1.62.1",
     "@playwright/test": "^1.65.1",
     "@types/gettext-parser": "^9.0.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/webpack-env": "^1.18.8",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.4.6",
