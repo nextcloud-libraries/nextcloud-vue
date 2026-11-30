@@ -63,8 +63,8 @@ test.describe('Icon is rendered with correct color', { tag: '@visual' }, () => {
 	test.skip(({ browserName }) => browserName !== 'chromium')
 
 	// ensure screenshots look consistent
-	test.beforeEach(({ page }) => {
-		page.addStyleTag({ content: '#app-content { padding: 12px; }\n' })
+	test.beforeEach(async ({ page }) => {
+		await page.addStyleTag({ content: '#app-content { padding: 12px; }\n' })
 	})
 
 	for (const [error, saving] of [[false, false], [false, true], [true, false]]) {
