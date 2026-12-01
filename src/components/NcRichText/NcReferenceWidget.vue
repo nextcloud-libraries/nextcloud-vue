@@ -95,7 +95,7 @@ const ariaValueNow = computed(() => {
 
 // A reference the viewer can't access has nothing to interact with
 const referenceHasInteractiveView = computed(() => {
-	return hasCustomWidget.value && hasInteractiveView(props.reference.richObjectType) && props.reference.accessible
+	return hasCustomWidget.value && hasInteractiveView(props.reference.richObjectType, widgetRoot.value) && props.reference.accessible
 })
 
 const noAccess = computed(() => {
