@@ -259,6 +259,26 @@ describe('NcUploadPicker: uploading', () => {
 		vi.useRealTimers()
 	})
 
+	it('never shows the remaining time in the past', async () => {
+		vi.useFakeTimers({ now: new Date('2025-08-19T10:00:00Z') })
+		const wrapper = mountPicker()
+		uploader.status = UploaderStatus.UPLOADING
+		await uploader.emit('uploadStarted', { source: 'file.txt' })
+
+		uploader.statistics = { eta: 30, progress: 90, speed: 1024, speedReadable: '1 KB∕s' }
+		await uploader.emit('uploadProgress', { source: 'file.txt' })
+		expect(progressLabel(wrapper)).toBe('a few seconds left')
+
+		uploader.statistics = { eta: 90, progress: 90, speed: 1024, speedReadable: '1 KB∕s' }
+		await uploader.emit('uploadProgress', { source: 'file.txt' })
+		expect(progressLabel(wrapper)).toContain('in 2 minutes')
+
+		// no further progress, so the estimate passes
+		await vi.advanceTimersByTimeAsync(5 * 60_000)
+		expect(progressLabel(wrapper)).toBe('a few seconds left')
+		vi.useRealTimers()
+	})
+
 	it('shows the progress bar as failed if an upload failed', async () => {
 		const wrapper = mountPicker()
 

@@ -22,6 +22,9 @@ msgstr ""
 msgid "a few seconds ago"
 msgstr ""
 
+msgid "a few seconds left"
+msgstr ""
+
 #. TRANSLATORS: A color name for RGB(110, 166, 143)
 msgid "Acapulco"
 msgstr ""

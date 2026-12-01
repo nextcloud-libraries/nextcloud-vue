@@ -12,14 +12,15 @@ import { mdiClose, mdiPlus } from '@mdi/js'
 import { openConflictPicker } from '@nextcloud/dialogs'
 import { getUniqueName } from '@nextcloud/files'
 import { getUploader, UploaderStatus, UploadStatus } from '@nextcloud/files/upload'
+import { formatRelativeTime } from '@nextcloud/l10n'
 import { basename } from '@nextcloud/paths'
+import { useIntervalFn } from '@vueuse/core'
 import { computed, onBeforeMount, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 import NcButton from '../NcButton/NcButton.vue'
 import NcFilePicker from '../NcFilePicker/NcFilePicker.vue'
 import NcIconSvgWrapper from '../NcIconSvgWrapper/NcIconSvgWrapper.vue'
 import NcProgressBar from '../NcProgressBar/NcProgressBar.vue'
 import UploadManager from './UploadManager.vue'
-import { useFormatRelativeTime } from '../../composables/index.ts'
 import { t } from '../../l10n.ts'
 import { createElementId } from '../../utils/createElementId.ts'
 import { logger } from '../../utils/logger.ts'
@@ -192,13 +193,27 @@ function setDestination(destination: IFolder) {
 
 const etaProgress = ref(0)
 const etaSpeed = ref('')
-const etaRaw = ref<number>(Infinity)
-const etaTimeRaw = computed(() => etaRaw.value === Infinity ? Infinity : new Date(Date.now() + etaRaw.value))
-const etaTimeFormatted = useFormatRelativeTime(etaTimeRaw, { ignoreSeconds: true })
-const etaTime = computed(() => etaTimeRaw.value === Infinity ? t('Estimating …') : etaTimeFormatted.value)
+/** Point in time when the current batch is expected to finish */
+const etaEnd = ref<number>(Infinity)
+// Only tick while uploading, the remaining time is not shown otherwise
+const now = ref(Date.now())
+const { pause: pauseNow, resume: resumeNow } = useIntervalFn(() => {
+	now.value = Date.now()
+}, 1000, { immediate: false, immediateCallback: true })
+watch(isUploading, (uploading) => uploading ? resumeNow() : pauseNow(), { immediate: true })
+/**
+ * The estimate only changes with new progress, so it can pass while there is none.
+ * It must not turn into a time in the past then, and seconds are too precise for an estimate.
+ */
+const etaSoon = computed(() => etaEnd.value - now.value < 60_000)
+const etaTimeFormatted = computed(() => etaSoon.value
+	? t('a few seconds left')
+	: formatRelativeTime(etaEnd.value))
+const etaTime = computed(() => etaEnd.value === Infinity ? t('Estimating …') : etaTimeFormatted.value)
 /** Update the ETA and speed values */
 function updateEta() {
-	etaRaw.value = uploadManager.statistics.eta === Infinity ? Infinity : (uploadManager.statistics.eta * 1000)
+	const { eta } = uploadManager.statistics
+	etaEnd.value = eta === Infinity ? Infinity : Date.now() + eta * 1000
 	etaSpeed.value = uploadManager.statistics.speedReadable
 	etaProgress.value = uploadManager.statistics.progress
 }
@@ -353,7 +368,7 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 				<span v-else :title="`${etaTime} (${etaSpeed})`">
 					{{ etaTime }}
 					<!-- the speed is included in the tooltip / title so we only show it in the text content if there is enough space (not showing "a few seconds left") -->
-					<span v-if="etaSpeed && etaRaw > 31000" :class="$style.uploadPicker_progressLabelSpeed">
+					<span v-if="etaSpeed && !etaSoon" :class="$style.uploadPicker_progressLabelSpeed">
 						({{ etaSpeed }})
 					</span>
 				</span>
