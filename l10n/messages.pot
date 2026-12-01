@@ -109,7 +109,7 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-msgid "Clear completed uploads"
+msgid "Clear all"
 msgstr ""
 
 msgid "Clear search"

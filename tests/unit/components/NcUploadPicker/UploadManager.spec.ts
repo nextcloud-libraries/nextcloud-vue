@@ -114,7 +114,7 @@ function button(wrapper: VueWrapper, text: string) {
  * @param wrapper - The mounted manager
  */
 function title(wrapper: VueWrapper) {
-	return wrapper.get('[role="dialog"] > :first-child').text()
+	return wrapper.get('[role="dialog"] > :first-child > :first-child > :first-child').text()
 }
 
 /**
@@ -330,7 +330,7 @@ describe('UploadManager', () => {
 		const wrapper = mountManager({ uploading: true })
 		await nextTick()
 		expect(wrapper.text()).toContain('in 20 seconds')
-		expect(button(wrapper, 'Clear completed uploads')).toBeUndefined()
+		expect(button(wrapper, 'Clear all')).toBeUndefined()
 		await button(wrapper, 'Cancel')!.trigger('click')
 		expect(wrapper.emitted('cancel')).toHaveLength(1)
 	})
@@ -351,7 +351,7 @@ describe('UploadManager', () => {
 		await wrapper.setProps({ uploading: false })
 		expect(title(wrapper)).toBe('1 item uploaded')
 		expect(button(wrapper, 'Cancel')).toBeUndefined()
-		await button(wrapper, 'Clear completed uploads')!.trigger('click')
+		await button(wrapper, 'Clear all')!.trigger('click')
 		expect(wrapper.findAll('li')).toHaveLength(0)
 		expect(wrapper.find('button').exists()).toBe(false)
 	})

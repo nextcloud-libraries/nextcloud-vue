@@ -345,18 +345,20 @@ onUnmounted(() => {
 				:class="$style.popover"
 				role="dialog"
 				:aria-label="t('Upload manager')">
-				<div :class="$style.title">
-					{{ title }}
-				</div>
-				<div v-if="uploading || (!active && !preparing)" :class="$style.header">
-					<template v-if="uploading">
-						<span :class="$style.eta">{{ paused ? t('Paused') : eta }}</span>
-						<NcButton variant="tertiary" @click="emit('cancel')">
-							{{ t('Cancel') }}
-						</NcButton>
-					</template>
-					<NcButton v-else variant="tertiary" @click="clear">
-						{{ t('Clear completed uploads') }}
+				<div :class="$style.header">
+					<div :class="$style.heading">
+						<div :class="$style.title">
+							{{ title }}
+						</div>
+						<div v-if="uploading" :class="$style.eta">
+							{{ paused ? t('Paused') : eta }}
+						</div>
+					</div>
+					<NcButton v-if="uploading" variant="tertiary" @click="emit('cancel')">
+						{{ t('Cancel') }}
+					</NcButton>
+					<NcButton v-else-if="!active && !preparing" variant="tertiary" @click="clear">
+						{{ t('Clear all') }}
 					</NcButton>
 				</div>
 				<ul :class="$style.list">
@@ -407,20 +409,26 @@ onUnmounted(() => {
 	padding: calc(2 * var(--default-grid-baseline)) calc(4 * var(--default-grid-baseline)) calc(4 * var(--default-grid-baseline));
 }
 
-.title {
-	margin-block: calc(2 * var(--default-grid-baseline));
-	font-size: var(--default-font-size);
-	font-weight: bold;
-}
-
+/* Title with the remaining time as subline, the action button aligned with the end of the rows */
 .header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: calc(2 * var(--default-grid-baseline));
-	margin-inline: calc(-4 * var(--default-grid-baseline));
-	padding-inline: calc(4 * var(--default-grid-baseline));
-	background-color: var(--color-background-hover);
+	min-height: var(--default-clickable-area);
+	margin-block: calc(2 * var(--default-grid-baseline));
+	/* Start the title where the 20px file icons of the rows start within their clickable area */
+	padding-inline-start: calc((var(--default-clickable-area) - 20px) / 2);
+}
+
+.heading {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.title {
+	font-size: var(--default-font-size);
+	font-weight: bold;
 }
 
 .eta {
@@ -431,14 +439,14 @@ onUnmounted(() => {
 .list {
 	list-style: none;
 	padding: 0;
-	margin: calc(2 * var(--default-grid-baseline)) 0 0;
+	margin: 0;
 }
 
 .row {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: calc(2 * var(--default-grid-baseline));
+	column-gap: calc(2 * var(--default-grid-baseline));
 	min-height: var(--default-clickable-area);
 }
 
@@ -478,6 +486,8 @@ onUnmounted(() => {
 
 .failure {
 	flex: 1 0 100%;
+	/* The icons make the first line as high as the clickable area, so pull the message up to the name it belongs to */
+	margin-block: calc(-1.5 * var(--default-grid-baseline)) calc(2 * var(--default-grid-baseline));
 	/* Align the message with the name, after the icon and the gap */
 	padding-inline-start: calc(var(--default-clickable-area) + 2 * var(--default-grid-baseline));
 	color: var(--color-text-error);
