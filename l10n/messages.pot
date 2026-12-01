@@ -490,6 +490,12 @@ msgstr ""
 msgid "Rename project"
 msgstr ""
 
+msgid "Retry"
+msgstr ""
+
+msgid "Retry upload of {name}"
+msgstr ""
+
 #. TRANSLATORS: A color name for RGB(191, 103, 139)
 msgid "Rosy brown"
 msgstr ""
@@ -638,6 +644,9 @@ msgid "Unable to search the group"
 msgstr ""
 
 msgid "Undo changes"
+msgstr ""
+
+msgid "Upload failed."
 msgstr ""
 
 msgid "Upload failed. Select this file again to retry."

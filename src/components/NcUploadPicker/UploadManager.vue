@@ -6,7 +6,7 @@
 <script setup lang="ts">
 import type { IUpload } from '@nextcloud/files/upload'
 
-import { mdiAlertCircle, mdiCheckCircle, mdiChevronDown, mdiChevronUp, mdiCloseCircle, mdiFile, mdiFolder } from '@mdi/js'
+import { mdiAlertCircle, mdiCheckCircle, mdiChevronDown, mdiChevronUp, mdiCloseCircle, mdiFolder } from '@mdi/js'
 import { getUploader, UploadStatus } from '@nextcloud/files/upload'
 import { basename } from '@nextcloud/paths'
 import { computed, onMounted, onUnmounted, ref, shallowRef, triggerRef, watch } from 'vue'
@@ -16,6 +16,9 @@ import NcLoadingIcon from '../NcLoadingIcon/NcLoadingIcon.vue'
 import NcPopover from '../NcPopover/NcPopover.vue'
 import NcProgressBar from '../NcProgressBar/NcProgressBar.vue'
 import { n, t } from '../../l10n.ts'
+import { logger } from '../../utils/logger.ts'
+import { fileTypeIcon, isPreviewable } from './fileTypeIcon.ts'
+import { uploadFiles } from './uploadFiles.ts'
 
 interface IUploadRow {
 	/** Stable key of the row */
@@ -24,6 +27,10 @@ interface IUploadRow {
 	name: string
 	/** Whether the row summarizes a folder */
 	folder: boolean
+	/** The picked file of a single file row, if known */
+	file?: File
+	/** Whether failed uploads of the row can be retried */
+	retry: boolean
 	/** Effective upload status */
 	status: number
 	/** Progress in percent */
@@ -59,6 +66,25 @@ const tracked = new Set<IUpload>()
 const dismissed = new WeakSet<IUpload>()
 const keys = new WeakMap<IUpload, number>()
 let nextKey = 0
+/** The new upload of a retried upload, it takes the place of the failed one */
+const replacements = new WeakMap<IUpload, IUpload>()
+/** Uploads started by a retry, they are shown in the row of the failed upload */
+const retries = new WeakSet<IUpload>()
+/** Whether a retry is being started right now */
+let retrying = false
+
+/**
+ * The latest attempt of an upload.
+ *
+ * @param upload - The upload
+ */
+function latest(upload: IUpload): IUpload {
+	let current = upload
+	while (replacements.has(current)) {
+		current = replacements.get(current)!
+	}
+	return current
+}
 
 /**
  * Stable identity of an upload, to not re-render all rows on every update.
@@ -76,9 +102,13 @@ function keyOf(upload: IUpload): number {
  * Capture queue membership while retaining terminal results after a reset.
  */
 function synchronize() {
+	if (retrying) {
+		// the retried upload is not known yet, it must not get a row of its own
+		return
+	}
 	let added = false
 	for (const upload of uploader.queue) {
-		if (!upload.source || tracked.has(upload) || dismissed.has(upload)) {
+		if (!upload.source || tracked.has(upload) || dismissed.has(upload) || retries.has(upload)) {
 			continue
 		}
 		tracked.add(upload)
@@ -102,13 +132,22 @@ function statusOf(upload: IUpload): number {
 }
 
 /**
- * Get all uploads of a tree that do not have children, so all files and empty folders.
+ * Get the latest attempts of all uploads of a tree that do not have children, so all files and empty folders.
  *
  * @param upload - The upload
  */
 function leavesOf(upload: IUpload): IUpload[] {
 	const children = upload.children ?? []
-	return children.length > 0 ? children.flatMap(leavesOf) : [upload]
+	return children.length > 0 ? children.flatMap(leavesOf) : [latest(upload)]
+}
+
+/**
+ * The failed uploads of a tree that can be uploaded again, because their file is known.
+ *
+ * @param upload - The upload
+ */
+function retryableOf(upload: IUpload): IUpload[] {
+	return leavesOf(upload).filter((leaf) => statusOf(leaf) === UploadStatus.FAILED && uploadFiles.has(leaf))
 }
 
 /**
@@ -167,6 +206,8 @@ function createRow(upload: IUpload): IUploadRow {
 		key: keyOf(upload),
 		name: basename(upload.source) || t('Upload preparation'),
 		folder,
+		file: folder ? undefined : uploadFiles.get(leaves[0]!),
+		retry: retryableOf(upload).length > 0,
 		status: combineStatus(statuses),
 		progress: progressOf(leaves),
 		done: statuses.filter((status) => status === UploadStatus.FINISHED).length,
@@ -210,7 +251,7 @@ function rowUploadsOf(root: IUpload): IUpload[] {
 function createTreeRow(upload: IUpload, root: IUpload): IUploadRow {
 	const row = createRow(upload)
 	return upload === root && (root.children?.length ?? 0) > 0
-		? { ...row, folder: false, total: 0 }
+		? { ...row, folder: false, total: 0, retry: false }
 		: row
 }
 
@@ -302,6 +343,67 @@ function clearSucceeded() {
 	}
 }
 
+/**
+ * Upload the failed files of a row again, to the same place as before.
+ *
+ * @param upload - The upload of the row
+ */
+function retry(upload: IUpload) {
+	for (const failed of retryableOf(upload)) {
+		const file = uploadFiles.get(failed)!
+		const source = failed.source
+		let started: IUpload | undefined
+		const onStarted = (event: CustomEvent<IUpload>) => {
+			started = event.detail
+		}
+		// The new upload is announced synchronously, before any request is sent
+		uploader.addEventListener('uploadStarted', onStarted)
+		retrying = true
+		const done = uploader.upload(basename(source), file, { root: source.slice(0, source.lastIndexOf('/')) })
+		retrying = false
+		uploader.removeEventListener('uploadStarted', onStarted)
+		done.catch((error) => logger.debug('Retried upload failed', { error }))
+		if (started) {
+			uploadFiles.set(started, file)
+			retries.add(started)
+			replacements.set(failed, started)
+		}
+	}
+	synchronize()
+}
+
+/** Local object URLs of the previews, by file */
+const previews = new Map<File, string>()
+
+/**
+ * Get the URL of a local preview of a picked file.
+ *
+ * @param file - The picked file
+ */
+function previewOf(file: File): string {
+	if (!previews.has(file)) {
+		previews.set(file, URL.createObjectURL(file))
+	}
+	return previews.get(file)!
+}
+
+/**
+ * Release the previews of files that are no longer shown.
+ *
+ * @param keep - The files that are still shown
+ */
+function releasePreviews(keep: Set<File | undefined> = new Set()) {
+	for (const [file, url] of previews) {
+		if (!keep.has(file)) {
+			URL.revokeObjectURL(url)
+			previews.delete(file)
+		}
+	}
+}
+
+const visibleRows = computed(() => rows.value.slice(0, limit.value))
+watch(visibleRows, (shown) => releasePreviews(new Set(shown.map((row) => row.file))))
+
 // Once all uploads of the batch are done, successful (and cancelled) uploads clear themselves.
 // While the popover is open the results stay visible until it is closed.
 watch([settled, open, rows], () => {
@@ -321,6 +423,7 @@ onUnmounted(() => {
 	for (const event of events) {
 		uploader.removeEventListener(event, synchronize)
 	}
+	releasePreviews()
 })
 </script>
 
@@ -363,14 +466,31 @@ onUnmounted(() => {
 				</div>
 				<ul :class="$style.list">
 					<li
-						v-for="row in rows.slice(0, limit)"
+						v-for="({ upload, row }) in entries.slice(0, limit)"
 						:key="row.key"
 						:class="$style.row">
-						<NcIconSvgWrapper :class="$style.kind" :path="row.folder ? mdiFolder : mdiFile" />
+						<span :class="$style.kind">
+							<img
+								v-if="row.file && isPreviewable(row.file)"
+								:class="$style.preview"
+								:src="previewOf(row.file)"
+								alt=""
+								decoding="async"
+								loading="lazy">
+							<NcIconSvgWrapper v-else :path="row.folder ? mdiFolder : fileTypeIcon(row.name, row.file?.type)" />
+						</span>
 						<span :class="$style.name" dir="auto" :title="row.name">{{ row.name }}</span>
 						<span v-if="row.folder" :class="$style.count">
 							{{ t('{done} of {total}', { done: row.done, total: row.total }) }}
 						</span>
+						<NcButton
+							v-if="row.status === UploadStatus.FAILED && row.retry"
+							:aria-label="t('Retry upload of {name}', { name: row.name })"
+							size="small"
+							variant="tertiary"
+							@click="retry(upload)">
+							{{ t('Retry') }}
+						</NcButton>
 						<span :class="$style.status" role="img" :aria-label="statusLabel(row.status)">
 							<NcIconSvgWrapper v-if="row.status === UploadStatus.FINISHED" :class="$style.success" :path="mdiCheckCircle" />
 							<NcIconSvgWrapper v-else-if="row.status === UploadStatus.FAILED" :class="$style.error" :path="mdiAlertCircle" />
@@ -383,7 +503,7 @@ onUnmounted(() => {
 								:value="row.status === UploadStatus.UPLOADING ? row.progress : 0" />
 						</span>
 						<span v-if="row.status === UploadStatus.FAILED" :class="$style.failure">
-							{{ t('Upload failed. Select this file again to retry.') }}
+							{{ row.retry ? t('Upload failed.') : t('Upload failed. Select this file again to retry.') }}
 						</span>
 					</li>
 				</ul>
@@ -451,8 +571,20 @@ onUnmounted(() => {
 }
 
 .kind {
+	display: flex;
 	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: var(--default-clickable-area);
+	height: var(--default-clickable-area);
 	color: var(--color-text-maxcontrast);
+}
+
+.preview {
+	width: calc(var(--default-clickable-area) - var(--default-grid-baseline));
+	height: calc(var(--default-clickable-area) - var(--default-grid-baseline));
+	border-radius: var(--border-radius);
+	object-fit: cover;
 }
 
 .name {

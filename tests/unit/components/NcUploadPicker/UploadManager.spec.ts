@@ -6,11 +6,13 @@
 import type { IUpload } from '@nextcloud/files/upload'
 import type { VueWrapper } from '@vue/test-utils'
 
+import { mdiFilePdfBox } from '@mdi/js'
 import { UploadStatus } from '@nextcloud/files/upload'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import UploadManager from '../../../../src/components/NcUploadPicker/UploadManager.vue'
+import { uploadFiles } from '../../../../src/components/NcUploadPicker/uploadFiles.ts'
 
 class FakeUploader extends EventTarget {
 	queue: IUpload[] = []
@@ -375,5 +377,74 @@ describe('UploadManager', () => {
 		for (const [event, listener] of add.mock.calls) {
 			expect(remove).toHaveBeenCalledWith(event, listener)
 		}
+	})
+
+	it('shows file type icons and local previews of picked images', async () => {
+		const createObjectURL = vi.fn(() => 'blob:preview')
+		const revokeObjectURL = vi.fn()
+		vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL }))
+		const photo = file('/dest/photo.jpg')
+		uploadFiles.set(photo, new File(['image'], 'photo.jpg', { type: 'image/jpeg' }))
+		uploader.queue = batch([photo, file('/dest/report.pdf')])
+		const wrapper = mountManager({ uploading: true })
+		await nextTick()
+
+		const rows = wrapper.findAll('li')
+		expect(rows[0]!.get('img').attributes('src')).toBe('blob:preview')
+		expect(rows[1]!.find('img').exists()).toBe(false)
+		expect(rows[1]!.get('path').attributes('d')).toBe(mdiFilePdfBox)
+
+		wrapper.unmount()
+		expect(revokeObjectURL).toHaveBeenCalledWith('blob:preview')
+		vi.unstubAllGlobals()
+	})
+
+	it('retries a failed upload of a picked file in the same row', async () => {
+		const failed = file('/dest/sub/photo.jpg', UploadStatus.FAILED)
+		const picked = new File(['image'], 'photo.jpg')
+		uploadFiles.set(failed, picked)
+		uploader.queue = [failed]
+		const retried = file('/dest/sub/photo.jpg', UploadStatus.UPLOADING, 10)
+		const upload = vi.fn(() => {
+			uploader.queue.push(retried)
+			uploader.dispatchEvent(new CustomEvent('uploadStarted', { detail: retried }))
+			return new Promise<IUpload>(() => {})
+		})
+		Object.assign(uploader, { upload })
+		const wrapper = mountManager()
+		await nextTick()
+		expect(wrapper.text()).toContain('Upload failed.')
+		expect(wrapper.text()).not.toContain('Select this file again')
+
+		await button(wrapper, 'Retry')!.trigger('click')
+
+		expect(upload).toHaveBeenCalledWith('photo.jpg', picked, { root: '/dest/sub' })
+		expect(statuses(wrapper)).toEqual(['Uploading'])
+		expect(wrapper.text()).not.toContain('Upload failed')
+		expect(button(wrapper, 'Retry')).toBeUndefined()
+	})
+
+	it('retries only the failed files of a folder whose files are known', async () => {
+		const known = file('/dest/folder/a.txt', UploadStatus.FAILED)
+		uploadFiles.set(known, new File(['a'], 'a.txt'))
+		const unknown = file('/dest/folder/b.txt', UploadStatus.FAILED)
+		const upload = vi.fn(() => new Promise<IUpload>(() => {}))
+		Object.assign(uploader, { upload })
+		uploader.queue = batch([folder('/dest/folder', [known, unknown, file('/dest/folder/c.txt', UploadStatus.FINISHED, 100)])], UploadStatus.FAILED)
+		const wrapper = mountManager()
+		await nextTick()
+
+		await button(wrapper, 'Retry')!.trigger('click')
+
+		expect(upload).toHaveBeenCalledOnce()
+		expect(upload).toHaveBeenCalledWith('a.txt', expect.any(File), { root: '/dest/folder' })
+	})
+
+	it('offers no retry if the file of a failed upload is unknown', async () => {
+		uploader.queue = [file('/dest/other.txt', UploadStatus.FAILED)]
+		const wrapper = mountManager()
+		await nextTick()
+		expect(button(wrapper, 'Retry')).toBeUndefined()
+		expect(wrapper.text()).toContain('Upload failed. Select this file again to retry.')
 	})
 })

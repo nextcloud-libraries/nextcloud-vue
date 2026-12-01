@@ -15,6 +15,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import NcProgressBar from '../../../../src/components/NcProgressBar/NcProgressBar.vue'
 import NcUploadPicker from '../../../../src/components/NcUploadPicker/NcUploadPicker.vue'
+import UploadManager from '../../../../src/components/NcUploadPicker/UploadManager.vue'
+import { uploadFiles } from '../../../../src/components/NcUploadPicker/uploadFiles.ts'
 
 const openConflictPicker = vi.hoisted(() => vi.fn())
 vi.mock('@nextcloud/dialogs', () => ({ openConflictPicker }))
@@ -187,6 +189,20 @@ describe('NcUploadPicker: uploading', () => {
 		expect(files.map(({ name }) => name)).toEqual(['file.txt'])
 	})
 
+	it('remembers the picked file of every upload, for previews and retries', async () => {
+		const picked = file()
+		const fileUpload = { source: 'https://cloud/dest/file.txt', children: [] } as unknown as IUpload
+		uploader.batchUpload.mockImplementationOnce(async () => {
+			uploader.dispatchEvent(new CustomEvent('uploadStarted', { detail: { source: 'https://cloud/dest/', children: [fileUpload] } }))
+			return [fileUpload]
+		})
+		const wrapper = mountPicker()
+
+		await pickFiles(wrapper, picked)
+
+		expect(uploadFiles.get(fileUpload)).toBe(picked)
+	})
+
 	it('resets the file input after uploading', async () => {
 		const reset = vi.spyOn(HTMLFormElement.prototype, 'reset')
 		const wrapper = mountPicker()
@@ -230,6 +246,20 @@ describe('NcUploadPicker: uploading', () => {
 		expect(progress.attributes('aria-label')).toBe('Upload progress')
 		expect(progress.attributes('aria-describedby')).toBe(wrapper.get('p').attributes('id'))
 		expect(progressLabel(wrapper)).toBe('Estimating …')
+	})
+
+	it('shows the progress of an upload that was announced before it was queued', async () => {
+		const wrapper = mountPicker()
+		// e.g. a retried upload: the uploader is still idle when it announces the upload
+		await uploader.emit('uploadStarted', { source: 'file.txt' })
+		const container = () => wrapper.get('progress').element.closest<HTMLElement>('form > div')!
+		expect(container().style.display).toBe('none')
+
+		uploader.status = UploaderStatus.UPLOADING
+		await uploader.emit('uploadProgress', { source: 'file.txt' })
+
+		expect(container().style.display).toBe('')
+		expect(wrapper.getComponent(UploadManager).props('uploading')).toBe(true)
 	})
 
 	it('hides the progress when all uploads are done', async () => {

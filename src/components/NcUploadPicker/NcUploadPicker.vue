@@ -24,6 +24,7 @@ import UploadManager from './UploadManager.vue'
 import { t } from '../../l10n.ts'
 import { createElementId } from '../../utils/createElementId.ts'
 import { logger } from '../../utils/logger.ts'
+import { registerBatch } from './uploadFiles.ts'
 
 const props = withDefaults(defineProps<{
 	/**
@@ -216,6 +217,10 @@ function updateEta() {
 	etaEnd.value = eta === Infinity ? Infinity : Date.now() + eta * 1000
 	etaSpeed.value = uploadManager.statistics.speedReadable
 	etaProgress.value = uploadManager.statistics.progress
+	if (!isUploading.value) {
+		// A new upload is announced before it is queued, so the uploader is only busy once it reports progress
+		updateUploadStatus()
+	}
 }
 
 /**
@@ -236,12 +241,20 @@ function onUploadFinished(event: CustomEvent<IUpload>) {
 	emit('upload:finished', event.detail)
 }
 
+/** The files of the batch this picker is about to start */
+let pickedFiles: File[] | undefined
+
 /**
  * Handle upload started event
  *
  * @param event - The upload started event
  */
 function onUploadStarted(event: CustomEvent<IUpload>) {
+	if (pickedFiles && event.detail) {
+		// Only the picker that started the batch knows its files
+		registerBatch(event.detail, pickedFiles)
+		pickedFiles = undefined
+	}
 	isPreparing.value = false
 	updateUploadStatus()
 	emit('upload:started', event.detail)
@@ -254,6 +267,7 @@ function onUploadStarted(event: CustomEvent<IUpload>) {
  */
 async function onPick(files: File[]) {
 	isPreparing.value = true
+	pickedFiles = files
 	try {
 		await uploadManager
 			.batchUpload('', files, { callback: handleConflicts })
@@ -261,6 +275,7 @@ async function onPick(files: File[]) {
 		logger.debug('Error while uploading', { error })
 	} finally {
 		isPreparing.value = false
+		pickedFiles = undefined
 		reset()
 	}
 }
@@ -471,7 +486,7 @@ A chevron next to the progress bar opens a popover with all running and finished
 one row per picked file or folder, folders showing how many of their files are done.
 Once all uploads are done, successful and cancelled uploads are removed from the list, and the chevron disappears.
 Failed uploads stay in the list, with an alert icon on the chevron, until they are cleared in the popover.
-Failed uploads are marked, because the uploader does not provide a reason or a way to retry them – the user has to select the file again.
+Failed uploads of files picked with this component can be retried from the popover, failed uploads started elsewhere have to be selected again.
 
 Two props are required to set it up:
 
