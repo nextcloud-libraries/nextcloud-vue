@@ -8,7 +8,7 @@ import type { Folder, IFolder, INode } from '@nextcloud/files'
 import type { IUpload } from '@nextcloud/files/upload'
 import type { FilePickerItem, FilePickerItemGroup } from '../NcFilePicker/NcFilePicker.vue'
 
-import { mdiClose, mdiPlus } from '@mdi/js'
+import { mdiPlus } from '@mdi/js'
 import { openConflictPicker } from '@nextcloud/dialogs'
 import { getUniqueName } from '@nextcloud/files'
 import { getUploader, UploaderStatus, UploadStatus } from '@nextcloud/files/upload'
@@ -16,7 +16,6 @@ import { formatRelativeTime } from '@nextcloud/l10n'
 import { basename } from '@nextcloud/paths'
 import { useIntervalFn } from '@vueuse/core'
 import { computed, onBeforeMount, onUnmounted, ref, useTemplateRef, watch } from 'vue'
-import NcButton from '../NcButton/NcButton.vue'
 import NcFilePicker from '../NcFilePicker/NcFilePicker.vue'
 import NcIconSvgWrapper from '../NcIconSvgWrapper/NcIconSvgWrapper.vue'
 import NcProgressBar from '../NcProgressBar/NcProgressBar.vue'
@@ -397,18 +396,6 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 			:preparing="isPreparing"
 			:uploading="isUploading"
 			@cancel="onCancel" />
-
-		<!-- Cancel upload button -->
-		<NcButton
-			v-if="isUploading && !isOnlyAssembling"
-			:class="$style.uploadPicker_cancelButton"
-			:aria-label="t('Cancel uploads')"
-			variant="tertiary"
-			@click="onCancel">
-			<template #icon>
-				<NcIconSvgWrapper :path="mdiClose" />
-			</template>
-		</NcButton>
 	</NcFilePicker>
 </template>
 
@@ -481,9 +468,9 @@ To use the `NcUploadPicker` component, you need to install the following package
 
 The upload picker lets users pick files – or whole directories – from their device and uploads them
 to a folder on the Nextcloud server, using the shared uploader of `@nextcloud/files/upload`.
-While uploading it shows the progress, the estimated remaining time and a button to cancel all queued uploads.
-A chevron next to the progress bar opens a popover with all running and finished uploads:
-one row per picked file or folder, folders showing how many of their files are done.
+While uploading it shows the progress and the estimated remaining time.
+A chevron next to the progress bar opens a popover with all running and finished uploads, where they can also be cancelled:
+one row per picked file or folder with a preview or file type icon, folders showing how many of their files are done.
 Once all uploads are done, successful and cancelled uploads are removed from the list, and the chevron disappears.
 Failed uploads stay in the list, with an alert icon on the chevron, until they are cleared in the popover.
 Failed uploads of files picked with this component can be retried from the popover, failed uploads started elsewhere have to be selected again.

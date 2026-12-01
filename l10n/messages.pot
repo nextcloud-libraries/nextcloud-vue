@@ -97,9 +97,6 @@ msgstr ""
 msgid "Cancel changes"
 msgstr ""
 
-msgid "Cancel uploads"
-msgstr ""
-
 msgid "Cancelled"
 msgstr ""
 

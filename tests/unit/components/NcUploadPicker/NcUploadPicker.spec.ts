@@ -110,7 +110,6 @@ describe('NcUploadPicker: rendering', () => {
 		const wrapper = mountPicker()
 
 		expect(wrapper.get('progress').isVisible()).toBe(false)
-		expect(wrapper.find('button[aria-label="Cancel uploads"]').exists()).toBe(false)
 	})
 })
 
@@ -233,7 +232,7 @@ describe('NcUploadPicker: uploading', () => {
 		expect(reset).toHaveBeenCalledOnce()
 	})
 
-	it('shows the progress and the cancel button while uploading', async () => {
+	it('shows the progress while uploading', async () => {
 		const wrapper = mountPicker()
 
 		uploader.status = UploaderStatus.UPLOADING
@@ -241,7 +240,8 @@ describe('NcUploadPicker: uploading', () => {
 
 		const progress = wrapper.get('progress')
 		expect(progress.isVisible()).toBe(true)
-		expect(wrapper.get('button[aria-label="Cancel uploads"]').isVisible()).toBe(true)
+		// cancelling is only offered in the upload manager, the inline button was too easy to hit by accident
+		expect(wrapper.find('button[aria-label="Cancel uploads"]').exists()).toBe(false)
 		// the progress bar is labelled and described by the remaining time
 		expect(progress.attributes('aria-label')).toBe('Upload progress')
 		expect(progress.attributes('aria-describedby')).toBe(wrapper.get('p').attributes('id'))
@@ -271,7 +271,6 @@ describe('NcUploadPicker: uploading', () => {
 		await uploader.emit('finished')
 
 		expect(wrapper.get('progress').isVisible()).toBe(false)
-		expect(wrapper.find('button[aria-label="Cancel uploads"]').exists()).toBe(false)
 	})
 
 	it('shows the remaining time and the upload speed', async () => {
@@ -320,7 +319,7 @@ describe('NcUploadPicker: uploading', () => {
 		expect(wrapper.getComponent(NcProgressBar).props('error')).toBe(true)
 	})
 
-	it('shows the assembling state and hides the cancel button', async () => {
+	it('shows the assembling state', async () => {
 		const wrapper = mountPicker()
 
 		uploader.status = UploaderStatus.UPLOADING
@@ -331,7 +330,6 @@ describe('NcUploadPicker: uploading', () => {
 		await uploader.emit('uploadFinished', { source: 'file.txt', status: UploadStatus.FINISHED })
 
 		expect(progressLabel(wrapper)).toBe('assembling')
-		expect(wrapper.find('button[aria-label="Cancel uploads"]').exists()).toBe(false)
 	})
 
 	it('cancels all uploads', async () => {
@@ -339,7 +337,8 @@ describe('NcUploadPicker: uploading', () => {
 		uploader.status = UploaderStatus.UPLOADING
 		await uploader.emit('uploadStarted', { source: 'file.txt' })
 
-		await wrapper.get('button[aria-label="Cancel uploads"]').trigger('click')
+		wrapper.getComponent(UploadManager).vm.$emit('cancel')
+		await nextTick()
 
 		expect(uploader.reset).toHaveBeenCalledOnce()
 	})
@@ -398,8 +397,8 @@ describe('NcUploadPicker: uploading', () => {
 		expect(wrapper.get('progress').isVisible()).toBe(true)
 		expect(wrapper.get('progress').attributes('value')).toBe('0')
 		expect(progressLabel(wrapper)).toBe('paused')
-		// the queued uploads can still be cancelled
-		expect(wrapper.get('button[aria-label="Cancel uploads"]').isVisible()).toBe(true)
+		// the queued uploads can still be cancelled in the upload manager
+		expect(wrapper.getComponent(UploadManager).props('uploading')).toBe(true)
 	})
 
 	it('hides the progress when the queue is reset', async () => {
@@ -414,7 +413,6 @@ describe('NcUploadPicker: uploading', () => {
 		await uploader.emit('reset')
 
 		expect(wrapper.get('progress').isVisible()).toBe(false)
-		expect(wrapper.find('button[aria-label="Cancel uploads"]').exists()).toBe(false)
 	})
 })
 
