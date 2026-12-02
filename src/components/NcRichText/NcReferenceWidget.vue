@@ -63,6 +63,7 @@ import { RouterLink } from 'vue-router'
 import NcButton from '../../components/NcButton/index.js'
 import { t } from '../../l10n.js'
 import { createElementId } from '../../utils/createElementId.ts'
+import { logger } from '../../utils/logger.ts'
 import { destroyWidget, hasFullWidth, hasInteractiveView, isResizable, isWidgetRegistered, renderWidget } from './../../functions/reference/widgets.ts'
 import { getRoute } from './autolink.js'
 
@@ -124,7 +125,7 @@ export default {
 	data() {
 		return {
 			showInteractive: false,
-			rendered: false,
+			renderedWidget: null,
 			idleTimeout: null,
 			isResizing: false,
 			resizedHeight: null,
@@ -238,7 +239,7 @@ export default {
 					this.idleTimeout = null
 				}
 
-				if (!this.rendered) {
+				if (!this.renderedWidget) {
 					this.renderWidget()
 				}
 			},
@@ -273,26 +274,51 @@ export default {
 				return
 			}
 
+			this.destroyWidget()
 			this.$refs.customWidgetContent.innerHTML = ''
 
 			// create a separate element so we can rerender on the ref again
-			const widget = document.createElement('div')
-			widget.style = 'width: 100%;'
-			this.$refs.customWidgetContent.appendChild(widget)
-			this.$nextTick(() => {
-				// Waiting for the ref to become available
-				renderWidget(widget, {
-					...this.reference,
-					interactive: this.isInteractive,
-				})
-				this.rendered = true
+			const element = document.createElement('div')
+			element.style.width = '100%'
+			this.$refs.customWidgetContent.appendChild(element)
+
+			const result = renderWidget(element, {
+				...this.reference,
+				interactive: this.isInteractive,
 			})
+			const widget = {
+				id: this.reference.richObjectType,
+				element,
+				rendering: result instanceof Promise ? result : null,
+			}
+			widget.rendering?.finally(() => {
+				widget.rendering = null
+			})
+			this.renderedWidget = widget
 		},
 
+		/**
+		 * Destroy the reference widget, once it is rendered
+		 */
 		destroyWidget() {
-			if (this.rendered) {
-				destroyWidget(this.reference.richObjectType, this.$el)
-				this.rendered = false
+			if (!this.renderedWidget) {
+				return
+			}
+
+			const { id, element, rendering } = this.renderedWidget
+			this.renderedWidget = null
+			const destroy = () => {
+				try {
+					destroyWidget(id, element)
+				} catch (error) {
+					logger.error(`Could not destroy the widget for rich object type ${id}`, { error })
+				}
+			}
+
+			if (rendering) {
+				rendering.then(destroy, destroy)
+			} else {
+				destroy()
 			}
 		},
 
