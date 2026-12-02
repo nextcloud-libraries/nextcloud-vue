@@ -5,6 +5,19 @@
 
 # Changelog
 
+## [v8.42.1](https://github.com/nextcloud-libraries/nextcloud-vue/tree/v8.42.1) (2026-12-02)
+[Full Changelog](https://github.com/nextcloud-libraries/nextcloud-vue/compare/v8.42.0...v8.42.1)
+
+### 🐛 Fixed bugs
+* [stable8] fix(NcAppSettingsDialog): Polish dialog navigation and close button [\#8593](https://github.com/nextcloud-libraries/nextcloud-vue/pull/8593) \([nfebe](https://github.com/nfebe)\)
+* [stable8] fix(NcProgressBar): properly assign attributes [\#8860](https://github.com/nextcloud-libraries/nextcloud-vue/pull/8860)
+* [stable8] fix(NcContent): align styles with v9 branch [\#9115](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9115) \([Antreesy](https://github.com/Antreesy)\)
+* [stable8] fix(NcReferenceWidget): destroy the element a widget was rendered into [\#9264](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9264)
+
+### Other Changes
+* Updated dependencies
+* Updated translations
+
 ## [v8.42.0](https://github.com/nextcloud-libraries/nextcloud-vue/tree/v8.42.0) (2026-10-22)
 [Full Changelog](https://github.com/nextcloud-libraries/nextcloud-vue/compare/v8.41.0...v8.42.0)
 
