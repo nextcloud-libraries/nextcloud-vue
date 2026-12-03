@@ -4,6 +4,8 @@
 -->
 
 <script setup lang="ts">
+import { getLinkText } from './helpers.ts'
+
 const { href, decorateExternal = false } = defineProps<{
 	/** Link attribute to render */
 	href: string
@@ -21,7 +23,7 @@ const { href, decorateExternal = false } = defineProps<{
 			[$style.externalLink_decorated]: decorateExternal,
 		}]">
 		<slot name="default">
-			{{ href }}
+			{{ getLinkText(href) }}
 		</slot>
 	</a>
 </template>

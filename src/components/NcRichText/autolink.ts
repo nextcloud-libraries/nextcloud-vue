@@ -11,7 +11,7 @@ import { u } from 'unist-builder'
 import { SKIP, visitParents } from 'unist-util-visit-parents'
 import NcRichTextExternalLink from './NcRichTextExternalLink.vue'
 import { logger } from '../../utils/logger.ts'
-import { URL_PATTERN_AUTOLINK } from './helpers.js'
+import { getLinkText, URL_PATTERN_AUTOLINK } from './helpers.js'
 
 /**
  * Remark plugin to autolink URLs in text nodes.
@@ -55,6 +55,20 @@ export function remarkAutolink({ autolink, useMarkdown, useExtendedMarkdown }) {
 
 			parent!.children.splice(index, 1, ...parsedNodes)
 			return [SKIP, index + parsedNodes.length]
+		})
+	}
+}
+
+/**
+ * Remark plugin to shorten the text of links that show their own URL.
+ */
+export function remarkLinkText() {
+	return function(tree) {
+		visitParents(tree, (node) => node.type === 'link', (node) => {
+			const [child] = node.children
+			if (node.children.length === 1 && child.type === 'text' && child.value === node.url) {
+				child.value = getLinkText(child.value)
+			}
 		})
 	}
 }

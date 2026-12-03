@@ -322,7 +322,7 @@ import NcReferenceList from './NcReferenceList.vue'
 import NcRichTextCopyButton from './NcRichTextCopyButton.vue'
 import NcRichTextExternalLink from './NcRichTextExternalLink.vue'
 import { createElementId } from '../../utils/createElementId.ts'
-import { getRoute, parseUrl, remarkAutolink } from './autolink.ts'
+import { getRoute, parseUrl, remarkAutolink, remarkLinkText } from './autolink.ts'
 import { remarkPlaceholder } from './remarkPlaceholder.ts'
 import { remarkStripCode } from './remarkStripCode.ts'
 import { remarkUnescape } from './remarkUnescape.js'
@@ -486,6 +486,7 @@ export default {
 				.use(remarkUnescape)
 				.use(this.useExtendedMarkdown ? remarkGfm : undefined)
 				.use(breaks)
+				.use(remarkLinkText)
 				.use(remarkUnlinkProtocols, { except: LINK_PROTOCOLS })
 				.use(remark2rehype, {
 					handlers: {
