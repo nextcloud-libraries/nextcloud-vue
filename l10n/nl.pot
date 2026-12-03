@@ -5,10 +5,12 @@
 # Ik Jij, 2026
 # Marc Elvery, 2026
 # Rutger Kramer, 2026
+# Sebastiaan Veld <sebastiaan.veld@virtfields.nl>, 2026
+# Bram Stoelinga, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Rutger Kramer, 2026\n"
+"Last-Translator: Bram Stoelinga, 2026\n"
 "Language-Team: Dutch (https://app.transifex.com/nextcloud/teams/64236/nl/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: nl\n"
@@ -53,6 +55,11 @@ msgid "Anything shared with the same group of people will show up here"
 msgstr ""
 "Alles dat gedeeld is met dezelfde groep mensen zal hier getoond worden"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "samenvoegen"
+
 msgid "Avatar of {displayName}"
 msgstr "Avatar van {displayName}"
 
@@ -92,6 +99,9 @@ msgstr "Annuleren"
 msgid "Cancel changes"
 msgstr "Wijzigingen annuleren"
 
+msgid "Cancel uploads"
+msgstr "Uploaden annuleren"
+
 msgid "Change name"
 msgstr "Naam wijzigen"
 
@@ -130,6 +140,9 @@ msgstr "Menu inklappen"
 
 msgid "Color picker"
 msgstr "Kleurkiezer"
+
+msgid "Completed"
+msgstr "Voltooid"
 
 msgid "Confirm changes"
 msgstr "Wijzigingen bevestigen"
@@ -182,8 +195,16 @@ msgstr "Selectie {option} opheffen"
 msgid "do not disturb"
 msgstr "niet storen"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "{label} bewerken"
+
 msgid "Edit item"
 msgstr "Item bewerken"
+
+msgid "Edit profile"
+msgstr "Profiel bewerken"
 
 msgid "Emoji picker"
 msgstr "Emoji-kiezer"
@@ -208,6 +229,9 @@ msgstr ""
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Schatten …"
 
 msgid "External documentation"
 msgstr "Externe documentatie"
@@ -258,6 +282,9 @@ msgstr "Minuten vermeerderen"
 msgid "Increment seconds"
 msgstr "Seconden vermeerderen"
 
+msgid "Invalid date"
+msgstr "Ongeldige datum"
+
 msgid "invisible"
 msgstr "Onzichtbaar"
 
@@ -276,6 +303,15 @@ msgstr "Meer \"{options}\" laden"
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Laden …"
+
+msgid "Loading actions"
+msgstr "Acties laden"
+
+msgid "Loading profile"
+msgstr "Profiel laden"
+
+msgid "Local time: {time}"
+msgstr "Lokale tijd: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -309,6 +345,9 @@ msgstr "Meer opties"
 
 msgid "Neutral skin color"
 msgstr "Neutrale huidskleur"
+
+msgid "New"
+msgstr "Nieuw"
 
 msgid "Next"
 msgstr "Volgende"
@@ -389,6 +428,10 @@ msgstr "Wachtwoord is veilig"
 msgid "Pause slideshow"
 msgstr "Diavoorstelling pauzeren"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "gepauzeerd"
+
 msgid "People & Body"
 msgstr "Mensen & Lichaam"
 
@@ -418,6 +461,9 @@ msgstr "Vorige maand"
 
 msgid "Previous year"
 msgstr "Vorig jaar"
+
+msgid "Profile of {user}"
+msgstr "Profiel van {user}"
 
 msgid "Provider icon"
 msgstr "Provider-pictogram"
@@ -498,6 +544,9 @@ msgstr "Selecteer jaar"
 msgid "Selected"
 msgstr "Geselecteerd"
 
+msgid "Send message"
+msgstr "Bericht sturen"
+
 msgid "Settings"
 msgstr "Instellingen"
 
@@ -527,17 +576,23 @@ msgid "Smart Picker"
 msgstr "Slimme Kiezer"
 
 msgid "Smileys & Emotion"
-msgstr "Smileys & Emotie"
+msgstr "Smileys & Emoties"
 
 #. TRANSLATORS: Space key on keyboard
 msgid "Space"
 msgstr "Space"
+
+msgid "Start call"
+msgstr "Oproep starten"
 
 msgid "Start slideshow"
 msgstr "Diavoorstelling starten"
 
 msgid "Start typing to search"
 msgstr "Start met typen om te zoeken"
+
+msgid "Steps"
+msgstr "Stappen"
 
 msgid "Submit"
 msgstr "Indienen"
@@ -585,11 +640,20 @@ msgstr "Upload bestanden"
 msgid "Upload folder"
 msgstr "Upload mappen"
 
+msgid "Upload from device"
+msgstr "Uploaden vanaf apparaat"
+
+msgid "Upload progress"
+msgstr "Uploadvoortgang"
+
 msgid "Uploading …"
 msgstr "Bezig met uploaden ..."
 
 msgid "User status: {status}"
 msgstr "Gebruikersstatus: {status}"
+
+msgid "View profile"
+msgstr "Profiel bekijken"
 
 msgid "View team"
 msgstr "Team bekijken"
