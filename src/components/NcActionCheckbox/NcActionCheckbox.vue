@@ -17,8 +17,8 @@ This component is made to be used inside of the [NcActions](#NcActions) componen
 </docs>
 
 <template>
-	<li class="action" :class="{ 'action--disabled': disabled }" :role="isInSemanticMenu && 'presentation'">
-		<label class="action-checkbox" :role="isInSemanticMenu && 'menuitemcheckbox'" :aria-checked="isInSemanticMenu && model.toString()">
+	<li class="action" :class="{ 'action--disabled': disabled }" :role="isInSemanticMenu ? 'presentation' : undefined">
+		<label class="action-checkbox" :role="isInSemanticMenu ? 'menuitemcheckbox' : undefined" :aria-checked="isInSemanticMenu ? model.toString() : undefined">
 			<span class="action-checkbox__icon">
 				<input
 					:id
