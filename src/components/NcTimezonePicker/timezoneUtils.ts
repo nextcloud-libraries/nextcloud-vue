@@ -24,7 +24,7 @@ function formatTimezoneId(timezoneId: string) {
  * excluding Etc/* administrative zones not used by users (see: https://en.wikipedia.org/wiki/Tz_database#Areas)
  */
 export function getTimezones() {
-	return Intl.supportedValuesOf('timeZone')
+	return [...new Set(['UTC', ...Intl.supportedValuesOf('timeZone')])]
 		.filter((tz) => !tz.startsWith('Etc/'))
 		.map((timezoneId) => ({
 			timezoneId,
