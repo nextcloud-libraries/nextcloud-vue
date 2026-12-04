@@ -44,8 +44,8 @@ So that only one of each name set can be selected at the same time.
 </docs>
 
 <template>
-	<li class="action" :class="{ 'action--disabled': disabled }" :role="isInSemanticMenu && 'presentation'">
-		<label class="action-radio" :role="isInSemanticMenu && 'menuitemradio'" :aria-checked="isInSemanticMenu && checked.toString()">
+	<li class="action" :class="{ 'action--disabled': disabled }" :role="isInSemanticMenu ? 'presentation' : undefined">
+		<label class="action-radio" :role="isInSemanticMenu ? 'menuitemradio' : undefined" :aria-checked="isInSemanticMenu ? checked.toString() : undefined">
 			<span class="action-radio__icon">
 				<input
 					:id
