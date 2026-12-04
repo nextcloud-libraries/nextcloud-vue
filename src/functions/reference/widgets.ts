@@ -28,9 +28,16 @@ export interface ReferenceWidgetRenderProperties extends ReferenceWidgetObject {
 type ReferenceWidgetRenderCallback = (el: HTMLElement, properties: ReferenceWidgetRenderProperties) => void
 type ReferenceWidgetDestroyCallback = (el: HTMLElement) => void
 
+/**
+ * Whether a widget has an interactive view, either always or for the place a
+ * given widget is rendered in. The element is the widget's root, which is in
+ * the document, or null before the widget is mounted.
+ */
+export type ReferenceWidgetInteractiveView = boolean | ((el: HTMLElement | null) => boolean)
+
 export interface ReferenceWidgetProps {
 	id: string
-	hasInteractiveView: boolean
+	hasInteractiveView: ReferenceWidgetInteractiveView
 	fullWidth: boolean
 	isResizable: boolean
 	callback: ReferenceWidgetRenderCallback
@@ -49,7 +56,9 @@ window._registerWidget ??= (id: string, callback: ReferenceWidgetRenderCallback,
  * @param callback - Render callback, returns a promise that settles once the widget is rendered if it is rendered asynchronously
  * @param onDestroy - Cleanup callback
  * @param props - Widget props (all optional)
- * @param props.hasInteractiveView - Whether the widget exposes an interactive view (default: true)
+ * @param props.hasInteractiveView - Whether the widget exposes an interactive view (default: true).
+ *        A callback is asked for every widget, so that a widget that cannot be interactive
+ *        everywhere - inside itself, or on a page that already shows it - can say so.
  * @param props.fullWidth - Whether the widget renders at full container width (default: false)
  * @param props.isResizable - Whether the user can drag-resize the widget height (default: false)
  */
@@ -131,9 +140,12 @@ export function isWidgetRegistered(id: string): boolean {
  * Check if the given widget has an interactive view.
  *
  * @param id - Id of the widget
+ * @param el - Root element of the widget, for a widget that decides per element
  */
-export function hasInteractiveView(id: string): boolean {
-	return !!window._vue_richtext_widgets[id]?.hasInteractiveView
+export function hasInteractiveView(id: string, el: HTMLElement | null = null): boolean {
+	const value = window._vue_richtext_widgets[id]?.hasInteractiveView
+
+	return typeof value === 'function' ? !!value(el) : !!value
 }
 
 /**

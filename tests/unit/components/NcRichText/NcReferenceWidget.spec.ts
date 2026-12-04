@@ -140,6 +140,26 @@ describe('NcReferenceWidget.vue', () => {
 		expect(log).toHaveBeenCalledTimes(1)
 	})
 
+	it.each([
+		['offers', 'interactive-here', true],
+		['does not offer', 'no-interactive-here', false],
+	])('%s the interactive view a widget says it has for the place it is rendered in', async (_, className, offered) => {
+		const interactiveView = vi.fn((el: HTMLElement | null) => !el?.closest('.no-interactive-here'))
+		window._vue_richtext_widgets = {}
+		registerWidget('test_widget', render, destroy, { hasInteractiveView: interactiveView })
+		const host = document.createElement('div')
+		host.className = className
+		document.body.appendChild(host)
+		onTestFinished(() => host.remove())
+
+		const wrapper = mount(NcReferenceWidget, { props: { reference, interactiveOptIn: true }, attachTo: host })
+		await flushPromises()
+		await intersect(true)
+
+		expect(interactiveView).toHaveBeenCalledWith(wrapper.element)
+		expect(wrapper.find('button').exists()).toBe(offered)
+	})
+
 	it('renders a widget again that was destroyed while it was out of the viewport', async () => {
 		vi.useFakeTimers()
 		onTestFinished(() => {
