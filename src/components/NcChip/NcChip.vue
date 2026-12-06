@@ -199,7 +199,7 @@ const props = withDefaults(defineProps<{
 	 * Set the chips design variant-
 	 *
 	 * This sets the background style of the chip, similar to NcButton's `variant`.
-	 * The `info` variant is available since 9.15.0.
+	 * The `info` variant is available since 9.16.0.
 	 *
 	 * @default 'secondary'
 	 * @since 8.23.0
@@ -210,7 +210,7 @@ const props = withDefaults(defineProps<{
 	 * The size of the chip. A small chip fits inline in a line of text or a table cell.
 	 *
 	 * @default 'normal'
-	 * @since 9.15.0
+	 * @since 9.16.0
 	 */
 	size?: 'small' | 'normal'
 }>(), {
