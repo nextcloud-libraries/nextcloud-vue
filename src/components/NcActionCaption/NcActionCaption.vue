@@ -15,7 +15,7 @@ This component is made to be used inside of the [NcActions](#NcActions) componen
 </docs>
 
 <template>
-	<li class="app-navigation-caption" :role="isInSemanticMenu && 'presentation'">
+	<li class="app-navigation-caption" :role="isInSemanticMenu ? 'presentation' : undefined">
 		{{ name }}
 	</li>
 </template>

@@ -4,12 +4,12 @@
 -->
 
 <template>
-	<li class="action" :role="isInSemanticMenu && 'presentation'">
+	<li class="action" :role="isInSemanticMenu ? 'presentation' : undefined">
 		<RouterLink
 			:aria-label
 			class="action-router focusable"
 			rel="nofollow noreferrer noopener"
-			:role="isInSemanticMenu && 'menuitem'"
+			:role="isInSemanticMenu ? 'menuitem' : undefined"
 			:title
 			:to
 			@click="onClick">

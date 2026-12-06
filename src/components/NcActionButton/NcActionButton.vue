@@ -328,7 +328,7 @@ export default {
 </docs>
 
 <template>
-	<li class="action" :class="{ 'action--disabled': disabled }" :role="isInSemanticMenu && 'presentation'">
+	<li class="action" :class="{ 'action--disabled': disabled }" :role="isInSemanticMenu ? 'presentation' : undefined">
 		<button
 			:aria-label="ariaLabel"
 			class="action-button button-vue"
