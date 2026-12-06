@@ -788,6 +788,12 @@ export default {
 		 * @param {Event} event the input event
 		 */
 		onInput(event) {
+			// Pasted text must not open the autocompletion (e.g. pasting a path starting with `/`).
+			// Tribute.js listens to the same `input` event later, so stop it here.
+			if (event.inputType === 'insertFromPaste' && !this.tribute?.isActive) {
+				event.stopImmediatePropagation()
+			}
+
 			this.updateValue(event.target.innerHTML)
 		},
 
