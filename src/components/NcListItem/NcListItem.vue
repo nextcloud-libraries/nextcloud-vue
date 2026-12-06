@@ -738,7 +738,8 @@ export default {
 
 		menuOpen(newValue) {
 			// A click outside both the menu and the root element hides the actions again
-			if (!newValue && !this.hovered) {
+			const focusReturned = this.$refs['list-item']?.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
+			if (!newValue && !this.hovered && !focusReturned) {
 				this.displayActionsOnHoverFocus = false
 			}
 		},
