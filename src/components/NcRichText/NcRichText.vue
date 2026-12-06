@@ -333,6 +333,11 @@ import { remarkUnescape } from './remarkUnescape.js'
 const LINK_PROTOCOLS = ['http', 'https', 'mailto', 'tel']
 
 /**
+ * CommonMark autolinks in angle brackets: `<scheme:path>` or `<user@example.com>`
+ */
+const AUTOLINK_IN_BRACKETS_REGEX = /^<(?:[a-z][a-z0-9+.-]{1,31}:[^\s<>]*|[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*)>$/i
+
+/**
  * Heavy libraries should be loaded on demand to reduce component size
  */
 const rehypeHighlight = ref(null)
@@ -509,7 +514,8 @@ export default {
 				})
 				.processSync(this.text
 					// escape special symbol "<" to not treat text as HTML
-					.replace(/<[^>]+>/g, (match) => match.replace(/</g, '&lt;'))
+					// but keep CommonMark autolinks like <https://example.com> or <user@example.com>
+					.replace(/<[^>]+>/g, (match) => AUTOLINK_IN_BRACKETS_REGEX.test(match) ? match : match.replace(/</g, '&lt;'))
 					// unescape special symbol ">" to parse blockquotes
 					.replace(/&gt;/gmi, '>'))
 				.result

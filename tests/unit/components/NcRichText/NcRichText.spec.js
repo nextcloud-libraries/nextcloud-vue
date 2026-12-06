@@ -276,4 +276,26 @@ describe('Foo', () => {
 		expect(wrapper.findComponent(NcReferenceList).props('text').trim()).toMatch(/Inline\s.*Plain https:\/\/example.com\/a_b/)
 		expect(axios.get).toHaveBeenCalledWith(expect.stringContaining(encodeURIComponent(testUrl)))
 	})
+
+	it.each([
+		['<https://example.com>', 'https://example.com', 'https://example.com'],
+		['<mailto:user@example.com>', 'mailto:user@example.com', 'mailto:user@example.com'],
+		['<user@example.com>', 'user@example.com', 'mailto:user@example.com'],
+	])('renders the autolink %s as a link', (text, linkText, href) => {
+		for (const props of [{ useMarkdown: true }, { useExtendedMarkdown: true }]) {
+			const wrapper = mount(NcRichText, { props: { text, ...props } })
+			const link = wrapper.find('a')
+			expect(link.exists()).toBe(true)
+			expect(link.attributes('href')).toBe(href)
+			expect(link.text()).toBe(linkText)
+			expect(wrapper.text()).not.toContain('<')
+			expect(wrapper.text()).not.toContain('>')
+		}
+	})
+
+	it('still escapes html tags next to autolinks', () => {
+		const wrapper = mount(NcRichText, { props: { text: '<b>bold</b> <https://example.com>', useMarkdown: true } })
+		expect(wrapper.find('b').exists()).toBe(false)
+		expect(wrapper.find('a').attributes('href')).toBe('https://example.com')
+	})
 })
