@@ -12,7 +12,6 @@
 	#{&}__trigger {
 		--button-size: var(--header-height) !important;
 		height: var(--header-height);
-		opacity: .85;
 		// header is filled with primary or image background
 		filter: none !important;
 		color: var(--color-background-plain-text, var(--color-primary-text)) !important;
@@ -31,12 +30,6 @@
 		}
 	}
 
-	&--opened &__trigger,
-	&__trigger:hover,
-	&__trigger:focus,
-	&__trigger:active {
-		opacity: 1;
-	}
 }
 
 @media only screen and (max-width: variables.$breakpoint-small-mobile) {
