@@ -13,6 +13,7 @@ import { routerKey, RouterLink } from 'vue-router'
 import NcButton from '../../components/NcButton/NcButton.vue'
 import { t } from '../../l10n.ts'
 import { createElementId } from '../../utils/createElementId.ts'
+import { logger } from '../../utils/logger.ts'
 import { destroyWidget, hasFullWidth, hasInteractiveView, isResizable, isWidgetRegistered, renderWidget } from './../../functions/reference/widgets.ts'
 import { getRoute } from './autolink.ts'
 
@@ -56,7 +57,7 @@ useIntersectionObserver(widgetRoot, ([entry]) => {
 })
 
 const showInteractive = ref(false)
-const rendered = ref(false)
+let renderedWidget: { id: string, element: HTMLElement, rendering: Promise<unknown> | null } | null = null
 let idleTimeout: NodeJS.Timeout | null = null
 const isResizing = ref(false)
 const resizedHeight: Ref<number | null> = ref(null)
@@ -164,7 +165,7 @@ watch(isVisible, (val) => {
 		idleTimeout = null
 	}
 
-	if (!rendered.value) {
+	if (!renderedWidget) {
 		renderReferenceWidget()
 	}
 }, { immediate: true })
@@ -198,29 +199,51 @@ function renderReferenceWidget() {
 		return
 	}
 
+	destroyReferenceWidget()
 	customWidgetContent.value.innerHTML = ''
 
 	// create a separate element so we can rerender on the ref again
-	const widget = document.createElement('div')
-	widget.style.width = '100%'
-	customWidgetContent.value.appendChild(widget)
-	nextTick(() => {
-		// Waiting for the ref to become available
-		renderWidget(widget, {
-			...props.reference,
-			interactive: isInteractive.value,
-		})
-		rendered.value = true
+	const element = document.createElement('div')
+	element.style.width = '100%'
+	customWidgetContent.value.appendChild(element)
+
+	const result = renderWidget(element, {
+		...props.reference,
+		interactive: isInteractive.value,
 	})
+	const widget = {
+		id: props.reference.richObjectType,
+		element,
+		rendering: result instanceof Promise ? result : null,
+	}
+	widget.rendering?.finally(() => {
+		widget.rendering = null
+	})
+	renderedWidget = widget
 }
 
 /**
- * Destroy the reference widget
+ * Destroy the reference widget, once it is rendered
  */
 function destroyReferenceWidget() {
-	if (rendered.value && widgetRoot.value) {
-		destroyWidget(props.reference.richObjectType, widgetRoot.value)
-		rendered.value = false
+	if (!renderedWidget) {
+		return
+	}
+
+	const { id, element, rendering } = renderedWidget
+	renderedWidget = null
+	const destroy = () => {
+		try {
+			destroyWidget(id, element)
+		} catch (error) {
+			logger.error(`Could not destroy the widget for rich object type ${id}`, { error })
+		}
+	}
+
+	if (rendering) {
+		rendering.then(destroy, destroy)
+	} else {
+		destroy()
 	}
 }
 

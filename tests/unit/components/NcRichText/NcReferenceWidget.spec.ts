@@ -1,0 +1,159 @@
+/**
+ * SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+import type { VueWrapper } from '@vue/test-utils'
+
+import { flushPromises, mount } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
+import NcReferenceWidget from '../../../../src/components/NcRichText/NcReferenceWidget.vue'
+import { registerWidget } from '../../../../src/functions/reference/widgets.ts'
+import { logger } from '../../../../src/utils/logger.ts'
+
+const reference = {
+	richObjectType: 'test_widget',
+	richObject: {},
+	openGraphObject: { id: '1', name: 'Name', description: null, thumb: null, link: 'https://cloud.test/1' },
+	accessible: true,
+}
+
+describe('NcReferenceWidget.vue', () => {
+	const render = vi.fn()
+	const destroy = vi.fn()
+	let intersect: (isIntersecting: boolean) => Promise<void>
+
+	beforeEach(() => {
+		vi.stubGlobal('IntersectionObserver', class {
+			constructor(callback: (entries: object[]) => void) {
+				intersect = async (isIntersecting) => {
+					callback([{ isIntersecting, time: 0 }])
+					await flushPromises()
+				}
+			}
+
+			observe() {}
+			disconnect() {}
+		})
+		window._vue_richtext_widgets = {}
+		registerWidget('test_widget', render, destroy)
+	})
+
+	afterEach(() => {
+		vi.unstubAllGlobals()
+		vi.restoreAllMocks()
+		vi.clearAllMocks()
+	})
+
+	it('destroys the element the widget was rendered into', async () => {
+		const wrapper = mount(NcReferenceWidget, { props: { reference } })
+		await flushPromises()
+		await intersect(true)
+
+		wrapper.unmount()
+
+		expect(render).toHaveBeenCalledTimes(1)
+		expect(destroy.mock.calls).toEqual([[render.mock.calls[0]![0]]])
+	})
+
+	it('destroys the preview when it renders the interactive view', async () => {
+		const wrapper = mount(NcReferenceWidget, { props: { reference, interactiveOptIn: true } })
+		await flushPromises()
+		await intersect(true)
+
+		await wrapper.find('button').trigger('click')
+		await flushPromises()
+
+		expect(render.mock.calls.map(([, { interactive }]) => interactive)).toEqual([false, true])
+		expect(destroy.mock.calls).toEqual([[render.mock.calls[0]![0]]])
+		expect(destroy.mock.invocationCallOrder[0]).toBeLessThan(render.mock.invocationCallOrder[1]!)
+	})
+
+	it.each([
+		['synchronously', undefined],
+		['asynchronously', Promise.resolve()],
+	])('destroys a widget that is rendered %s while it is still in the document', async (_, rendering) => {
+		render.mockReturnValueOnce(rendering)
+		const connected = vi.fn()
+		destroy.mockImplementationOnce((el: HTMLElement) => connected(el.isConnected))
+		const wrapper = mount(NcReferenceWidget, { props: { reference }, attachTo: document.body })
+		await flushPromises()
+		await intersect(true)
+
+		wrapper.unmount()
+
+		expect(connected.mock.calls).toEqual([[true]])
+	})
+
+	it.each([
+		['unmounted', (wrapper: VueWrapper) => wrapper.unmount()],
+		['replaced by the interactive view', (wrapper: VueWrapper) => wrapper.find('button').trigger('click')],
+	])('destroys a widget that is %s while it is rendering once it is rendered', async (_, remove) => {
+		const { promise, resolve } = Promise.withResolvers<void>()
+		render.mockReturnValueOnce(promise)
+		const wrapper = mount(NcReferenceWidget, { props: { reference, interactiveOptIn: true } })
+		await flushPromises()
+		await intersect(true)
+
+		await remove(wrapper)
+		await flushPromises()
+		expect(destroy).not.toHaveBeenCalled()
+
+		resolve()
+		await flushPromises()
+		expect(destroy.mock.calls).toEqual([[render.mock.calls[0]![0]]])
+	})
+
+	it('destroys and reports a widget that could not be rendered', async () => {
+		const unhandled = vi.fn()
+		process.on('unhandledRejection', unhandled)
+		onTestFinished(() => {
+			process.off('unhandledRejection', unhandled)
+		})
+		const { promise, reject } = Promise.withResolvers<void>()
+		render.mockReturnValueOnce(promise)
+		const wrapper = mount(NcReferenceWidget, { props: { reference } })
+		await flushPromises()
+		await intersect(true)
+
+		wrapper.unmount()
+		reject(new Error('Could not load the widget'))
+		await flushPromises()
+
+		expect(destroy.mock.calls).toEqual([[render.mock.calls[0]![0]]])
+		expect(unhandled).toHaveBeenCalledTimes(1)
+	})
+
+	it('renders the interactive view of a widget whose preview can not be destroyed', async () => {
+		const log = vi.spyOn(logger, 'error').mockImplementation(() => {})
+		destroy.mockImplementationOnce(() => {
+			throw new Error('Could not destroy the widget')
+		})
+		const wrapper = mount(NcReferenceWidget, { props: { reference, interactiveOptIn: true } })
+		await flushPromises()
+		await intersect(true)
+
+		await wrapper.find('button').trigger('click')
+		await flushPromises()
+
+		expect(render).toHaveBeenCalledTimes(2)
+		expect(log).toHaveBeenCalledTimes(1)
+	})
+
+	it('renders a widget again that was destroyed while it was out of the viewport', async () => {
+		vi.useFakeTimers()
+		onTestFinished(() => {
+			vi.useRealTimers()
+		})
+		mount(NcReferenceWidget, { props: { reference } })
+		await flushPromises()
+		await intersect(true)
+
+		await intersect(false)
+		await vi.advanceTimersByTimeAsync(3 * 60 * 1000)
+		expect(destroy.mock.calls).toEqual([[render.mock.calls[0]![0]]])
+
+		await intersect(true)
+		expect(render).toHaveBeenCalledTimes(2)
+	})
+})

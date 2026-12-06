@@ -46,7 +46,7 @@ window._registerWidget ??= (id: string, callback: ReferenceWidgetRenderCallback,
  * Register a new reference widget
  *
  * @param id - Id tof the widget
- * @param callback - Render callback
+ * @param callback - Render callback, returns a promise that settles once the widget is rendered if it is rendered asynchronously
  * @param onDestroy - Cleanup callback
  * @param props - Widget props (all optional)
  * @param props.hasInteractiveView - Whether the widget exposes an interactive view (default: true)
@@ -84,8 +84,9 @@ export function registerWidget(
  *
  * @param el - The element to render widget to
  * @param options - render options
+ * @return The result of the render callback, a promise if the widget is rendered asynchronously
  */
-export function renderWidget(el: HTMLElement, options: ReferenceWidgetRenderProperties) {
+export function renderWidget(el: HTMLElement, options: ReferenceWidgetRenderProperties): unknown {
 	const { richObjectType, richObject, accessible, interactive } = options
 	if (richObjectType === 'open-graph') {
 		return
@@ -96,7 +97,7 @@ export function renderWidget(el: HTMLElement, options: ReferenceWidgetRenderProp
 		return
 	}
 
-	window._vue_richtext_widgets[richObjectType].callback(el, { richObjectType, richObject, accessible, interactive })
+	return window._vue_richtext_widgets[richObjectType].callback(el, { richObjectType, richObject, accessible, interactive })
 }
 
 /**

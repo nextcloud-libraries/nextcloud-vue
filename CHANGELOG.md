@@ -7,6 +7,48 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v9.15.0](https://github.com/nextcloud-libraries/nextcloud-vue/tree/v9.15.0) (2026-12-02)
+[Full Changelog](https://github.com/nextcloud-libraries/nextcloud-vue/compare/v9.14.1...v9.15.0)
+
+### 🚀 Enhancements
+* feat(NcAppNavigationItem): make collapsible by clicking on whole component [\#6131](https://github.com/nextcloud-libraries/nextcloud-vue/pull/6131) \([GVodyanov](https://github.com/GVodyanov)\)
+* feat(NcNoteCard): add a neutral type and an actions slot [\#9155](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9155) \([remko48](https://github.com/remko48)\)
+* feat(NcDateTimePicker): add presets for quick choices next to the calendar [\#9160](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9160) \([remko48](https://github.com/remko48)\)
+* feat(NcStepper): add stepper component [\#9162](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9162) \([remko48](https://github.com/remko48)\)
+* feat(NcFormBoxField): add inline editable form box field [\#9186](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9186) \([pringelmann](https://github.com/pringelmann)\)
+* feat(NcFormBoxButton): add error variant [\#9208](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9208) \([pringelmann](https://github.com/pringelmann)\)
+
+### 🐛 Fixed bugs
+* fix: NcModal focus trap when not visible [\#9067](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9067) \([SebastianKrupinski](https://github.com/SebastianKrupinski)\)
+* fix(NcActions): use the container radius for the menu and the element radius for its items [\#9157](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9157) \([shkomg](https://github.com/shkomg)\)
+* fix(NcVNodes): pass attrs to a single root node [\#9169](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9169) \([Antreesy](https://github.com/Antreesy)\)
+* fix(styleguide): do not let examples take the focus when a page opens [\#9170](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9170) \([jancborchardt](https://github.com/jancborchardt)\)
+* fix(NcDialog): wrap long names next to the close button [\#9183](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9183) \([jancborchardt](https://github.com/jancborchardt)\)
+* fix(NcFormBoxField): close an empty password field on a click outside it [\#9219](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9219) \([pringelmann](https://github.com/pringelmann)\)
+* fix(NcDateTimePicker): show the time picker with the clock of the input [\#9221](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9221) \([Rikdekker](https://github.com/Rikdekker)\)
+* fix(NcAppSettings): Lighten border color [\#9231](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9231) \([kra-mo](https://github.com/kra-mo)\)
+* fix(NcReferenceWidget): destroy the element a widget was rendered into [\#9255](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9255) \([DerDreschner](https://github.com/DerDreschner)\)
+
+### Other Changes
+* docs(NcDateTimePickerNative): clarify local timezone conversion behavior [\#8372](https://github.com/nextcloud-libraries/nextcloud-vue/pull/8372) \([joshtrichards](https://github.com/joshtrichards)\)
+* docs: migrate example icons to `@mdi/js` [\#9233](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9233) \([susnux](https://github.com/susnux)\)
+* docs: fix invalid documentation examples [\#9234](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9234) \([susnux](https://github.com/susnux)\)
+* Updated dependencies
+* Updated translations
+
+## [v9.14.1](https://github.com/nextcloud-libraries/nextcloud-vue/tree/v9.14.1) (2026-10-29)
+[Full Changelog](https://github.com/nextcloud-libraries/nextcloud-vue/compare/v9.14.0...v9.14.1)
+
+### 🐛 Fixed bugs
+* fix(isDarkTheme): read the native color-scheme (Nextcloud 36+) [\#9078](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9078) \([skjnldsv](https://github.com/skjnldsv)\)
+
+### Other Changes
+* docs: group NcFormBox components in one section [\#9117](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9117) \([skjnldsv](https://github.com/skjnldsv)\)
+* chore: include Assisted-by checkbox in PR template [\#9094](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9094) \([Antreesy](https://github.com/Antreesy)\)
+* chore(deps): allow for peerDependency `@nextcloud/dialogs: ^7.4.0 || ^8.0.0` [\#9130](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9130) \([Antreesy](https://github.com/Antreesy)\)
+* Updated dependencies
+* Updated translations
+
 ## [v9.14.0](https://github.com/nextcloud-libraries/nextcloud-vue/tree/v9.14.0) (2026-10-22)
 [Full Changelog](https://github.com/nextcloud-libraries/nextcloud-vue/compare/v9.13.1...v9.14.0)
 

@@ -135,6 +135,9 @@ msgstr "Fold menuen sammen"
 msgid "Color picker"
 msgstr "Farvevælger"
 
+msgid "Completed"
+msgstr "Fuldført"
+
 msgid "Confirm changes"
 msgstr "Bekræft ændringer"
 
@@ -185,6 +188,11 @@ msgstr "Fravælg {option}"
 
 msgid "do not disturb"
 msgstr "forstyr ikke"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Rediger {label}"
 
 msgid "Edit item"
 msgstr "Rediger element"
@@ -576,6 +584,9 @@ msgstr "Start slideshow"
 
 msgid "Start typing to search"
 msgstr "Begynd at skrive for at søge"
+
+msgid "Steps"
+msgstr "Trin"
 
 msgid "Submit"
 msgstr "Send"

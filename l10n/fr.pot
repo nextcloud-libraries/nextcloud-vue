@@ -8,12 +8,12 @@
 # Jérôme HERBINET, 2025
 # William Méauzoone, 2025
 # Sp P, 2026
-# Xavier, 2026
 # Yohan HARROCH, 2026
+# Xavier, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Yohan HARROCH, 2026\n"
+"Last-Translator: Xavier, 2026\n"
 "Language-Team: French (https://app.transifex.com/nextcloud/teams/64236/fr/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
@@ -144,6 +144,9 @@ msgstr "Réduire le menu"
 msgid "Color picker"
 msgstr "Sélecteur de couleurs"
 
+msgid "Completed"
+msgstr "Terminé"
+
 msgid "Confirm changes"
 msgstr "Confirmer les modifications"
 
@@ -194,6 +197,11 @@ msgstr "Désélectionner {option}"
 
 msgid "do not disturb"
 msgstr "ne pas déranger"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Modifier {label}"
 
 msgid "Edit item"
 msgstr "Modifier l’élément"
@@ -586,6 +594,9 @@ msgstr "Démarrer le diaporama"
 
 msgid "Start typing to search"
 msgstr "Commencez à écrire pour rechercher"
+
+msgid "Steps"
+msgstr "Étapes"
 
 msgid "Submit"
 msgstr "Valider"

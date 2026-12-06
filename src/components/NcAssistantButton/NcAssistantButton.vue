@@ -34,12 +34,7 @@
 
 </template>
 <script>
-import Video from 'vue-material-design-icons/Video.vue'
-
 export default {
-	components: {
-		Video,
-	},
 	data() {
 		return {
 			disabled: false,
@@ -56,7 +51,7 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .wrapper {
 	padding: 0 12px;
 }
