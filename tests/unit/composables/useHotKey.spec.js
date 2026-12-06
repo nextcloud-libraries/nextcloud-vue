@@ -10,11 +10,11 @@ describe('useHotKey', () => {
 	const mockCallback = vi.fn()
 
 	function triggerKeyDown(eventPayload, target = document.body) {
-		target.dispatchEvent(new KeyboardEvent('keydown', eventPayload))
+		target.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, ...eventPayload }))
 	}
 
 	function triggerKeyUp(eventPayload, target = document.body) {
-		target.dispatchEvent(new KeyboardEvent('keyup', eventPayload))
+		target.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, ...eventPayload }))
 	}
 
 	afterEach(() => {
@@ -174,6 +174,17 @@ describe('useHotKey', () => {
 			stop()
 
 			expect(mockCallback).toHaveBeenCalledTimes(1)
+		})
+
+		it('should not invoke callback, when the target stops the event propagation', () => {
+			const stop = useHotKey('Escape', mockCallback)
+			const element = document.createElement('div')
+			element.addEventListener('keydown', (event) => event.stopPropagation())
+			document.body.appendChild(element)
+			triggerKeyDown({ key: 'Escape', code: 'Escape', bubbles: true }, element)
+			stop()
+
+			expect(mockCallback).not.toHaveBeenCalled()
 		})
 
 		it('should register push listeners and invoke callback', () => {

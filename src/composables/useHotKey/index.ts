@@ -202,16 +202,18 @@ export function useHotKey(
 		}
 	}
 
+	// Explicitly not passive: VueUse passes this value to addEventListener, where `true` would
+	// register a capture listener on window and content could not stop the key with stopPropagation().
 	const stopKeyDown = onKeyStroke(keyFilter, eventHandler(callback, options), {
 		eventName: 'keydown',
 		dedupe: true,
-		passive: !options.prevent,
+		passive: false,
 	})
 
 	const stopKeyUp = options.push
 		? onKeyStroke(keyFilter, eventHandler(callback, options), {
 				eventName: 'keyup',
-				passive: !options.prevent,
+				passive: false,
 			})
 		: () => {}
 
