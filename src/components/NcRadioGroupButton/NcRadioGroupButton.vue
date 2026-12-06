@@ -126,7 +126,7 @@ function onUpdate() {
 		inset-inline-start: 0;
 		width: 1px;
 		height: 1px;
-		opacity: 0;
+		opacity: 0 !important;
 		pointer-events: none;
 	}
 
