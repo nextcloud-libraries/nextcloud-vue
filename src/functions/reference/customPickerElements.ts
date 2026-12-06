@@ -62,7 +62,7 @@ export function getCustomPickerElementSize(id: string): 'small' | 'normal' | 'la
 
 /**
  * @param id - Id of element to register
- * @param callback - Render callback
+ * @param callback - Render callback, returns a promise that settles once the element is rendered if it is rendered asynchronously
  * @param onDestroy - Cleanup callback
  * @param size - Size of the element
  */
