@@ -61,7 +61,7 @@ export default {
 </docs>
 
 <template>
-	<li class="action" :role="isInSemanticMenu && 'presentation'">
+	<li class="action" :role="isInSemanticMenu ? 'presentation' : undefined">
 		<a
 			:download="download"
 			:href="href"
@@ -70,7 +70,7 @@ export default {
 			:title="title"
 			class="action-link focusable"
 			rel="nofollow noreferrer noopener"
-			:role="isInSemanticMenu && 'menuitem'"
+			:role="isInSemanticMenu ? 'menuitem' : undefined"
 			@click="onClick">
 
 			<!-- @slot Manually provide icon -->

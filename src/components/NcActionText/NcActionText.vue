@@ -4,7 +4,7 @@
 -->
 
 <template>
-	<li class="action" :role="isInSemanticMenu && 'presentation'">
+	<li class="action" :role="isInSemanticMenu ? 'presentation' : undefined">
 		<span
 			class="action-text"
 			@click="onClick">

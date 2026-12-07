@@ -74,7 +74,7 @@ export default {
 </docs>
 
 <template>
-	<li class="nc-button-group-base" :role="isInSemanticMenu && 'presentation'">
+	<li class="nc-button-group-base" :role="isInSemanticMenu ? 'presentation' : undefined">
 		<div v-if="name" :id="labelId">
 			{{ name }}
 		</div>
