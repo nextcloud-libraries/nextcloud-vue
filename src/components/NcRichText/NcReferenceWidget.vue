@@ -175,7 +175,6 @@ onBeforeUnmount(() => {
 		clearTimeout(idleTimeout)
 		idleTimeout = null
 	}
-	stopResize()
 	destroyReferenceWidget()
 })
 
@@ -279,9 +278,8 @@ function startResize(event: PointerEvent) {
 	isResizing.value = true
 	resizeStartY.value = event.clientY
 	resizeStartHeight.value = customWidget.value.getBoundingClientRect().height
-
-	window.addEventListener('pointermove', onResize)
-	window.addEventListener('pointerup', stopResize)
+	// Keep getting pointer events while the pointer is over an iframe of the widget
+	;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
 }
 
 /**
@@ -297,7 +295,7 @@ function onResizeKeydown(delta: number) {
 	// Establish limits once per interaction
 	initResizeLimits()
 
-	const currentHeight = resizedHeight.value ?? resizeStartHeight.value
+	const currentHeight = resizedHeight.value ?? customWidget.value.getBoundingClientRect().height
 	const next = currentHeight + delta
 	resizedHeight.value = Math.min(resizeMaxHeight.value, Math.max(resizeMinHeight.value, next))
 }
@@ -320,13 +318,7 @@ function onResize(event: PointerEvent) {
  * Stop resize via dragging
  */
 function stopResize() {
-	if (!isResizing.value) {
-		return
-	}
-
 	isResizing.value = false
-	window.removeEventListener('pointermove', onResize)
-	window.removeEventListener('pointerup', stopResize)
 }
 </script>
 
@@ -337,7 +329,7 @@ function stopResize() {
 			:id="widgetId"
 			ref="customWidget"
 			class="widget-custom"
-			:class="{ 'full-width': referenceHasFullWidth }"
+			:class="{ 'full-width': referenceHasFullWidth, 'widget-custom--resizable': isWidgetResizable, 'widget-custom--resized': resizedHeight !== null }"
 			:style="customWidgetStyle">
 			<div ref="customWidgetContent" class="widget-custom__content" />
 			<div
@@ -352,6 +344,10 @@ function stopResize() {
 				:aria-valuemax="resizeMaxHeight"
 				:aria-controls="widgetId"
 				@pointerdown.stop.prevent="startResize"
+				@pointermove="onResize"
+				@pointerup="stopResize"
+				@pointercancel="stopResize"
+				@lostpointercapture="stopResize"
 				@keydown.up.stop.prevent="onResizeKeydown(-RESIZE_KEYBOARD_STEP)"
 				@keydown.down.stop.prevent="onResizeKeydown(RESIZE_KEYBOARD_STEP)" />
 		</div>
@@ -409,6 +405,24 @@ function stopResize() {
 		width: 100%;
 		display: flex;
 		flex-direction: column;
+	}
+
+	// The element a resizable widget is rendered into, and the widget in it, follow the resized height
+	&--resizable :deep(.widget-custom__content > div) {
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 auto;
+		min-height: 0;
+
+		> * {
+			flex: 1 1 auto;
+			min-height: 0;
+		}
+	}
+
+	// Once resized, the height the user chose wins over the widget's own limit
+	&--resized :deep(.widget-custom__content > div > *) {
+		max-height: none;
 	}
 
 	&__resize-handle {

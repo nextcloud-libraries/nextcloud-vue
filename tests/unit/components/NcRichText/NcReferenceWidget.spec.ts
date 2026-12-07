@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import type { VueWrapper } from '@vue/test-utils'
+import type { DOMWrapper, VueWrapper } from '@vue/test-utils'
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
+import { nextTick } from 'vue'
 import NcReferenceWidget from '../../../../src/components/NcRichText/NcReferenceWidget.vue'
 import { registerWidget } from '../../../../src/functions/reference/widgets.ts'
 import { logger } from '../../../../src/utils/logger.ts'
@@ -155,5 +156,88 @@ describe('NcReferenceWidget.vue', () => {
 
 		await intersect(true)
 		expect(render).toHaveBeenCalledTimes(2)
+	})
+
+	describe('resizing', () => {
+		const resizable = { ...reference, richObjectType: 'test_resizable' }
+
+		beforeEach(() => {
+			registerWidget('test_resizable', render, destroy, { isResizable: true })
+			// Not implemented by jsdom
+			HTMLElement.prototype.setPointerCapture = vi.fn()
+		})
+
+		/**
+		 * Mount a resizable widget that is 400px high before any resize
+		 */
+		function mountResizable() {
+			const wrapper = mount(NcReferenceWidget, { props: { reference: resizable }, attachTo: document.body })
+			onTestFinished(() => wrapper.unmount())
+			vi.spyOn(wrapper.find('.widget-custom').element, 'getBoundingClientRect')
+				.mockReturnValue({ height: 400 } as DOMRect)
+			return {
+				handle: wrapper.find('.widget-custom__resize-handle'),
+				widget: wrapper.find('.widget-custom').element as HTMLElement,
+			}
+		}
+
+		/**
+		 * Dispatch a pointer event, as a mouse event since jsdom has no PointerEvent
+		 *
+		 * @param wrapper - the event target
+		 * @param type - the event type
+		 * @param clientY - the vertical pointer position
+		 * @param pointerId - the pointer id
+		 */
+		async function pointer(wrapper: DOMWrapper<Element>, type: string, clientY = 0, pointerId = 1) {
+			const event = new MouseEvent(type, { clientY, bubbles: true, cancelable: true })
+			Object.defineProperty(event, 'pointerId', { value: pointerId })
+			wrapper.element.dispatchEvent(event)
+			await nextTick()
+		}
+
+		it('marks the widget as resizable', () => {
+			const { widget } = mountResizable()
+			expect(widget.classList).toContain('widget-custom--resizable')
+		})
+
+		it('steps from the current height with the keyboard', async () => {
+			const { handle, widget } = mountResizable()
+			expect(widget.classList).not.toContain('widget-custom--resized')
+
+			await handle.trigger('keydown', { key: 'ArrowDown' })
+			expect(widget.style.height).toBe('410px')
+			expect(widget.classList).toContain('widget-custom--resized')
+
+			await handle.trigger('keydown', { key: 'ArrowUp' })
+			await handle.trigger('keydown', { key: 'ArrowUp' })
+			expect(widget.style.height).toBe('390px')
+		})
+
+		it('captures the pointer and resizes until it is released', async () => {
+			const { handle, widget } = mountResizable()
+
+			await pointer(handle, 'pointerdown', 500, 7)
+			expect(handle.element.setPointerCapture).toHaveBeenCalledWith(7)
+
+			await pointer(handle, 'pointermove', 350)
+			expect(widget.style.height).toBe('250px')
+
+			await pointer(handle, 'pointerup')
+			await pointer(handle, 'pointermove', 450)
+			expect(widget.style.height).toBe('250px')
+		})
+
+		it('stops resizing when the pointer capture is lost', async () => {
+			const { handle, widget } = mountResizable()
+
+			await pointer(handle, 'pointerdown', 500)
+			await pointer(handle, 'pointermove', 600)
+			expect(widget.style.height).toBe('500px')
+
+			await pointer(handle, 'lostpointercapture')
+			await pointer(handle, 'pointermove', 700)
+			expect(widget.style.height).toBe('500px')
+		})
 	})
 })
