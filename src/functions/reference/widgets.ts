@@ -52,7 +52,8 @@ window._registerWidget ??= (id: string, callback: ReferenceWidgetRenderCallback,
  * @param props.hasInteractiveView - Whether the widget exposes an interactive view (default: true)
  * @param props.fullWidth - Whether the widget renders at full container width (default: false)
  * @param props.isResizable - Whether the user can drag-resize the widget height (default: false).
- *   The root element of the widget then grows and shrinks with the resized height. Its own height and `max-height` only apply until the user resizes it.
+ *   The root element of the widget then grows and shrinks with the resized height. Its `min-height` is the smallest height
+ *   the user can resize it to, its own `height` and `max-height` only apply until the user resizes it.
  */
 export function registerWidget(
 	id: string,

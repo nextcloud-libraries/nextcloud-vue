@@ -214,6 +214,29 @@ describe('NcReferenceWidget.vue', () => {
 			expect(widget.style.height).toBe('390px')
 		})
 
+		it('does not resize below the min-height of the widget', async () => {
+			registerWidget('test_min_height', (el: HTMLElement) => {
+				const root = document.createElement('div')
+				root.style.minHeight = '300px'
+				el.appendChild(root)
+			}, destroy, { isResizable: true })
+			const wrapper = mount(NcReferenceWidget, { props: { reference: { ...reference, richObjectType: 'test_min_height' } }, attachTo: document.body })
+			onTestFinished(() => wrapper.unmount())
+			await flushPromises()
+			await intersect(true)
+			vi.spyOn(wrapper.find('.widget-custom').element, 'getBoundingClientRect')
+				.mockReturnValue({ height: 400 } as DOMRect)
+			vi.spyOn(wrapper.find('.widget-custom__content').element, 'getBoundingClientRect')
+				.mockReturnValue({ height: 396 } as DOMRect)
+			const handle = wrapper.find('.widget-custom__resize-handle')
+
+			for (let i = 0; i < 20; i++) {
+				await handle.trigger('keydown', { key: 'ArrowUp' })
+			}
+			expect((wrapper.find('.widget-custom').element as HTMLElement).style.height).toBe('304px')
+			expect(handle.attributes('aria-valuemin')).toBe('304')
+		})
+
 		it('captures the pointer and resizes until it is released', async () => {
 			const { handle, widget } = mountResizable()
 

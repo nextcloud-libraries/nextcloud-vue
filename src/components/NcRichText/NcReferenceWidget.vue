@@ -250,18 +250,15 @@ function destroyReferenceWidget() {
  * Initialize resize limits
  */
 function initResizeLimits() {
-	// Use min/max height from rendered widget element if set
-	const widgetEl = customWidgetContent.value?.firstElementChild
-	if (widgetEl) {
-		const computedStyle = window.getComputedStyle(widgetEl)
-		const parsedMin = parseFloat(computedStyle.minHeight)
-		const parsedMax = parseFloat(computedStyle.maxHeight)
-		resizeMinHeight.value = parsedMin > 0 ? parsedMin : 100
-		resizeMaxHeight.value = Number.isFinite(parsedMax) && parsedMax > 0 ? parsedMax : (window.innerHeight - 120)
-	} else {
-		resizeMinHeight.value = 100
-		resizeMaxHeight.value = window.innerHeight - 120
+	resizeMaxHeight.value = window.innerHeight - 120
+	// The min-height of the widget is overridden once it is resized
+	if (resizedHeight.value !== null || !customWidget.value || !customWidgetContent.value) {
+		return
 	}
+	const widgetEl = customWidgetContent.value.firstElementChild?.firstElementChild
+	const minHeight = widgetEl ? parseFloat(window.getComputedStyle(widgetEl).minHeight) : NaN
+	const border = customWidget.value.getBoundingClientRect().height - customWidgetContent.value.getBoundingClientRect().height
+	resizeMinHeight.value = Number.isFinite(minHeight) ? Math.max(100, minHeight + border) : 100
 }
 
 /**
@@ -416,12 +413,12 @@ function stopResize() {
 
 		> * {
 			flex: 1 1 auto;
-			min-height: 0;
 		}
 	}
 
 	// Once resized, the height the user chose wins over the widget's own limit
 	&--resized :deep(.widget-custom__content > div > *) {
+		min-height: 0;
 		max-height: none;
 	}
 
