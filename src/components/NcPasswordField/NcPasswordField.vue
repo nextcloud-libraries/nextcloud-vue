@@ -333,11 +333,11 @@ function select() {
 
 // Password managers inject their icon at the input's end edge. Keep the
 // visibility toggle one clickable area inward so the two do not overlap.
-:deep(.password-field.input-field--trailing-icon) {
+.password-field.input-field--trailing-icon {
 	--input-padding-end: calc(2 * var(--default-clickable-area) - var(--default-grid-baseline));
 }
 
-:deep(.password-field .input-field__trailing-button.button-vue) {
+.password-field :deep(.input-field__trailing-button.button-vue) {
 	inset-inline-end: var(--default-clickable-area);
 }
 </style>
