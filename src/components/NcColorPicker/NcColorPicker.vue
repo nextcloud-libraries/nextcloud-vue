@@ -355,6 +355,8 @@ function calculateLuma(color: string) {
  * @param hex - The hex color
  */
 function hexToRGB(hex: string): [number, number, number] {
+	// Expand the shorthand notation, e.g. `#abc` to `#aabbcc`
+	hex = hex.replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i, '#$1$1$2$2$3$3')
 	const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
 	if (!result) {
 		return [0, 0, 0]
