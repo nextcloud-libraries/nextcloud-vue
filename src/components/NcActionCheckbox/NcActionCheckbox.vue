@@ -127,7 +127,7 @@ export default {
 		const model = useModel(props, 'modelValue')
 		return {
 			model,
-			descriptionId: 'action-checkbox-description-' + createElementId(),
+			descriptionId: createElementId(),
 			mdiCheckboxBlankOutline,
 			mdiCheckboxMarked,
 		}
