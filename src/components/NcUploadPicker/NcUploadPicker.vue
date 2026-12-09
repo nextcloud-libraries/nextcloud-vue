@@ -8,20 +8,22 @@ import type { Folder, IFolder, INode } from '@nextcloud/files'
 import type { IUpload } from '@nextcloud/files/upload'
 import type { FilePickerItem, FilePickerItemGroup } from '../NcFilePicker/NcFilePicker.vue'
 
-import { mdiClose, mdiPlus } from '@mdi/js'
+import { mdiPlus } from '@mdi/js'
 import { openConflictPicker } from '@nextcloud/dialogs'
 import { getUniqueName } from '@nextcloud/files'
 import { getUploader, UploaderStatus, UploadStatus } from '@nextcloud/files/upload'
+import { formatRelativeTime } from '@nextcloud/l10n'
 import { basename } from '@nextcloud/paths'
+import { useIntervalFn } from '@vueuse/core'
 import { computed, onBeforeMount, onUnmounted, ref, useTemplateRef, watch } from 'vue'
-import NcButton from '../NcButton/NcButton.vue'
 import NcFilePicker from '../NcFilePicker/NcFilePicker.vue'
 import NcIconSvgWrapper from '../NcIconSvgWrapper/NcIconSvgWrapper.vue'
 import NcProgressBar from '../NcProgressBar/NcProgressBar.vue'
-import { useFormatRelativeTime } from '../../composables/index.ts'
+import UploadManager from './UploadManager.vue'
 import { t } from '../../l10n.ts'
 import { createElementId } from '../../utils/createElementId.ts'
 import { logger } from '../../utils/logger.ts'
+import { registerBatch } from './uploadFiles.ts'
 
 const props = withDefaults(defineProps<{
 	/**
@@ -136,6 +138,7 @@ onUnmounted(() => {
 watch(() => props.destination, () => setDestination(props.destination), { immediate: true })
 
 const isPaused = ref(uploadManager.status === UploaderStatus.PAUSED)
+const isPreparing = ref(false)
 /** Handle uploader paused event */
 function onUploaderPaused() {
 	updateUploadStatus()
@@ -190,15 +193,33 @@ function setDestination(destination: IFolder) {
 
 const etaProgress = ref(0)
 const etaSpeed = ref('')
-const etaRaw = ref<number>(Infinity)
-const etaTimeRaw = computed(() => etaRaw.value === Infinity ? Infinity : new Date(Date.now() + etaRaw.value))
-const etaTimeFormatted = useFormatRelativeTime(etaTimeRaw, { ignoreSeconds: true })
-const etaTime = computed(() => etaTimeRaw.value === Infinity ? t('Estimating …') : etaTimeFormatted.value)
+/** Point in time when the current batch is expected to finish */
+const etaEnd = ref<number>(Infinity)
+// Only tick while uploading, the remaining time is not shown otherwise
+const now = ref(Date.now())
+const { pause: pauseNow, resume: resumeNow } = useIntervalFn(() => {
+	now.value = Date.now()
+}, 1000, { immediate: false, immediateCallback: true })
+watch(isUploading, (uploading) => uploading ? resumeNow() : pauseNow(), { immediate: true })
+/**
+ * The estimate only changes with new progress, so it can pass while there is none.
+ * It must not turn into a time in the past then, and seconds are too precise for an estimate.
+ */
+const etaSoon = computed(() => etaEnd.value - now.value < 60_000)
+const etaTimeFormatted = computed(() => etaSoon.value
+	? t('a few seconds left')
+	: formatRelativeTime(etaEnd.value))
+const etaTime = computed(() => etaEnd.value === Infinity ? t('Estimating …') : etaTimeFormatted.value)
 /** Update the ETA and speed values */
 function updateEta() {
-	etaRaw.value = uploadManager.statistics.eta === Infinity ? Infinity : (uploadManager.statistics.eta * 1000)
+	const { eta } = uploadManager.statistics
+	etaEnd.value = eta === Infinity ? Infinity : Date.now() + eta * 1000
 	etaSpeed.value = uploadManager.statistics.speedReadable
 	etaProgress.value = uploadManager.statistics.progress
+	if (!isUploading.value) {
+		// A new upload is announced before it is queued, so the uploader is only busy once it reports progress
+		updateUploadStatus()
+	}
 }
 
 /**
@@ -219,12 +240,21 @@ function onUploadFinished(event: CustomEvent<IUpload>) {
 	emit('upload:finished', event.detail)
 }
 
+/** The files of the batch this picker is about to start */
+let pickedFiles: File[] | undefined
+
 /**
  * Handle upload started event
  *
  * @param event - The upload started event
  */
 function onUploadStarted(event: CustomEvent<IUpload>) {
+	if (pickedFiles && event.detail) {
+		// Only the picker that started the batch knows its files
+		registerBatch(event.detail, pickedFiles)
+		pickedFiles = undefined
+	}
+	isPreparing.value = false
 	updateUploadStatus()
 	emit('upload:started', event.detail)
 }
@@ -235,12 +265,16 @@ function onUploadStarted(event: CustomEvent<IUpload>) {
  * @param files - The files to upload
  */
 async function onPick(files: File[]) {
+	isPreparing.value = true
+	pickedFiles = files
 	try {
 		await uploadManager
 			.batchUpload('', files, { callback: handleConflicts })
 	} catch (error) {
 		logger.debug('Error while uploading', { error })
 	} finally {
+		isPreparing.value = false
+		pickedFiles = undefined
 		reset()
 	}
 }
@@ -324,9 +358,9 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 
 		<!-- Progressbar and status -->
 		<div
-			v-show="isUploading"
+			v-show="isUploading || isPreparing"
 			:class="[$style.uploadPicker_progress, {
-				[$style.uploadPicker_progress__uploading]: isUploading,
+				[$style.uploadPicker_progress__uploading]: isUploading || isPreparing,
 				[$style.uploadPicker_progress__paused]: isPaused,
 			}]">
 			<NcProgressBar
@@ -336,7 +370,10 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 				:value="etaProgress"
 				size="medium" />
 			<p :id="progressTimeId" :class="$style.uploadPicker_progressLabel">
-				<span v-if="isPaused">
+				<span v-if="isPreparing && !isUploading">
+					{{ t('Preparing uploads') }}
+				</span>
+				<span v-else-if="isPaused">
 					{{ t('paused') /* TRANSLATORS: State of the current upload - it is paused */ }}
 				</span>
 				<span v-else-if="isOnlyAssembling">
@@ -345,43 +382,46 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 				<span v-else :title="`${etaTime} (${etaSpeed})`">
 					{{ etaTime }}
 					<!-- the speed is included in the tooltip / title so we only show it in the text content if there is enough space (not showing "a few seconds left") -->
-					<span v-if="etaSpeed && etaRaw > 31000" :class="$style.uploadPicker_progressLabelSpeed">
+					<span v-if="etaSpeed && !etaSoon" :class="$style.uploadPicker_progressLabelSpeed">
 						({{ etaSpeed }})
 					</span>
 				</span>
 			</p>
 		</div>
 
-		<!-- Cancel upload button -->
-		<NcButton
-			v-if="isUploading && !isOnlyAssembling"
-			:class="$style.uploadPicker_cancelButton"
-			:aria-label="t('Cancel uploads')"
-			variant="tertiary"
-			@click="onCancel">
-			<template #icon>
-				<NcIconSvgWrapper :path="mdiClose" />
-			</template>
-		</NcButton>
+		<!-- List of all running and finished uploads -->
+		<UploadManager
+			:eta="etaTime"
+			:paused="isPaused"
+			:preparing="isPreparing"
+			:uploading="isUploading"
+			@cancel="onCancel" />
 	</NcFilePicker>
 </template>
 
 <style module>
 .uploadPicker_progress {
 	--upload-picker-progress-width: 200px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--default-grid-baseline);
+	box-sizing: border-box;
+	/* Bar and label together are as high as the button next to them */
+	height: var(--default-clickable-area);
+	/* The label has some space below its text, so move bar and text down to center them visually */
+	padding-top: calc(0.5 * var(--default-grid-baseline));
 	width: var(--upload-picker-progress-width);
 	/* Animate show/hide */
 	max-width: 0;
 	transition: max-width var(--animation-quick) ease-in-out;
-	/* Align progress/text separation with the middle */
-	margin-top: 8px;
 }
 
 .uploadPicker_progress__uploading {
 	max-width: var(--upload-picker-progress-width);
 
 	/* Visually more pleasing spacing */
-	margin-inline: 8px 20px;
+	margin-inline: calc(2 * var(--default-grid-baseline)) var(--default-grid-baseline);
 }
 
 .uploadPicker_progress__paused {
@@ -389,6 +429,9 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 }
 
 .uploadPicker_progressLabel {
+	margin: 0;
+	/* The padding (0.5 baselines), the medium bar (1.5 baselines) and the gap (1 baseline) take the rest of the clickable area */
+	line-height: calc(var(--default-clickable-area) - 3 * var(--default-grid-baseline));
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
@@ -425,7 +468,12 @@ To use the `NcUploadPicker` component, you need to install the following package
 
 The upload picker lets users pick files – or whole directories – from their device and uploads them
 to a folder on the Nextcloud server, using the shared uploader of `@nextcloud/files/upload`.
-While uploading it shows the progress, the estimated remaining time and a button to cancel all queued uploads.
+While uploading it shows the progress and the estimated remaining time.
+A chevron next to the progress bar opens a popover with all running and finished uploads, where they can also be cancelled:
+one row per picked file or folder with a preview or file type icon, folders showing how many of their files are done.
+Once all uploads are done, successful and cancelled uploads are removed from the list, and the chevron disappears.
+Failed uploads stay in the list, with an alert icon on the chevron, until they are cleared in the popover.
+Failed uploads of files picked with this component can be retried from the popover, failed uploads started elsewhere have to be selected again.
 
 Two props are required to set it up:
 
