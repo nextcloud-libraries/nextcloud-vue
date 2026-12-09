@@ -17,7 +17,6 @@ This component displays rich text with optional autolink or [Markdown support](h
 
 		<br/>
 		Rich text:
-		<hr/>
 		<NcRichText
 			:class="{'plain-text': !useMarkdown }"
 			:text="text" :autolink="autolink" :arguments="args"
