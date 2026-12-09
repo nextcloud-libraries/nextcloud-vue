@@ -121,8 +121,8 @@
     "vue-router": "^5.6.0"
   },
   "devDependencies": {
-    "@babel/plugin-transform-typescript": "^8.1.4",
-    "@babel/preset-typescript": "^8.0.7",
+    "@babel/plugin-transform-typescript": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.5",
     "@fontsource/roboto": "^5.3.0",
     "@mdi/js": "^7.4.47",
     "@mdi/svg": "^7.4.47",
