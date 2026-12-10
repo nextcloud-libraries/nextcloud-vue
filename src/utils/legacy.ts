@@ -9,3 +9,4 @@ export const isLegacy32 = major < 32
 export const isLegacy34 = major < 34
 /** Nextcloud 32–34: keep pre–profile-hovercard avatar contacts menu. */
 export const isLegacy35 = major < 35
+export const isLegacy36 = major < 36
