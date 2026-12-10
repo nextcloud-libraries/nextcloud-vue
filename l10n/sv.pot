@@ -137,6 +137,9 @@ msgstr "Fäll ihop menyn"
 msgid "Color picker"
 msgstr "Färgväljare"
 
+msgid "Completed"
+msgstr "Slutfört"
+
 msgid "Confirm changes"
 msgstr "Bekräfta ändringar"
 
@@ -176,7 +179,7 @@ msgstr "Minska sekunder"
 
 #. TRANSLATORS: Delete key on keyboard
 msgid "Delete"
-msgstr "Delete"
+msgstr "Ta bort"
 
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
@@ -187,6 +190,11 @@ msgstr "Avmarkera {option}"
 
 msgid "do not disturb"
 msgstr "stör ej"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Redigera {label}"
 
 msgid "Edit item"
 msgstr "Redigera objektet"
@@ -202,7 +210,7 @@ msgstr "Aktivera interaktiv vy"
 
 #. TRANSLATORS: Enter key on keyboard
 msgid "Enter"
-msgstr "Enter"
+msgstr "Retur"
 
 msgid "Enter link"
 msgstr "Ange en länk"
@@ -216,7 +224,7 @@ msgstr ""
 
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
-msgstr "Escape"
+msgstr "Esc"
 
 msgid "Estimating …"
 msgstr "Beräknar …"
@@ -312,7 +320,7 @@ msgid "Medium light skin tone"
 msgstr "Mellanljus hudton"
 
 msgid "Medium skin tone"
-msgstr "Medium hudton"
+msgstr "Mellanfärgad hy"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
@@ -368,14 +376,14 @@ msgid "Objects"
 msgstr "Objekt"
 
 msgid "offline"
-msgstr "offline"
+msgstr "frånkopplad"
 
 #. TRANSLATORS: A color name for RGB(165, 184, 114)
 msgid "Olivine"
 msgstr "Olivin"
 
 msgid "online"
-msgstr "online"
+msgstr "ansluten"
 
 msgid "Open hours overlay"
 msgstr "Öppna panelen för timmar"
@@ -543,7 +551,7 @@ msgstr "Navigering för inställningar"
 
 #. TRANSLATORS: Shift key on keyboard
 msgid "Shift"
-msgstr "Shift"
+msgstr "Skift"
 
 msgid "Show details"
 msgstr "Visa detaljer"
@@ -579,6 +587,9 @@ msgstr "Starta bildspelet"
 msgid "Start typing to search"
 msgstr "Börja skriva för att söka"
 
+msgid "Steps"
+msgstr "Steg"
+
 msgid "Submit"
 msgstr "Skicka"
 
@@ -590,7 +601,7 @@ msgstr "Symboler"
 
 #. TRANSLATORS: Tab key on keyboard
 msgid "Tab"
-msgstr "Tab"
+msgstr "Tabb"
 
 msgid "Time picker"
 msgstr "Tidsväljare"

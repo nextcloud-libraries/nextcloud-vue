@@ -1,14 +1,13 @@
 # Translators:
 # Joas Schilling, 2025
-# Paul de Wit, 2025
 # Stephan Paternotte <stephan@paternottes.net>, 2025
 # Ik Jij, 2026
-# Marc Elvery, 2026
 # Rutger Kramer, 2026
+# Bram Stoelinga, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Rutger Kramer, 2026\n"
+"Last-Translator: Bram Stoelinga, 2026\n"
 "Language-Team: Dutch (https://app.transifex.com/nextcloud/teams/64236/nl/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: nl\n"
@@ -44,7 +43,7 @@ msgid "Alt"
 msgstr "Alt"
 
 msgid "Animals & Nature"
-msgstr "Dieren & Natuur"
+msgstr "Dieren en natuur"
 
 msgid "Any link"
 msgstr "Elke link"
@@ -52,6 +51,11 @@ msgstr "Elke link"
 msgid "Anything shared with the same group of people will show up here"
 msgstr ""
 "Alles dat gedeeld is met dezelfde groep mensen zal hier getoond worden"
+
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "samenvoegen"
 
 msgid "Avatar of {displayName}"
 msgstr "Avatar van {displayName}"
@@ -67,30 +71,33 @@ msgid "Back"
 msgstr "Terug"
 
 msgid "Back to provider selection"
-msgstr "Terug naar provider selectie"
+msgstr "Terug naar providerselectie"
 
 msgid "Black"
 msgstr "Zwart"
 
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
-msgstr "Blauw Paars"
+msgstr "Blauwpaars"
 
 #. TRANSLATORS: A color name for RGB(55, 148, 172)
 msgid "Boston Blue"
-msgstr "Boston Blauw"
+msgstr "Bostonblauw"
 
 msgid "busy"
 msgstr "bezig"
 
 msgid "Calendar icon"
-msgstr "Kalender-pictogram"
+msgstr "Agendapictogram"
 
 msgid "Cancel"
 msgstr "Annuleren"
 
 msgid "Cancel changes"
 msgstr "Wijzigingen annuleren"
+
+msgid "Cancel uploads"
+msgstr "Uploaden annuleren"
 
 msgid "Change name"
 msgstr "Naam wijzigen"
@@ -120,7 +127,7 @@ msgid "Close sidebar"
 msgstr "Zijbalk sluiten"
 
 msgid "Close Smart Picker"
-msgstr "Slimme Kiezer sluiten"
+msgstr "Smart Picker sluiten"
 
 msgid "Close time Picker"
 msgstr "Tijdkiezer sluiten"
@@ -130,6 +137,9 @@ msgstr "Menu inklappen"
 
 msgid "Color picker"
 msgstr "Kleurkiezer"
+
+msgid "Completed"
+msgstr "Voltooid"
 
 msgid "Confirm changes"
 msgstr "Wijzigingen bevestigen"
@@ -141,7 +151,7 @@ msgid "Copied"
 msgstr "Gekopieerd"
 
 msgid "Copy to clipboard"
-msgstr "Kopieer naar klembord"
+msgstr "Kopiëren naar klembord"
 
 #. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
 msgid "Ctrl"
@@ -154,10 +164,10 @@ msgid "Dark skin tone"
 msgstr "Donkere huidskleur"
 
 msgid "Datepicker input"
-msgstr "Datumkiezer invoer"
+msgstr "Invoerveld van datumkiezer"
 
 msgid "Datepicker menu"
-msgstr "Datumkiezer menu"
+msgstr "Menu van datumkiezer"
 
 msgid "Decrement hours"
 msgstr "Uren verminderen"
@@ -174,7 +184,7 @@ msgstr "Delete"
 
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
-msgstr "Overlopen"
+msgstr "Deluge"
 
 msgid "Deselect {option}"
 msgstr "Selectie {option} opheffen"
@@ -182,8 +192,16 @@ msgstr "Selectie {option} opheffen"
 msgid "do not disturb"
 msgstr "niet storen"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "{label} bewerken"
+
 msgid "Edit item"
 msgstr "Item bewerken"
+
+msgid "Edit profile"
+msgstr "Profiel bewerken"
 
 msgid "Emoji picker"
 msgstr "Emoji-kiezer"
@@ -202,12 +220,15 @@ msgid ""
 "Error getting related resources. Please contact your system administrator if"
 " you have any questions."
 msgstr ""
-"Fout bij het ophalen van gerelateerde bronnen. Neem contact op met uw "
-"systeembeheerder als u vragen heeft."
+"Fout bij het ophalen van gerelateerde bronnen. Neem contact op met je "
+"systeembeheerder als je vragen hebt."
 
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Schatten …"
 
 msgid "External documentation"
 msgstr "Externe documentatie"
@@ -216,7 +237,7 @@ msgid "Failed to add the item to the project"
 msgstr "Toevoegen van item aan project mislukt"
 
 msgid "Failed to create a project"
-msgstr "Project aanmaken mislukt"
+msgstr "Project maken mislukt"
 
 msgid "Failed to rename the project"
 msgstr "Project hernoemen mislukt"
@@ -232,13 +253,13 @@ msgid "Flags"
 msgstr "Vlaggen"
 
 msgid "Food & Drink"
-msgstr "Eten & Drinken"
+msgstr "Eten en drinken"
 
 msgid "Frequently used"
 msgstr "Vaak gebruikt"
 
 msgid "Go back to the list"
-msgstr "Ga terug naar de lijst"
+msgstr "Terug naar de lijst"
 
 msgid "Gold"
 msgstr "Goud"
@@ -258,14 +279,17 @@ msgstr "Minuten vermeerderen"
 msgid "Increment seconds"
 msgstr "Seconden vermeerderen"
 
+msgid "Invalid date"
+msgstr "Ongeldige datum"
+
 msgid "invisible"
-msgstr "Onzichtbaar"
+msgstr "onzichtbaar"
 
 msgid "Keyboard navigation help"
 msgstr "Hulp voor toetsenbordnavigatie"
 
 msgid "Keyboard shortcuts"
-msgstr "Toetsenbord sneltoetsen"
+msgstr "Sneltoetsen"
 
 msgid "Light skin tone"
 msgstr "Lichte huidskleur"
@@ -276,6 +300,15 @@ msgstr "Meer \"{options}\" laden"
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Laden …"
+
+msgid "Loading actions"
+msgstr "Acties laden"
+
+msgid "Loading profile"
+msgstr "Profiel laden"
+
+msgid "Local time: {time}"
+msgstr "Lokale tijd: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -310,6 +343,9 @@ msgstr "Meer opties"
 msgid "Neutral skin color"
 msgstr "Neutrale huidskleur"
 
+msgid "New"
+msgstr "Nieuw"
+
 msgid "Next"
 msgstr "Volgende"
 
@@ -320,7 +356,7 @@ msgid "Next year"
 msgstr "Volgend jaar"
 
 msgid "Nextcloud blue"
-msgstr "Nextcloud blauw"
+msgstr "Nextcloud-blauw"
 
 msgid "No color"
 msgstr "Geen kleur"
@@ -329,7 +365,7 @@ msgid "No emoji found"
 msgstr "Geen emoji gevonden"
 
 msgid "No link provider found"
-msgstr "Geen link provider gevonden"
+msgstr "Geen linkprovider gevonden"
 
 msgid "No results"
 msgstr "Geen resultaten"
@@ -389,26 +425,30 @@ msgstr "Wachtwoord is veilig"
 msgid "Pause slideshow"
 msgstr "Diavoorstelling pauzeren"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "gepauzeerd"
+
 msgid "People & Body"
-msgstr "Mensen & Lichaam"
+msgstr "Mensen en lichaam"
 
 msgid "Pick"
 msgstr "Kiezen"
 
 msgid "Pick an emoji"
-msgstr "Kies een emoji"
+msgstr "Emoji kiezen"
 
 msgid "Pick file"
-msgstr "Selecteer bestand"
+msgstr "Bestand kiezen"
 
 msgid "Pick files"
-msgstr "Selecteer bestanden"
+msgstr "Bestanden kiezen"
 
 msgid "Pick folder"
-msgstr "Selecteer map"
+msgstr "Map kiezen"
 
 msgid "Please choose a date"
-msgstr "Kies een datum"
+msgstr "Een datum kiezen"
 
 msgid "Previous"
 msgstr "Vorige"
@@ -419,8 +459,11 @@ msgstr "Vorige maand"
 msgid "Previous year"
 msgstr "Vorig jaar"
 
+msgid "Profile of {user}"
+msgstr "Profiel van {user}"
+
 msgid "Provider icon"
-msgstr "Provider-pictogram"
+msgstr "Providerpictogram"
 
 msgid "Purple"
 msgstr "Paars"
@@ -432,7 +475,7 @@ msgid "Related resources"
 msgstr "Gerelateerde bronnen"
 
 msgid "Related team resources"
-msgstr "Verwante teambronnen"
+msgstr "Gerelateerde teambronnen"
 
 msgid "Rename project"
 msgstr "Project hernoemen"
@@ -469,40 +512,43 @@ msgid "seconds ago"
 msgstr "seconden geleden"
 
 msgid "Select a tag"
-msgstr "Selecteer een label"
+msgstr "Een label selecteren"
 
 msgid "Select date"
-msgstr "Selecteer datum"
+msgstr "Datum selecteren"
 
 msgid "Select date and time"
-msgstr "Selecteer datum en tijd"
+msgstr "Datum en tijd selecteren"
 
 msgid "Select month"
-msgstr "Selecteer maand"
+msgstr "Maand selecteren"
 
 msgid "Select provider"
-msgstr "Selecteer provider"
+msgstr "Provider selecteren"
 
 msgid "Select time"
-msgstr "Selecteer tijd"
+msgstr "Tijd selecteren"
 
 msgid "Select time range"
-msgstr "Selecteer tijdsbereik"
+msgstr "Tijdsbereik selecteren"
 
 msgid "Select week"
-msgstr "Selecteer week"
+msgstr "Week selecteren"
 
 msgid "Select year"
-msgstr "Selecteer jaar"
+msgstr "Jaar selecteren"
 
 msgid "Selected"
 msgstr "Geselecteerd"
+
+msgid "Send message"
+msgstr "Bericht sturen"
 
 msgid "Settings"
 msgstr "Instellingen"
 
 msgid "Settings navigation"
-msgstr "Instellingen navigatie"
+msgstr "Navigatie van instellingen"
 
 #. TRANSLATORS: Shift key on keyboard
 msgid "Shift"
@@ -518,26 +564,32 @@ msgid "Skin tone"
 msgstr "Huidskleur"
 
 msgid "Skip to app navigation"
-msgstr "Doorgaan naar app-navigatie"
+msgstr "Doorgaan naar appnavigatie"
 
 msgid "Skip to main content"
 msgstr "Naar hoofdinhoud gaan"
 
 msgid "Smart Picker"
-msgstr "Slimme Kiezer"
+msgstr "Smart Picker"
 
 msgid "Smileys & Emotion"
-msgstr "Smileys & Emotie"
+msgstr "Smileys en emoties"
 
 #. TRANSLATORS: Space key on keyboard
 msgid "Space"
 msgstr "Space"
+
+msgid "Start call"
+msgstr "Oproep starten"
 
 msgid "Start slideshow"
 msgstr "Diavoorstelling starten"
 
 msgid "Start typing to search"
 msgstr "Start met typen om te zoeken"
+
+msgid "Steps"
+msgstr "Stappen"
 
 msgid "Submit"
 msgstr "Indienen"
@@ -562,7 +614,7 @@ msgid "Toggle overlay"
 msgstr "Overlay wisselen"
 
 msgid "Travel & Places"
-msgstr "Reizen & Plaatsen"
+msgstr "Reizen en plaatsen"
 
 msgid "Type to search for existing projects"
 msgstr "Typ om te zoeken naar bestaande projecten"
@@ -577,19 +629,28 @@ msgid "Undo changes"
 msgstr "Wijzigingen ongedaan maken"
 
 msgid "Upload file"
-msgstr "Upload bestand"
+msgstr "Bestand uploaden"
 
 msgid "Upload files"
-msgstr "Upload bestanden"
+msgstr "Bestanden uploaden"
 
 msgid "Upload folder"
-msgstr "Upload mappen"
+msgstr "Map uploaden"
+
+msgid "Upload from device"
+msgstr "Uploaden vanaf apparaat"
+
+msgid "Upload progress"
+msgstr "Uploadvoortgang"
 
 msgid "Uploading …"
-msgstr "Bezig met uploaden ..."
+msgstr "Uploaden …"
 
 msgid "User status: {status}"
 msgstr "Gebruikersstatus: {status}"
+
+msgid "View profile"
+msgstr "Profiel bekijken"
 
 msgid "View team"
 msgstr "Team bekijken"
@@ -608,7 +669,7 @@ msgid "Widget height"
 msgstr "Hoogte van widget"
 
 msgid "Write a message …"
-msgstr "Schrijf een bericht …"
+msgstr "Een bericht schrijven …"
 
 msgid "Year picker"
 msgstr "Jaarkiezer"
