@@ -15,7 +15,7 @@ import type { VueClassType } from '../../utils/VueTypes.ts'
 import { useSlots } from 'vue'
 import { useNcFormBox } from '../../components/NcFormBox/useNcFormBox.ts'
 import { createElementId } from '../../utils/createElementId.ts'
-import { isLegacy32 } from '../../utils/legacy.ts'
+import { isLegacy32, isLegacy36 } from '../../utils/legacy.ts'
 
 const props = withDefaults(defineProps<{
 	/** Interactive item element's tag */
@@ -57,6 +57,7 @@ const hasDescription = () => !!props.description || !!slots.description
 			{
 				[$style.formBoxItem_inverted]: invertedAccent && hasDescription(),
 				[$style.formBoxItem_legacy]: isLegacy32,
+				[$style.formBoxItem_legacy36]: isLegacy36,
 			},
 		]">
 		<span :class="$style.formBoxItem__content">
@@ -94,10 +95,8 @@ const hasDescription = () => !!props.description || !!slots.description
 	--nc-form-box-item-min-height: 40px; // Special size defined by the design
 	--form-element-label-offset: calc(var(--border-radius-element) + var(--default-grid-baseline));
 	--form-element-label-padding: calc(var(--form-element-label-offset) - var(--nc-form-box-item-border-width));
-	// New colors we don't yet have in theming
-	// TODO: add new colors to the theming
-	--color-primary-element-extra-light: hsl(from var(--color-primary-element-light) h s calc(l * 1.045));
-	--color-primary-element-extra-light-hover: hsl(from var(--color-primary-element-light-hover) h s calc(l * 1.045));
+	--color-primary-element-extra-light: var(--color-primary-element-light);
+	--color-primary-element-extra-light-hover: var(--color-primary-element-light-hover);
 	position: relative;
 	display: flex;
 	align-items: center;
@@ -143,6 +142,12 @@ const hasDescription = () => !!props.description || !!slots.description
 	&.formBoxItem_legacy {
 		--nc-form-box-item-border-width: 0px;
 		border: none;
+	}
+
+	// Before Nextcloud 36 the theming light colors are darker
+	&.formBoxItem_legacy36 {
+		--color-primary-element-extra-light: hsl(from var(--color-primary-element-light) h s calc(l * 1.045));
+		--color-primary-element-extra-light-hover: hsl(from var(--color-primary-element-light-hover) h s calc(l * 1.045));
 	}
 
 	&.formBoxItem_inverted {
