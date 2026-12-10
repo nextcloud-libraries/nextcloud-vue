@@ -10,7 +10,7 @@ import type { VueClassType } from '../../utils/VueTypes.ts'
 import { provide, useTemplateRef } from 'vue'
 import { NC_FORM_BOX_CONTEXT_KEY, useNcFormBox } from '../../components/NcFormBox/useNcFormBox.ts'
 import { createElementId } from '../../utils/createElementId.ts'
-import { isLegacy } from '../../utils/legacy.ts'
+import { isLegacy, isLegacy36 } from '../../utils/legacy.ts'
 
 defineOptions({ inheritAttrs: false })
 
@@ -94,6 +94,7 @@ function focus(options?: FocusOptions) {
 			{
 				[$style.formBoxItem_inverted]: invertedAccent && hasDescription(),
 				[$style.formBoxItem_legacy]: isLegacy,
+				[$style.formBoxItem_legacy36]: isLegacy36,
 				[$style.formBoxItem_error]: variant === 'error',
 			},
 		]">
@@ -131,10 +132,8 @@ function focus(options?: FocusOptions) {
 	--nc-form-box-item-active-scale: 0.985;
 	--form-element-label-offset: calc(var(--border-radius-element) + var(--default-grid-baseline));
 	--form-element-label-padding: calc(var(--form-element-label-offset) - var(--nc-form-box-item-border-width));
-	// New colors we don't yet have in theming
-	// TODO: add new colors to the theming
-	--color-primary-element-extra-light: hsl(from var(--color-primary-element-light) h s calc(l * 1.045));
-	--color-primary-element-extra-light-hover: hsl(from var(--color-primary-element-light-hover) h s calc(l * 1.045));
+	--color-primary-element-extra-light: var(--color-primary-element-light);
+	--color-primary-element-extra-light-hover: var(--color-primary-element-light-hover);
 	position: relative;
 	display: flex;
 	align-items: center;
@@ -185,6 +184,12 @@ function focus(options?: FocusOptions) {
 	&.formBoxItem_legacy {
 		--nc-form-box-item-border-width: 0px;
 		border: none;
+	}
+
+	// Before Nextcloud 36 the theming light colors are darker
+	&.formBoxItem_legacy36 {
+		--color-primary-element-extra-light: hsl(from var(--color-primary-element-light) h s calc(l * 1.045));
+		--color-primary-element-extra-light-hover: hsl(from var(--color-primary-element-light-hover) h s calc(l * 1.045));
 	}
 
 	&.formBoxItem_inverted {
