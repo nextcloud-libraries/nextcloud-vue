@@ -353,7 +353,7 @@ Just set the `pinned` prop.
 						<!-- @slot Slot for the optional leading icon. This slots get the `active`-slot attribute passed which is based on the vue-routers active route or the `active` prop. -->
 						<slot v-else name="icon" :active="active || (to && isActive)" />
 					</div>
-					<span class="app-navigation-entry__name" :class="{ 'hidden-visually': editingActive }">
+					<span class="app-navigation-entry__name" dir="auto" :class="{ 'hidden-visually': editingActive }">
 						{{ name }}
 					</span>
 					<div v-if="editingActive" class="editingContainer">
@@ -369,7 +369,7 @@ Just set the `pinned` prop.
 
 				<!-- undo entry -->
 				<div v-if="undo" class="app-navigation-entry__deleted">
-					<div class="app-navigation-entry__deleted-description">
+					<div class="app-navigation-entry__deleted-description" dir="auto">
 						{{ name }}
 					</div>
 				</div>
