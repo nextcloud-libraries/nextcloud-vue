@@ -141,6 +141,25 @@ describe('NcReferenceWidget.vue', () => {
 		expect(log).toHaveBeenCalledTimes(1)
 	})
 
+	it('keeps a widget that was back in the viewport in the meantime', async () => {
+		vi.useFakeTimers()
+		onTestFinished(() => {
+			vi.useRealTimers()
+		})
+		mount(NcReferenceWidget, { props: { reference } })
+		await flushPromises()
+		await intersect(true)
+
+		await intersect(false)
+		await vi.advanceTimersByTimeAsync(2 * 60 * 1000)
+		await intersect(true)
+		await intersect(false)
+		await vi.advanceTimersByTimeAsync(2 * 60 * 1000)
+
+		expect(render).toHaveBeenCalledTimes(1)
+		expect(destroy).not.toHaveBeenCalled()
+	})
+
 	it('renders a widget again that was destroyed while it was out of the viewport', async () => {
 		vi.useFakeTimers()
 		onTestFinished(() => {
