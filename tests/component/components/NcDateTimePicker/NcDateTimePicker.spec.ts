@@ -50,7 +50,7 @@ const l10nTestcases = [
 
 for (const [type, modelValue, locale, expectedValue] of l10nTestcases) {
 	test(`Handle localized formatting for date with type: ${type} formatted in locale ${locale}`, async ({ mount, page }) => {
-		page.addScriptTag({ content: `document.getElementsByTagName('html')[0].dataset.locale = "${locale}";` })
+		await page.addScriptTag({ content: `document.getElementsByTagName('html')[0].dataset.locale = "${locale}";` })
 		await mount(NcDateTimePicker, {
 			props: {
 				modelValue,
@@ -70,7 +70,7 @@ const customFormatTestcases = [
 ] as const
 for (const [type, format, modelValue, locale, expectedValue] of customFormatTestcases) {
 	test(`Handle format ${format} for type ${type} with locale ${locale}`, async ({ mount, page }) => {
-		page.addScriptTag({ content: `document.getElementsByTagName('html')[0].dataset.locale = "${locale}";` })
+		await page.addScriptTag({ content: `document.getElementsByTagName('html')[0].dataset.locale = "${locale}";` })
 		await mount(NcDateTimePicker, {
 			props: {
 				modelValue,
@@ -96,7 +96,7 @@ const textInputTestCases = [
 ] as const
 for (const [type, locale, textInput, expectedValue] of textInputTestCases) {
 	test(`Handle text input for date with type: ${type} and locale ${locale}`, async ({ mount, page }) => {
-		page.addScriptTag({ content: `document.getElementsByTagName('html')[0].dataset.locale = "${locale}";` })
+		await page.addScriptTag({ content: `document.getElementsByTagName('html')[0].dataset.locale = "${locale}";` })
 		const { promise: emittedValuePromise, resolve: onEmitValue } = Promise.withResolvers<Date | [Date, Date]>()
 		await mount(NcDateTimePicker, {
 			props: {
@@ -193,7 +193,7 @@ test('Pick a date', async ({ mount, page }) => {
 	await page.getByRole('textbox').click()
 	await expect(page.getByRole('dialog', { name: 'Datepicker menu' })).toBeVisible()
 
-	page.getByRole('dialog', { name: 'Datepicker menu' })
+	await page.getByRole('dialog', { name: 'Datepicker menu' })
 		.getByRole('gridcell', { name: '13' })
 		.click()
 
