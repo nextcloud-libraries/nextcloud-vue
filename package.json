@@ -148,7 +148,7 @@
     "file-loader": "^6.2.0",
     "gettext-extractor": "^4.0.6",
     "gettext-parser": "^10.0.0",
-    "glob": "^15.0.0",
+    "glob": "^15.0.2",
     "jsdom": "^31.0.1",
     "remark-gfm": "^4.0.1",
     "sass": "^1.108.2",
