@@ -134,6 +134,9 @@ msgstr "Roghchlár Laghdaigh"
 msgid "Color picker"
 msgstr "Roghnóir dathanna"
 
+msgid "Completed"
+msgstr "Críochnaithe"
+
 msgid "Confirm changes"
 msgstr "Deimhnigh na hathruithe"
 
@@ -185,6 +188,11 @@ msgstr "Díroghnaigh {option}"
 
 msgid "do not disturb"
 msgstr "ná cur as"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Cuir {label} in eagar"
 
 msgid "Edit item"
 msgstr "Cuir mír in eagar"
@@ -579,6 +587,9 @@ msgstr "Tosaigh taispeántas sleamhnán"
 
 msgid "Start typing to search"
 msgstr "Tosaigh ag clóscríobh chun cuardach a dhéanamh"
+
+msgid "Steps"
+msgstr "Céimeanna"
 
 msgid "Submit"
 msgstr "Cuir isteach"
