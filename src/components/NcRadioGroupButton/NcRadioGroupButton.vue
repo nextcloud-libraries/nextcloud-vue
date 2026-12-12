@@ -80,8 +80,9 @@ function onUpdate() {
 			:aria-label="label ? undefined : ariaLabel"
 			:class="$style.radioGroupButton__input"
 			:checked="isChecked"
-			type="radio"
 			:disabled
+			:name="radioGroup?.name"
+			type="radio"
 			:value
 			@input="onUpdate">
 	</div>
