@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+
 // make sure the id is unique
 window._nc_vue_element_id = window._nc_vue_element_id ?? 0
 

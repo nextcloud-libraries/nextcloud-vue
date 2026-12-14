@@ -1,8 +1,9 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2024 Nick Frasser <https://nfrasser.com>
  * SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+
 import type { IntermediateRepresentation } from 'linkifyjs'
 
 import escapeHTML from 'escape-html'
