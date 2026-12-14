@@ -145,7 +145,7 @@
     "eslint": "^10.16.0",
     "gettext-extractor": "^4.0.6",
     "gettext-parser": "^10.0.1",
-    "glob": "^15.0.2",
+    "glob": "^15.0.3",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.35",
     "remark-gfm": "^4.0.1",
