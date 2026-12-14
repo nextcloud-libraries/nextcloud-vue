@@ -105,7 +105,7 @@ describe('Foo', () => {
 			},
 		})
 
-		expect(wrapper.text()).toEqual('Testwith a link to https://example.com - go visit it')
+		expect(wrapper.text()).toEqual('Testwith a link to example.com - go visit it')
 		expect(wrapper.find('a').attributes('href')).toEqual('https://example.com')
 	})
 
@@ -117,7 +117,7 @@ describe('Foo', () => {
 			},
 		})
 
-		expect(wrapper.text()).toEqual('Testwith a link to https://example.com \n go visit it')
+		expect(wrapper.text()).toEqual('Testwith a link to example.com \n go visit it')
 		expect(wrapper.find('a').attributes('href')).toEqual('https://example.com')
 		expect(wrapper.html()).toContain('\n    go visit it')
 	})
@@ -129,7 +129,7 @@ describe('Foo', () => {
 				autolink: true,
 			},
 		})
-		expect(wrapper.text()).toEqual('Test with a link to (https://example.com) - go visit it')
+		expect(wrapper.text()).toEqual('Test with a link to (example.com) - go visit it')
 		expect(wrapper.find('a').attributes('href')).toEqual('https://example.com')
 	})
 
@@ -140,7 +140,7 @@ describe('Foo', () => {
 				autolink: true,
 			},
 		})
-		expect(wrapper.text()).toEqual('Test with a link to (https://example.com/Link%20(Sub)) - go visit it')
+		expect(wrapper.text()).toEqual('Test with a link to (example.com/Link%20(Sub)) - go visit it')
 		expect(wrapper.find('a').attributes('href')).toEqual('https://example.com/Link%20(Sub)')
 	})
 
@@ -152,7 +152,7 @@ describe('Foo', () => {
 				useMarkdown: true,
 			},
 		})
-		expect(wrapper.text()).toEqual('Test with a link to (https://example.com/Link%20(Sub)) - go visit it')
+		expect(wrapper.text()).toEqual('Test with a link to (example.com/Link%20(Sub)) - go visit it')
 		expect(wrapper.find('a').attributes('href')).toEqual('https://example.com/Link%20(Sub)')
 	})
 
@@ -163,7 +163,7 @@ describe('Foo', () => {
 				autolink: true,
 			},
 		})
-		expect(wrapper.text()).toEqual('Testwith a link to https://example.com:444 - go visit it')
+		expect(wrapper.text()).toEqual('Testwith a link to example.com:444 - go visit it')
 		expect(wrapper.find('a').attributes('href')).toEqual('https://example.com:444')
 	})
 
@@ -174,8 +174,35 @@ describe('Foo', () => {
 				autolink: true,
 			},
 		})
-		expect(wrapper.text()).toEqual('Testwith a link to https://127.0.0.1/status.php - go visit it')
+		expect(wrapper.text()).toEqual('Testwith a link to 127.0.0.1/status.php - go visit it')
 		expect(wrapper.find('a').attributes('href')).toEqual('https://127.0.0.1/status.php')
+	})
+
+	it.each([
+		['without markdown', {}],
+		['with markdown', { useMarkdown: true }],
+		['with extended markdown', { useExtendedMarkdown: true }],
+	])('hides https:// but keeps http:// in link text %s', async (_, props) => {
+		const wrapper = mount(NcRichText, {
+			props: {
+				text: 'Secure https://example.com and insecure http://example.org',
+				autolink: true,
+				...props,
+			},
+		})
+		const links = wrapper.findAll('a')
+		expect(links.map((link) => link.text())).toEqual(['example.com', 'http://example.org'])
+		expect(links.map((link) => link.attributes('href'))).toEqual(['https://example.com', 'http://example.org'])
+	})
+
+	it('keeps https:// in link text that differs from the URL', async () => {
+		const wrapper = mount(NcRichText, {
+			props: {
+				text: '[https://example.com](https://example.com/page)',
+				useMarkdown: true,
+			},
+		})
+		expect(wrapper.find('a').text()).toEqual('https://example.com')
 	})
 
 	it('properly formats markdown', async () => {
@@ -231,7 +258,7 @@ describe('Foo', () => {
 				useMarkdown: false,
 			},
 		})
-		expect(wrapper.text()).toEqual('**Testwith** a ~~link~~ *to* [Link](https://example:1337) - go visit it')
+		expect(wrapper.text()).toEqual('**Testwith** a ~~link~~ *to* [Link](example:1337) - go visit it')
 	})
 
 	it('formats interactive checkbox with extended markdown', async () => {

@@ -439,7 +439,8 @@ test.describe('links', () => {
 				.toHaveAttribute('href', href)
 		})
 	}
-	testLink('autolink', { text: 'https://autolink.me' })
+	testLink('autolink', { text: 'https://autolink.me', name: 'autolink.me' })
+	testLink('insecure autolink', { text: 'http://autolink.me' })
 	testLink('relative link', { text: '[hello](/world)', href: '/world', name: 'hello' })
 	testLink('absolute link', { text: '[hello](https://nextcloud.com)', href: 'https://nextcloud.com', name: 'hello' })
 	testLink('tel link', { text: '[hello](tel:+49123456789)', href: 'tel:+49123456789', name: 'hello' })
