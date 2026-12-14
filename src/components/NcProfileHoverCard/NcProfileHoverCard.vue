@@ -602,7 +602,9 @@ async function fetchUserStatus(userId: string): Promise<IUserStatus> {
 								:href="profileUrl">
 								<h2>{{ resolvedDisplayName }}</h2>
 							</a>
-							<h2 v-else>{{ resolvedDisplayName }}</h2>
+							<h2 v-else>
+								{{ resolvedDisplayName }}
+							</h2>
 							<span
 								v-if="profileData.pronouns"
 								class="profile-hover-card__header__container__pronoun-separator">·</span>
