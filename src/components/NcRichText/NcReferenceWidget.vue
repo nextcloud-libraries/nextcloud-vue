@@ -94,7 +94,7 @@ const ariaValueNow = computed(() => {
 })
 
 const referenceHasInteractiveView = computed(() => {
-	return hasCustomWidget.value && hasInteractiveView(props.reference.richObjectType)
+	return hasCustomWidget.value && hasInteractiveView(props.reference.richObjectType, widgetRoot.value)
 })
 
 const noAccess = computed(() => {
