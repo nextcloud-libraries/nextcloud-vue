@@ -163,10 +163,21 @@ export function getRoute(router: Router | null, url: string): string | null {
 	const relativeUrl = isAbsoluteURL ? removePrefixes(url, getBaseUrl(), '/index.php') : url
 
 	// Router base relative to the instance root (app-base above)
-	const relativeRouterBase = removePrefixes(router.options.history.base, getRootUrl(), '/index.php')
+	// In hash mode the base ends with "/#", which is not a part of the URL path
+	const relativeRouterBase = removePrefixes(router.options.history.base, getRootUrl(), '/index.php').replace(/\/?#.*$/, '')
+
+	// URL is outside the router base => not an app route
+	if (!relativeUrl.startsWith(relativeRouterBase)) {
+		return null
+	}
 
 	// Root route may have an empty '' path, fallback to '/'
-	const potentialRouterPath = removePrefixes(relativeUrl, relativeRouterBase) || '/'
+	const potentialRouterPath = relativeUrl.slice(relativeRouterBase.length) || '/'
+
+	// URL only shares a prefix with the router base, for example, /apps/files-other and /apps/files
+	if (!/^[/?#]/.test(potentialRouterPath)) {
+		return null
+	}
 
 	// Check if there is actually matching route in the router for this path
 	const route = router.resolve(potentialRouterPath)
