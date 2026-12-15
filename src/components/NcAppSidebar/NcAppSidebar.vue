@@ -1803,11 +1803,11 @@ $desc-height: $desc-name-height + $desc-subname-height;
 	}
 }
 
-// Make the sidebar full-width on small screens
+// Make the sidebar fill the content area on small screens
 @media only screen and (max-width: $breakpoint-small-mobile) {
 	.app-sidebar {
 		position: absolute;
-		--app-sidebar-width: 100vw;
+		--app-sidebar-width: 100%;
 	}
 }
 
