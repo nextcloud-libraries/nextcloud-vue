@@ -272,7 +272,7 @@ export default {
 			</template>
 			<NcProfileHoverCard
 				:user="user"
-				:displayName="hoverCardDisplayName"
+				:display-name="hoverCardDisplayName"
 				:open="contactsMenuOpenState"
 				:actions="hoverCardActions"
 				:actions-loading="contactsMenuLoading"

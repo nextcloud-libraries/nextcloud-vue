@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: Zeste de Savoir (https://zestedesavoir.com)
  * SPDX-FileCopyrightText: 2023 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: MIT
