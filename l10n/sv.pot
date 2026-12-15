@@ -147,7 +147,7 @@ msgid "Connect items to a project to make them easier to find"
 msgstr "Koppla objekt till ett projekt så blir de lättare att hitta"
 
 msgid "Copied"
-msgstr "Kopierat"
+msgstr "Kopierad"
 
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
@@ -320,7 +320,7 @@ msgid "Medium light skin tone"
 msgstr "Medelljus hudton"
 
 msgid "Medium skin tone"
-msgstr "Mellanmörk hudton"
+msgstr "Mellanljus hudton"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
@@ -331,7 +331,7 @@ msgid "Month picker"
 msgstr "Månadsväljare"
 
 msgid "Month picker overlay"
-msgstr "Panel för månadsväljare"
+msgstr "Panel för månadsväljaren"
 
 msgid "More items …"
 msgstr "Fler objekt …"
@@ -386,7 +386,7 @@ msgid "online"
 msgstr "ansluten"
 
 msgid "Open hours overlay"
-msgstr "Öppna timpanelen"
+msgstr "Öppna timväljaren"
 
 msgid "Open link to \"{resourceName}\""
 msgstr "Öppna länken till \"{resourceName}\""
@@ -395,16 +395,16 @@ msgid "Open menu"
 msgstr "Öppna menyn"
 
 msgid "Open minutes overlay"
-msgstr "Öppna minutpanelen"
+msgstr "Öppna minutväljaren"
 
 msgid "Open months overlay"
-msgstr "Öppna månadspanelen"
+msgstr "Öppna månadsväljaren"
 
 msgid "Open navigation"
 msgstr "Öppna navigeringen"
 
 msgid "Open seconds overlay"
-msgstr "Öppna sekundpanelen"
+msgstr "Öppna sekundväljaren"
 
 msgid "Open sidebar"
 msgstr "Öppna sidofältet"
@@ -413,7 +413,7 @@ msgid "Open time picker"
 msgstr "Öppna tidsväljaren"
 
 msgid "Open years overlay"
-msgstr "Öppna årspanelen"
+msgstr "Öppna årsväljaren"
 
 msgid "Options"
 msgstr "Alternativ"
