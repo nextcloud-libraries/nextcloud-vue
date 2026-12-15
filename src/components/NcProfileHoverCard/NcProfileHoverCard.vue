@@ -584,12 +584,12 @@ async function fetchUserStatus(userId: string): Promise<IUserStatus> {
 						<NcAvatar
 							class="avatar"
 							:user="profileData.userId"
-							:displayName="resolvedDisplayName"
+							:display-name="resolvedDisplayName"
 							:size="96"
-							disableMenu
-							disableTooltip
-							:preloadedUserStatus="avatarUserStatus"
-							:isNoUser="!profileData.isUserAvatarVisible" />
+							disable-menu
+							disable-tooltip
+							:preloaded-user-status="avatarUserStatus"
+							:is-no-user="!profileData.isUserAvatarVisible" />
 					</component>
 					<div
 						v-else
@@ -602,7 +602,9 @@ async function fetchUserStatus(userId: string): Promise<IUserStatus> {
 								:href="profileUrl">
 								<h2>{{ resolvedDisplayName }}</h2>
 							</a>
-							<h2 v-else>{{ resolvedDisplayName }}</h2>
+							<h2 v-else>
+								{{ resolvedDisplayName }}
+							</h2>
 							<span
 								v-if="profileData.pronouns"
 								class="profile-hover-card__header__container__pronoun-separator">·</span>
@@ -633,12 +635,12 @@ async function fetchUserStatus(userId: string): Promise<IUserStatus> {
 							<NcAvatar
 								class="avatar"
 								:user="profileData.userId"
-								:displayName="resolvedDisplayName"
+								:display-name="resolvedDisplayName"
 								:size="135"
-								disableMenu
-								disableTooltip
-								:preloadedUserStatus="avatarUserStatus"
-								:isNoUser="!profileData.isUserAvatarVisible" />
+								disable-menu
+								disable-tooltip
+								:preloaded-user-status="avatarUserStatus"
+								:is-no-user="!profileData.isUserAvatarVisible" />
 						</component>
 
 						<div class="user-actions">
@@ -743,7 +745,7 @@ async function fetchUserStatus(userId: string): Promise<IUserStatus> {
 								{{ profileData.headline }}
 							</h3>
 							<div v-if="profileData.biography" class="profile-hover-card__blocks-biography">
-								<NcRichText :text="profileData.biography" useExtendedMarkdown />
+								<NcRichText :text="profileData.biography" use-extended-markdown />
 							</div>
 						</template>
 					</div>

@@ -39,17 +39,17 @@ const props = withDefaults(defineProps<{
 	/**
 	 * The model value (selected color).
 	 */
-	modelValue?: string // eslint-disable-line vue/no-unused-properties -- used by useModelMigration
+	modelValue?: string
 
 	/**
 	 * @deprecated use `modelValue`
 	 */
-	value?: string // eslint-disable-line vue/no-unused-properties -- used by useModelMigration
+	value?: string
 
 	/**
 	 * Current open state of the color picker
 	 */
-	open?: boolean // eslint-disable-line vue/no-unused-properties -- used by useVModel
+	open?: boolean
 
 	/**
 	 * Provide a custom array of colors to show.
