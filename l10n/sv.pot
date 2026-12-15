@@ -314,13 +314,13 @@ msgid "Mariner"
 msgstr "Marinblå"
 
 msgid "Medium dark skin tone"
-msgstr "Mörk mellanton för hud"
+msgstr "Medelmörk hudton"
 
 msgid "Medium light skin tone"
-msgstr "Ljus mellanton för hud"
+msgstr "Medelljus hudton"
 
 msgid "Medium skin tone"
-msgstr "Mellanljus hudton"
+msgstr "Mellanmörk hudton"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
@@ -655,7 +655,7 @@ msgid "View team"
 msgstr "Visa teamet"
 
 msgid "W"
-msgstr "V"
+msgstr "W"
 
 #. TRANSLATORS: A color name for RGB(211, 169, 103)
 msgid "Whiskey"
