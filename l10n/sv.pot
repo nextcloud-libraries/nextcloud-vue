@@ -147,7 +147,7 @@ msgid "Connect items to a project to make them easier to find"
 msgstr "Koppla objekt till ett projekt så blir de lättare att hitta"
 
 msgid "Copied"
-msgstr "Kopierat"
+msgstr "Kopierad"
 
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
@@ -320,7 +320,7 @@ msgid "Medium light skin tone"
 msgstr "Medelljus hudton"
 
 msgid "Medium skin tone"
-msgstr "Mellanmörk hudton"
+msgstr "Mellanljus hudton"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
