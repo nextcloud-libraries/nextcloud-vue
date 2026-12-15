@@ -28,7 +28,6 @@ const title = computed(() => open.value ? t('Close navigation') : t('Open naviga
 			:aria-expanded="open ? 'true' : 'false'"
 			:aria-label="title"
 			:title
-			variant="tertiary"
 			@click="open = !open">
 			<template #icon>
 				<NcIconSvgWrapper :path="mdiDockLeft" directional />
@@ -43,9 +42,5 @@ const title = computed(() => open.value ? t('Close navigation') : t('Open naviga
 	top: var(--app-navigation-padding);
 	inset-inline-end: calc(0px - var(--app-navigation-padding));
 	margin-inline-end: calc(-1 * var(--default-clickable-area));
-}
-
-button.app-navigation-toggle {
-	background-color: var(--color-main-background);
 }
 </style>
