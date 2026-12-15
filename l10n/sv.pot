@@ -320,7 +320,7 @@ msgid "Medium light skin tone"
 msgstr "Mellanljus hudton"
 
 msgid "Medium skin tone"
-msgstr "Mellanfärgad hy"
+msgstr "Mellanmörk hudton"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
@@ -386,7 +386,7 @@ msgid "online"
 msgstr "ansluten"
 
 msgid "Open hours overlay"
-msgstr "Öppna panelen för timmar"
+msgstr "Öppna timpanelen"
 
 msgid "Open link to \"{resourceName}\""
 msgstr "Öppna länken till \"{resourceName}\""
@@ -395,16 +395,16 @@ msgid "Open menu"
 msgstr "Öppna menyn"
 
 msgid "Open minutes overlay"
-msgstr "Öppna panelen för minuter"
+msgstr "Öppna minutpanelen"
 
 msgid "Open months overlay"
-msgstr "Öppna panelen för månader"
+msgstr "Öppna månadspanelen"
 
 msgid "Open navigation"
 msgstr "Öppna navigeringen"
 
 msgid "Open seconds overlay"
-msgstr "Öppna panelen för sekunder"
+msgstr "Öppna sekundpanelen"
 
 msgid "Open sidebar"
 msgstr "Öppna sidofältet"
@@ -413,7 +413,7 @@ msgid "Open time picker"
 msgstr "Öppna tidsväljaren"
 
 msgid "Open years overlay"
-msgstr "Öppna panelen för år"
+msgstr "Öppna årspanelen"
 
 msgid "Options"
 msgstr "Alternativ"
@@ -572,7 +572,7 @@ msgid "Smart Picker"
 msgstr "Smartväljare"
 
 msgid "Smileys & Emotion"
-msgstr "Smileys och känslor"
+msgstr "Smilisar och känslor"
 
 #. TRANSLATORS: Space key on keyboard
 msgid "Space"
