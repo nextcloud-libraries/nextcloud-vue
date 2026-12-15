@@ -148,6 +148,8 @@ describe('NcAppSettingsDialog: Sections registration', () => {
 
 describe('NcAppSettingsDialog: Navigation', () => {
 	it('moves focus to the section on navigation click', async () => {
+		// jsdom has no layout, give the dialog a desktop width so the navigation is not collapsed
+		vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(1000)
 		const wrapper = mount(NcAppSettingsDialog, {
 			slots: {
 				default: () => h('section', { id: 'settings-section_test_id', tabindex: -1 }),
@@ -172,5 +174,6 @@ describe('NcAppSettingsDialog: Navigation', () => {
 		await wrapper.find('nav a').trigger('click')
 		expect(document.activeElement).toBe(section)
 		wrapper.unmount()
+		vi.restoreAllMocks()
 	})
 })
