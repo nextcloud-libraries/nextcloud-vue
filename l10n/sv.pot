@@ -324,8 +324,8 @@ msgstr "Mellanljus hudton"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
-msgstr[0] "Meddelandets gräns på %n tecken har nåtts"
-msgstr[1] "Meddelandets gräns på %n tecken har nåtts"
+msgstr[0] "Gränsen på %n tecken per meddelande har nåtts"
+msgstr[1] "Gränsen på %n tecken per meddelande har nåtts"
 
 msgid "Month picker"
 msgstr "Månadsväljare"
