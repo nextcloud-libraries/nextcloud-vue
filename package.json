@@ -146,7 +146,7 @@
     "gettext-extractor": "^4.0.6",
     "gettext-parser": "^10.0.1",
     "glob": "^15.0.3",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "postcss": "^8.5.35",
     "remark-gfm": "^4.0.1",
     "sass": "^1.109.0",
