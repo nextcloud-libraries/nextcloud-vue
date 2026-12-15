@@ -169,13 +169,13 @@ msgid "Datepicker menu"
 msgstr "Meny för datumväljare"
 
 msgid "Decrement hours"
-msgstr "Minska timmar"
+msgstr "Minska antalet timmar"
 
 msgid "Decrement minutes"
-msgstr "Minska minuter"
+msgstr "Minska antalet minuter"
 
 msgid "Decrement seconds"
-msgstr "Minska sekunder"
+msgstr "Minska antalet sekunder"
 
 #. TRANSLATORS: Delete key on keyboard
 msgid "Delete"
@@ -270,13 +270,13 @@ msgid "Hide password"
 msgstr "Dölj lösenordet"
 
 msgid "Increment hours"
-msgstr "Öka timmar"
+msgstr "Öka antalet timmar"
 
 msgid "Increment minutes"
-msgstr "Öka minuter"
+msgstr "Öka antalet minuter"
 
 msgid "Increment seconds"
-msgstr "Öka sekunder"
+msgstr "Öka antalet sekunder"
 
 msgid "Invalid date"
 msgstr "Ogiltigt datum"
@@ -314,18 +314,18 @@ msgid "Mariner"
 msgstr "Marinblå"
 
 msgid "Medium dark skin tone"
-msgstr "Mellanmörk hudton"
+msgstr "Mörk mellanton för hud"
 
 msgid "Medium light skin tone"
-msgstr "Mellanljus hudton"
+msgstr "Ljus mellanton för hud"
 
 msgid "Medium skin tone"
-msgstr "Mellanfärgad hy"
+msgstr "Mellanljus hudton"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
-msgstr[0] "Meddelandets gräns på %n tecken har nåtts"
-msgstr[1] "Meddelandets gräns på %n tecken har nåtts"
+msgstr[0] "Gränsen på %n tecken per meddelande har nåtts"
+msgstr[1] "Gränsen på %n tecken per meddelande har nåtts"
 
 msgid "Month picker"
 msgstr "Månadsväljare"
@@ -386,7 +386,7 @@ msgid "online"
 msgstr "ansluten"
 
 msgid "Open hours overlay"
-msgstr "Öppna panelen för timmar"
+msgstr "Öppna timpanelen"
 
 msgid "Open link to \"{resourceName}\""
 msgstr "Öppna länken till \"{resourceName}\""
@@ -395,16 +395,16 @@ msgid "Open menu"
 msgstr "Öppna menyn"
 
 msgid "Open minutes overlay"
-msgstr "Öppna panelen för minuter"
+msgstr "Öppna minutpanelen"
 
 msgid "Open months overlay"
-msgstr "Öppna panelen för månader"
+msgstr "Öppna månadspanelen"
 
 msgid "Open navigation"
 msgstr "Öppna navigeringen"
 
 msgid "Open seconds overlay"
-msgstr "Öppna panelen för sekunder"
+msgstr "Öppna sekundpanelen"
 
 msgid "Open sidebar"
 msgstr "Öppna sidofältet"
@@ -413,7 +413,7 @@ msgid "Open time picker"
 msgstr "Öppna tidsväljaren"
 
 msgid "Open years overlay"
-msgstr "Öppna panelen för år"
+msgstr "Öppna årspanelen"
 
 msgid "Options"
 msgstr "Alternativ"
@@ -572,7 +572,7 @@ msgid "Smart Picker"
 msgstr "Smartväljare"
 
 msgid "Smileys & Emotion"
-msgstr "Smileys och känslor"
+msgstr "Smilisar och känslor"
 
 #. TRANSLATORS: Space key on keyboard
 msgid "Space"
@@ -594,7 +594,7 @@ msgid "Submit"
 msgstr "Skicka"
 
 msgid "Switch AM/PM mode"
-msgstr "Växla AM/PM-läge"
+msgstr "Växla mellan AM och PM"
 
 msgid "Symbols"
 msgstr "Symboler"
