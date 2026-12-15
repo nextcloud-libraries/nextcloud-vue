@@ -480,7 +480,11 @@ The `actions-icon` slot can be used to pass icon to the inner NcActions componen
 						<div class="list-item-content__main">
 							<div class="list-item-content__name">
 								<!-- @slot Slot for the first line of the component. prop 'name' is used as a fallback is no slots are provided -->
-								<slot name="name">{{ name }}</slot>
+								<slot name="name">
+									<div class="list-item-content__name-text" dir="auto">
+										{{ name }}
+									</div>
+								</slot>
 							</div>
 							<div
 								v-if="hasSubname"
@@ -942,6 +946,14 @@ export default {
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
+}
+
+// The name keeps its own direction, but lines up with the list
+.list-item-content__name-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: -webkit-match-parent;
+	text-align: match-parent;
 }
 
 .list-item-content__name {

@@ -171,6 +171,9 @@
 			white-space: nowrap;
 			text-overflow: ellipsis;
 			font-weight: var(--font-weight-element, normal);
+			// The name keeps its own direction, but lines up with the navigation
+			text-align: -webkit-match-parent;
+			text-align: match-parent;
 		}
 
 		.editingContainer {
@@ -217,6 +220,9 @@
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		line-height: var(--default-clickable-area);
+		// The name keeps its own direction, but lines up with the navigation
+		text-align: -webkit-match-parent;
+		text-align: match-parent;
 	}
 }
 

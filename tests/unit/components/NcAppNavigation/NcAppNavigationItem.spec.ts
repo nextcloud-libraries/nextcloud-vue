@@ -10,6 +10,15 @@ import NcAppNavigationItem from '../../../../src/components/NcAppNavigationItem/
 import { resizeWindowWidth } from '../../testing-utils.ts'
 
 describe('NcAppNavigationItem.vue', () => {
+	it.each([
+		[false, '.app-navigation-entry__name'],
+		[true, '.app-navigation-entry__deleted-description'],
+	])('lays out the name in its own direction, with undo: %s', (undo, selector) => {
+		const wrapper = mount(NcAppNavigationItem, { props: { name: '2026 projects!', undo } })
+
+		expect(wrapper.find(selector).attributes('dir')).toBe('auto')
+	})
+
 	describe('router-link navigation on mobile', () => {
 		it('closes the app navigation after navigating', async () => {
 			await resizeWindowWidth(500)
