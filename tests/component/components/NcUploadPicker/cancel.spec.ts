@@ -5,7 +5,7 @@
 
 import { expect, test } from '@playwright/experimental-ct-vue'
 import NcUploadPickerStory from './NcUploadPicker.story.vue'
-import { createFile, mockDav, pickFiles } from './upload-helpers.ts'
+import { cancelUploads, createFile, mockDav, pickFiles } from './upload-helpers.ts'
 
 /** The upload of a file was cancelled */
 const UPLOAD_CANCELLED = 5
@@ -23,10 +23,10 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 		await pickFiles(page, createFile('file.txt', 5))
 		await dav.waitFor('PUT')
 
-		await page.getByRole('button', { name: 'Cancel uploads' }).click()
+		await cancelUploads(page)
 
 		await expect(page.getByRole('progressbar')).toBeHidden()
-		await expect(page.getByRole('button', { name: 'Cancel uploads' })).toBeHidden()
+		await expect(page.getByRole('button', { name: 'Cancel' })).toBeHidden()
 		await expect.poll(() => finished.find(({ source }) => source.endsWith('/file.txt')))
 			.toMatchObject({ status: UPLOAD_CANCELLED })
 	})
@@ -39,7 +39,7 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 		await pickFiles(page, createFile('big-file.txt', 15))
 		await dav.waitFor('PUT', { count: 2 })
 
-		await page.getByRole('button', { name: 'Cancel uploads' }).click()
+		await cancelUploads(page)
 
 		await expect(page.getByRole('progressbar')).toBeHidden()
 		// The chunks are never assembled into the destination file
@@ -53,7 +53,7 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 		await pickFiles(page, createFile('file.txt', 5))
 		await expect(page.getByRole('progressbar')).toBeVisible()
 
-		await page.getByRole('button', { name: 'Cancel uploads' }).click()
+		await cancelUploads(page)
 
 		// The queue is emptied, so the uploader is neither uploading nor paused anymore
 		await expect(page.getByRole('progressbar')).toBeHidden()
@@ -67,7 +67,7 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 
 		await pickFiles(page, createFile('file.txt', 5))
 		await dav.waitFor('PUT')
-		await page.getByRole('button', { name: 'Cancel uploads' }).click()
+		await cancelUploads(page)
 		await expect(page.getByRole('progressbar')).toBeHidden()
 
 		dav.releaseAll()

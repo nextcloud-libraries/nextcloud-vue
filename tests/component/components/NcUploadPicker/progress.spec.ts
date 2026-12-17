@@ -5,7 +5,7 @@
 
 import { expect, test } from '@playwright/experimental-ct-vue'
 import NcUploadPickerStory from './NcUploadPicker.story.vue'
-import { createFile, mockDav, pickFiles } from './upload-helpers.ts'
+import { createFile, mockDav, openUploadManager, pickFiles } from './upload-helpers.ts'
 
 test.describe('NcUploadPicker: progress', () => {
 	test.skip(({ browserName }) => browserName === 'webkit', 'WebKit does not support file pickers in Playwright yet')
@@ -60,8 +60,10 @@ test.describe('NcUploadPicker: progress', () => {
 		upload.respond()
 
 		await expect(page.getByText('assembling')).toBeVisible()
-		// There is nothing to cancel anymore while assembling
-		await expect(page.getByRole('button', { name: 'Cancel uploads' })).toBeHidden()
+		// The server may finish assembling a cancelled upload anyway, so it cannot be cancelled anymore
+		const popover = await openUploadManager(page)
+		await expect(popover.getByRole('img', { name: 'Assembling' })).toBeVisible()
+		await expect(popover.getByRole('button', { name: 'Cancel' })).toBeHidden()
 
 		assembly.respond()
 		await expect(page.getByRole('progressbar')).toBeHidden()
@@ -90,10 +92,11 @@ test.describe('NcUploadPicker: progress', () => {
 		// The chunks are assembled, but there is still an upload running
 		await expect(page.getByText('assembling')).toBeHidden()
 		// So the remaining upload can still be cancelled
-		await expect(page.getByRole('button', { name: 'Cancel uploads' })).toBeVisible()
+		const popover = await openUploadManager(page)
+		await expect(popover.getByRole('button', { name: 'Cancel' })).toBeVisible()
 
 		dav.releaseAll()
-		await expect(page.getByRole('progressbar')).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
 	})
 
 	test('retries a failed chunk without uploading the other chunks again', async ({ mount, page }) => {
