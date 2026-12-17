@@ -101,8 +101,8 @@
   --color-primary-element-hover: #17a2ff;
   --color-primary-element-text: #000000;
   --color-primary-element-text-dark: #121212;
-  --color-primary-light: #14232c;
-  --color-primary-light-hover: #1f2e36;
+  --color-primary-light: #15252e;
+  --color-primary-light-hover: #203038;
   --color-primary-light-text: #99c2d8;
   --color-primary-element-light: var(--color-primary-light);
   --color-primary-element-light-text: var(--color-primary-light-text);
