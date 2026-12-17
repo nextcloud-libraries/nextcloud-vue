@@ -44,6 +44,13 @@
     "README.md",
     "dist"
   ],
+  "sideEffects": [
+    "**/*.css",
+    "./dist/chunks/createElementId.mjs",
+    "./dist/chunks/customPickerElements.mjs",
+    "./dist/chunks/referencePickerModal.mjs",
+    "./dist/chunks/widgets.mjs"
+  ],
   "scripts": {
     "build": "vite build --mode production ",
     "dev": "vite build --mode development",
