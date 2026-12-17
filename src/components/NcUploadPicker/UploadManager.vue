@@ -484,7 +484,10 @@ async function retry(upload: IUpload) {
 	for (const failed of retryableOf(upload)) {
 		pendingRetries.add(failed)
 		const [folder] = splitSource(failed.source)
-		byFolder.set(folder, [...(byFolder.get(folder) ?? []), failed])
+		if (!byFolder.has(folder)) {
+			byFolder.set(folder, [])
+		}
+		byFolder.get(folder)!.push(failed)
 	}
 	for (const [folder, failedUploads] of byFolder) {
 		const destination = props.destination!.replace(/\/+$/, '')

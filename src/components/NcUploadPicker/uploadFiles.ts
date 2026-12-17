@@ -34,7 +34,10 @@ export function registerBatch(root: IUpload, files: File[]): boolean {
 		const upload = pending.pop()!
 		const children = upload.children ?? []
 		if (children.length > 0) {
-			pending.push(...children)
+			// Not spread into push, large folders exceed the maximum number of arguments
+			for (const child of children) {
+				pending.push(child)
+			}
 			continue
 		}
 		if (!upload.source.startsWith(`${base}/`)) {

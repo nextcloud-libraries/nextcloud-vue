@@ -548,6 +548,24 @@ describe('UploadManager', () => {
 		expect(upload).toHaveBeenCalledWith('a (1).txt', expect.any(File), { root: '/dest/sub' })
 	})
 
+	it('resolves conflicts once for all retried files of a folder', async () => {
+		const first = started('/dest/folder/a.txt', UploadStatus.FAILED)
+		const second = started('/dest/folder/b.txt', UploadStatus.FAILED)
+		uploadFiles.set(first, new File(['a'], 'a.txt'))
+		uploadFiles.set(second, new File(['b'], 'b.txt'))
+		Object.assign(uploader, { upload: vi.fn(() => new Promise<IUpload>(() => {})) })
+		const resolveConflicts = vi.fn(keepNames)
+		uploader.queue = batch([folder('/dest/folder', [first, second])], UploadStatus.FAILED)
+		const wrapper = mountManager({ resolveConflicts })
+		await nextTick()
+
+		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
+
+		expect(resolveConflicts).toHaveBeenCalledOnce()
+		expect(resolveConflicts).toHaveBeenCalledWith(expect.arrayContaining(['a.txt', 'b.txt']), 'folder')
+	})
+
 	it('does not retry if resolving conflicts was aborted', async () => {
 		const failed = file('/dest/a.txt', UploadStatus.FAILED)
 		uploadFiles.set(failed, new File(['a'], 'a.txt'))

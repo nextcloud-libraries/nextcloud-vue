@@ -61,6 +61,15 @@ describe('NcUploadPicker: picked files of uploads', () => {
 		expect(uploadFiles.has(outside)).toBe(false)
 	})
 
+	it('registers folders with very many files', () => {
+		const files = Array.from({ length: 300_000 }, (_, index) => picked(`${index}.txt`, `folder/${index}.txt`))
+		const uploads = files.map((file) => upload(`https://cloud/dav/files/user/dest/${file.webkitRelativePath}`))
+		const root = upload('https://cloud/dav/files/user/dest/', [upload('https://cloud/dav/files/user/dest/folder', uploads)])
+
+		expect(registerBatch(root, files)).toBe(true)
+		expect(uploadFiles.get(uploads.at(-1)!)).toBe(files.at(-1))
+	})
+
 	it('only registers a batch that contains all picked files', () => {
 		const top = upload('https://cloud/dav/files/user/dest/top.txt')
 		const root = upload('https://cloud/dav/files/user/dest/', [top])
