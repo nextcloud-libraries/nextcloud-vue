@@ -773,7 +773,7 @@ If the sidebar should be shown conditionally without any explicit toggle button,
 				So we cannot render the toggle button directly in this component.
 				As a simple solution - render it in the content to keep correct position.
 			-->
-			<Teleport v-if="ncContentSelector && !open && !noToggle" :to="ncContentSelector">
+			<Teleport v-if="toggleContainerTarget && !open && !noToggle" :to="toggleContainerTarget">
 				<NcButton
 					ref="toggle"
 					:aria-label="t('Open sidebar')"
@@ -1173,6 +1173,18 @@ export default {
 			type: Boolean,
 			default: false,
 		},
+
+		/**
+		 * Element or selector the built-in toggle button is rendered into.
+		 *
+		 * Defaults to the content element of the surrounding NcContent. Outside of
+		 * NcContent - an embedded widget, a dialog or a standalone app - there is no
+		 * such element, so pass the element that positions the sidebar instead.
+		 */
+		toggleContainer: {
+			type: [String, Object],
+			default: undefined,
+		},
 	},
 
 	emits: [
@@ -1214,6 +1226,10 @@ export default {
 	computed: {
 		canStar() {
 			return this.isStarred !== null
+		},
+
+		toggleContainerTarget() {
+			return this.toggleContainer ?? this.ncContentSelector
 		},
 
 		hasFigureClickListener() {
@@ -1440,8 +1456,8 @@ export default {
 		 */
 		checkToggleButtonContainerAvailability() {
 			// Toggle button must be rendered, but there is no element to teleport it to
-			if (this.open === false && !this.noToggle && !this.ncContentSelector) {
-				logger.warn('[NcAppSidebar] It looks like you want to use NcAppSidebar with the built-in toggle button. This feature is only available when NcAppSidebar is used in NcContent.')
+			if (this.open === false && !this.noToggle && !this.toggleContainerTarget) {
+				logger.warn('[NcAppSidebar] It looks like you want to use NcAppSidebar with the built-in toggle button. Outside of NcContent, pass the element to render it into with the `toggle-container` prop.')
 			}
 		},
 
