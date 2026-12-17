@@ -249,12 +249,10 @@ let pickedFiles: File[] | undefined
  * @param event - The upload started event
  */
 function onUploadStarted(event: CustomEvent<IUpload>) {
-	if (pickedFiles && event.detail) {
-		// Only the picker that started the batch knows its files
-		registerBatch(event.detail, pickedFiles)
+	if (pickedFiles && event.detail && registerBatch(event.detail, pickedFiles)) {
 		pickedFiles = undefined
+		isPreparing.value = false
 	}
-	isPreparing.value = false
 	updateUploadStatus()
 	emit('upload:started', event.detail)
 }
@@ -273,8 +271,11 @@ async function onPick(files: File[]) {
 	} catch (error) {
 		logger.debug('Error while uploading', { error })
 	} finally {
-		isPreparing.value = false
-		pickedFiles = undefined
+		// A newer pick owns the state once it started
+		if (pickedFiles === files) {
+			isPreparing.value = false
+			pickedFiles = undefined
+		}
 		reset()
 	}
 }
@@ -391,9 +392,12 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 
 		<!-- List of all running and finished uploads -->
 		<UploadManager
+			:cancelable="!isOnlyAssembling"
+			:destination="destination?.source"
 			:eta="etaTime"
 			:paused="isPaused"
 			:preparing="isPreparing"
+			:resolveConflicts="handleConflicts"
 			:uploading="isUploading"
 			@cancel="onCancel" />
 	</NcFilePicker>

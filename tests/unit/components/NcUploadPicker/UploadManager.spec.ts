@@ -8,7 +8,7 @@ import type { VueWrapper } from '@vue/test-utils'
 
 import { mdiFilePdfBox } from '@mdi/js'
 import { UploadStatus } from '@nextcloud/files/upload'
-import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import UploadManager from '../../../../src/components/NcUploadPicker/UploadManager.vue'
@@ -49,6 +49,26 @@ function file(source: string, status: number = UploadStatus.SCHEDULED, bytes = 0
 }
 
 /**
+ * Create a file upload that was started.
+ *
+ * @param source - Source of the upload
+ * @param status - Status of the upload
+ * @param bytes - Already uploaded bytes
+ */
+function started(source: string, status: number, bytes = 0): IUpload {
+	return { ...file(source, status, bytes), startTime: 1 } as IUpload
+}
+
+/**
+ * Keep all names when resolving conflicts.
+ *
+ * @param names - The names of the files to upload
+ */
+async function keepNames(names: string[]) {
+	return Object.fromEntries(names.map((name) => [name, name]))
+}
+
+/**
  * Create a folder upload.
  *
  * @param source - Source of the upload
@@ -86,7 +106,16 @@ function batch(children: IUpload[], status: number = UploadStatus.SCHEDULED): IU
  */
 function mountManager(props: Record<string, unknown> = {}) {
 	return mount(UploadManager, {
-		props: { eta: 'in 20 seconds', paused: false, preparing: false, uploading: false, ...props },
+		props: {
+			cancelable: true,
+			destination: '/dest',
+			eta: 'in 20 seconds',
+			paused: false,
+			preparing: false,
+			resolveConflicts: keepNames,
+			uploading: false,
+			...props,
+		},
 		global: { stubs: { NcPopover } },
 	})
 }
@@ -195,7 +224,8 @@ describe('UploadManager', () => {
 		expect(statuses(wrapper)).toEqual(['Uploading'])
 		Object.assign(upload, { status: UploadStatus.ASSEMBLING, uploadedBytes: 100 })
 		await emit('uploadProgress')
-		expect(statuses(wrapper)).toEqual(['Assembling'])
+		// progress is reported very often, so it is shown with a delay
+		await expect.poll(() => statuses(wrapper)).toEqual(['Assembling'])
 		Object.assign(upload, { status: UploadStatus.FINISHED })
 		await emit('uploadFinished')
 		expect(statuses(wrapper)).toEqual(['Completed'])
@@ -337,6 +367,22 @@ describe('UploadManager', () => {
 		expect(wrapper.emitted('cancel')).toHaveLength(1)
 	})
 
+	it('cannot cancel uploads that are only assembled', async () => {
+		uploader.queue = batch([file('/one', UploadStatus.ASSEMBLING, 100)])
+		const wrapper = mountManager({ uploading: true, cancelable: false })
+		await nextTick()
+		expect(button(wrapper, 'Cancel')).toBeUndefined()
+		expect(button(wrapper, 'Clear all')).toBeUndefined()
+	})
+
+	it('combines the states of very large folders', async () => {
+		const files = Array.from({ length: 200_000 }, (_, index) => file(`/dest/folder/${index}`))
+		uploader.queue = batch([folder('/dest/folder', files)])
+		const wrapper = mountManager({ uploading: true })
+		await nextTick()
+		expect(statuses(wrapper)).toEqual(['Waiting for upload'])
+	})
+
 	it('shows that uploads are paused instead of the remaining time', async () => {
 		uploader.queue = batch([file('/one')])
 		const wrapper = mountManager({ uploading: true, paused: true })
@@ -417,6 +463,7 @@ describe('UploadManager', () => {
 		expect(wrapper.text()).not.toContain('Select this file again')
 
 		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
 
 		expect(upload).toHaveBeenCalledWith('photo.jpg', picked, { root: '/dest/sub' })
 		expect(statuses(wrapper)).toEqual(['Uploading'])
@@ -425,9 +472,9 @@ describe('UploadManager', () => {
 	})
 
 	it('retries only the failed files of a folder whose files are known', async () => {
-		const known = file('/dest/folder/a.txt', UploadStatus.FAILED)
+		const known = started('/dest/folder/a.txt', UploadStatus.FAILED)
 		uploadFiles.set(known, new File(['a'], 'a.txt'))
-		const unknown = file('/dest/folder/b.txt', UploadStatus.FAILED)
+		const unknown = started('/dest/folder/b.txt', UploadStatus.FAILED)
 		const upload = vi.fn(() => new Promise<IUpload>(() => {}))
 		Object.assign(uploader, { upload })
 		uploader.queue = batch([folder('/dest/folder', [known, unknown, file('/dest/folder/c.txt', UploadStatus.FINISHED, 100)])], UploadStatus.FAILED)
@@ -435,9 +482,111 @@ describe('UploadManager', () => {
 		await nextTick()
 
 		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
 
 		expect(upload).toHaveBeenCalledOnce()
 		expect(upload).toHaveBeenCalledWith('a.txt', expect.any(File), { root: '/dest/folder' })
+	})
+
+	it('also retries the files a failure in their folder cancelled, but not the skipped ones', async () => {
+		const failed = started('/dest/folder/a.txt', UploadStatus.FAILED)
+		const stopped = started('/dest/folder/b.txt', UploadStatus.CANCELLED)
+		// conflict resolution cancels skipped files before any file of the folder starts
+		const skipped = file('/dest/folder/c.txt', UploadStatus.CANCELLED)
+		for (const upload of [failed, stopped, skipped]) {
+			uploadFiles.set(upload, new File(['content'], upload.source))
+		}
+		const directory = { ...folder('/dest/folder', [failed, stopped, skipped], UploadStatus.FAILED), startTime: 1 } as IUpload
+		const upload = vi.fn((name: string) => {
+			const retried = file(`/dest/folder/${name}`, UploadStatus.FINISHED, 100)
+			uploader.queue.push(retried)
+			uploader.dispatchEvent(new CustomEvent('uploadStarted', { detail: retried }))
+			return new Promise<IUpload>(() => {})
+		})
+		Object.assign(uploader, { upload })
+		uploader.queue = batch([directory], UploadStatus.FAILED)
+		const wrapper = mountManager()
+		await nextTick()
+		expect(wrapper.findAll('li')).toHaveLength(1)
+		expect(wrapper.get('li').text()).toContain('0 of 3')
+		await toggle(wrapper, true)
+
+		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
+
+		expect(upload.mock.calls.map(([name]) => name)).toEqual(['a.txt', 'b.txt'])
+		expect(wrapper.get('li').text()).toContain('2 of 3')
+		expect(statuses(wrapper)).toEqual(['Cancelled'])
+	})
+
+	it('shows the files a failure in another file cancelled as failed', async () => {
+		uploader.queue = batch([
+			started('/dest/one', UploadStatus.FAILED),
+			started('/dest/two', UploadStatus.CANCELLED),
+		], UploadStatus.FAILED)
+		const wrapper = mountManager()
+		await nextTick()
+		// the batch failed because of its file, so it has no row of its own
+		expect(wrapper.findAll('li').map((row) => row.get('[title]').text())).toEqual(['one', 'two'])
+		expect(statuses(wrapper)).toEqual(['Failed', 'Failed'])
+	})
+
+	it('resolves conflicts before retrying', async () => {
+		const failed = file('/dest/sub/a.txt', UploadStatus.FAILED)
+		uploadFiles.set(failed, new File(['a'], 'a.txt'))
+		const upload = vi.fn(() => new Promise<IUpload>(() => {}))
+		Object.assign(uploader, { upload })
+		const resolveConflicts = vi.fn(async () => ({ 'a.txt': 'a (1).txt' }))
+		uploader.queue = [failed]
+		const wrapper = mountManager({ resolveConflicts })
+		await nextTick()
+
+		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
+
+		expect(resolveConflicts).toHaveBeenCalledWith(['a.txt'], 'sub')
+		expect(upload).toHaveBeenCalledWith('a (1).txt', expect.any(File), { root: '/dest/sub' })
+	})
+
+	it('does not retry if resolving conflicts was aborted', async () => {
+		const failed = file('/dest/a.txt', UploadStatus.FAILED)
+		uploadFiles.set(failed, new File(['a'], 'a.txt'))
+		const upload = vi.fn(() => new Promise<IUpload>(() => {}))
+		Object.assign(uploader, { upload })
+		uploader.queue = [failed]
+		const wrapper = mountManager({ resolveConflicts: async () => false })
+		await nextTick()
+
+		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
+
+		expect(upload).not.toHaveBeenCalled()
+		expect(button(wrapper, 'Retry')).toBeDefined()
+	})
+
+	it('offers no retry outside the destination, where conflicts cannot be resolved', async () => {
+		const failed = file('/elsewhere/a.txt', UploadStatus.FAILED)
+		uploadFiles.set(failed, new File(['a'], 'a.txt'))
+		uploader.queue = [failed]
+		const wrapper = mountManager()
+		await nextTick()
+		expect(button(wrapper, 'Retry')).toBeUndefined()
+	})
+
+	it('keeps backslashes in file names', async () => {
+		const failed = file('/dest/a\\b.txt', UploadStatus.FAILED)
+		uploadFiles.set(failed, new File(['a'], 'a\\b.txt'))
+		const upload = vi.fn(() => new Promise<IUpload>(() => {}))
+		Object.assign(uploader, { upload })
+		uploader.queue = [failed]
+		const wrapper = mountManager()
+		await nextTick()
+		expect(wrapper.get('li').text()).toContain('a\\b.txt')
+
+		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
+
+		expect(upload).toHaveBeenCalledWith('a\\b.txt', expect.any(File), { root: '/dest' })
 	})
 
 	it('offers no retry if the file of a failed upload is unknown', async () => {

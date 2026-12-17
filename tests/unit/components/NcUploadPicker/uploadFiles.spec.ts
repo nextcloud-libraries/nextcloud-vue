@@ -60,6 +60,16 @@ describe('NcUploadPicker: picked files of uploads', () => {
 		expect(uploadFiles.has(other)).toBe(false)
 		expect(uploadFiles.has(outside)).toBe(false)
 	})
+
+	it('only registers a batch that contains all picked files', () => {
+		const top = upload('https://cloud/dav/files/user/dest/top.txt')
+		const root = upload('https://cloud/dav/files/user/dest/', [top])
+
+		expect(registerBatch(root, [picked('top.txt'), picked('missing.txt')])).toBe(false)
+		expect(uploadFiles.has(top)).toBe(false)
+		expect(registerBatch(root, [picked('top.txt')])).toBe(true)
+		expect(uploadFiles.has(top)).toBe(true)
+	})
 })
 
 describe('NcUploadPicker: file type icons', () => {

@@ -18,12 +18,17 @@ export const uploadFiles = new WeakMap<IUpload, File>()
  * at that point the source of every upload is still the destination joined with the relative path of its file.
  * Uploads renamed later while resolving conflicts keep their identity, so the mapping stays valid.
  *
+ * The batch is only registered if its uploads are exactly the picked files,
+ * as the shared uploader also announces uploads started elsewhere.
+ *
  * @param root - The root upload of the batch
  * @param files - The picked files of the batch
+ * @return Whether the batch is the upload of the picked files
  */
-export function registerBatch(root: IUpload, files: File[]): void {
+export function registerBatch(root: IUpload, files: File[]): boolean {
 	const byPath = new Map(files.map((file) => [file.webkitRelativePath || file.name, file]))
 	const base = root.source.replace(/\/+$/, '')
+	const mapping = new Map<IUpload, File>()
 	const pending = [...(root.children ?? [])]
 	while (pending.length > 0) {
 		const upload = pending.pop()!
@@ -37,7 +42,14 @@ export function registerBatch(root: IUpload, files: File[]): void {
 		}
 		const file = byPath.get(upload.source.slice(base.length + 1))
 		if (file) {
-			uploadFiles.set(upload, file)
+			mapping.set(upload, file)
 		}
 	}
+	if (mapping.size === 0 || mapping.size !== byPath.size) {
+		return false
+	}
+	for (const [upload, file] of mapping) {
+		uploadFiles.set(upload, file)
+	}
+	return true
 }

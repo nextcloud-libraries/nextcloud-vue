@@ -171,7 +171,7 @@ describe('NcUploadPicker: uploading', () => {
 		await pickFiles(wrapper, file())
 		expect(wrapper.text()).toContain('Preparing uploads')
 		uploader.status = UploaderStatus.UPLOADING
-		await uploader.emit('uploadStarted', { source: 'file.txt' })
+		await uploader.emit('uploadStarted', { source: 'https://cloud/dest/', children: [{ source: 'https://cloud/dest/file.txt', children: [] } as unknown as IUpload] })
 		expect(wrapper.text()).not.toContain('Preparing uploads')
 		finish([])
 		await nextTick()
@@ -200,6 +200,28 @@ describe('NcUploadPicker: uploading', () => {
 		await pickFiles(wrapper, picked)
 
 		expect(uploadFiles.get(fileUpload)).toBe(picked)
+	})
+
+	it('does not take an upload started elsewhere for the picked batch', async () => {
+		const picked = file()
+		const fileUpload = { source: 'https://cloud/dest/file.txt', children: [] } as unknown as IUpload
+		const other = { source: 'https://cloud/dest/other.txt', children: [] } as unknown as IUpload
+		let finish!: (uploads: IUpload[]) => void
+		uploader.batchUpload.mockImplementationOnce(() => new Promise((resolve) => {
+			finish = resolve
+		}))
+		const wrapper = mountPicker()
+		await pickFiles(wrapper, picked)
+
+		await uploader.emit('uploadStarted', other)
+		expect(wrapper.getComponent(UploadManager).props('preparing')).toBe(true)
+		await uploader.emit('uploadStarted', { source: 'https://cloud/dest/', children: [fileUpload] })
+
+		expect(uploadFiles.has(other)).toBe(false)
+		expect(uploadFiles.get(fileUpload)).toBe(picked)
+		expect(wrapper.getComponent(UploadManager).props('preparing')).toBe(false)
+		finish([])
+		await nextTick()
 	})
 
 	it('resets the file input after uploading', async () => {
@@ -330,6 +352,8 @@ describe('NcUploadPicker: uploading', () => {
 		await uploader.emit('uploadFinished', { source: 'file.txt', status: UploadStatus.FINISHED })
 
 		expect(progressLabel(wrapper)).toBe('assembling')
+		// the server may finish assembling a cancelled upload anyway
+		expect(wrapper.getComponent(UploadManager).props('cancelable')).toBe(false)
 	})
 
 	it('cancels all uploads', async () => {
