@@ -66,7 +66,7 @@ test.describe('NcUploadPicker: progress', () => {
 		await expect(popover.getByRole('button', { name: 'Cancel' })).toBeHidden()
 
 		assembly.respond()
-		await expect(page.getByRole('progressbar')).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
 	})
 
 	test('shows the assembling state only when nothing is uploaded anymore', async ({ mount, page }) => {

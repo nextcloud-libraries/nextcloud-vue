@@ -25,7 +25,7 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 
 		await cancelUploads(page)
 
-		await expect(page.getByRole('progressbar')).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
 		await expect(page.getByRole('button', { name: 'Cancel' })).toBeHidden()
 		await expect.poll(() => finished.find(({ source }) => source.endsWith('/file.txt')))
 			.toMatchObject({ status: UPLOAD_CANCELLED })
@@ -41,7 +41,7 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 
 		await cancelUploads(page)
 
-		await expect(page.getByRole('progressbar')).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
 		// The chunks are never assembled into the destination file
 		expect(dav.received('MOVE')).toHaveLength(0)
 	})
@@ -51,12 +51,12 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 		await mount(NcUploadPickerStory, { props: { startPaused: true } })
 
 		await pickFiles(page, createFile('file.txt', 5))
-		await expect(page.getByRole('progressbar')).toBeVisible()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeVisible()
 
 		await cancelUploads(page)
 
 		// The queue is emptied, so the uploader is neither uploading nor paused anymore
-		await expect(page.getByRole('progressbar')).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
 		await expect(page.getByText('paused')).toBeHidden()
 		expect(dav.requests).toHaveLength(0)
 	})
@@ -68,13 +68,13 @@ test.describe('NcUploadPicker: cancelling uploads', () => {
 		await pickFiles(page, createFile('file.txt', 5))
 		await dav.waitFor('PUT')
 		await cancelUploads(page)
-		await expect(page.getByRole('progressbar')).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
 
 		dav.releaseAll()
 		await pickFiles(page, createFile('file.txt', 5))
 
 		const uploads = await dav.waitFor('PUT', { count: 2 })
 		expect(uploads.at(-1)!.path).toBe('/files/test/Folder/file.txt')
-		await expect(page.getByRole('progressbar')).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
 	})
 })
