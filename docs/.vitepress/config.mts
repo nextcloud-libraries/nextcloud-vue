@@ -9,6 +9,7 @@ import packageJson from '../../package.json' with { type: 'json' }
 import { DOCS } from './lib/components.ts'
 import { componentsHotReloadPlugin } from './lib/componentsHotReload.ts'
 import { examplesMarkdownPlugin, examplesVitePlugin } from './lib/examples.ts'
+import { copyIcons, iconsPlugin } from './lib/icons.ts'
 import { copyReplBundle, replBundlePlugin } from './lib/replBundle.ts'
 import { serverStylesPlugin, writeServerStyles } from './lib/serverStyles.ts'
 import { componentsSidebar, pagesSidebar } from './lib/sidebar.ts'
@@ -93,6 +94,7 @@ export default defineConfig({
 
 	async buildEnd(siteConfig) {
 		await copyReplBundle(siteConfig.outDir)
+		await copyIcons(siteConfig.outDir)
 		await writeServerStyles(siteConfig.outDir, siteConfig.site.base)
 	},
 
@@ -105,6 +107,7 @@ export default defineConfig({
 			examplesVitePlugin(),
 			serverStylesPlugin(),
 			replBundlePlugin(),
+			iconsPlugin(),
 			componentsHotReloadPlugin(),
 		],
 

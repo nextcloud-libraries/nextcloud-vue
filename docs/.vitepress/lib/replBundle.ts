@@ -25,6 +25,7 @@ export const REPL_DEPENDENCIES: Record<string, boolean> = {
 	'@nextcloud/files/upload': false,
 	'@nextcloud/l10n': false,
 	'@nextcloud/router': false,
+	'@vueuse/core': false,
 }
 
 /** Path the REPL bundle is served from */

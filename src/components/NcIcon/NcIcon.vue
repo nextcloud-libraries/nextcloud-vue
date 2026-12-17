@@ -99,6 +99,10 @@ const cssSize = computed(() => `${props.size}px`)
 
 Render a Nextcloud icon.
 
+The icons are provided by the Nextcloud server (Nextcloud 36 and newer), so all apps use the same icons as the server.
+On older servers no icon is rendered and a warning is logged.
+The icon names are the names of the [`@nextcloud/icons`](https://www.npmjs.com/package/@nextcloud/icons) package.
+
 #### Available icons
 
 The following icons are available, besides searching by icon name,
@@ -106,12 +110,12 @@ the search also allows to search by icon tags, for example searching for "trash"
 
 ```vue
 <script setup>
+import { useVirtualList } from '@vueuse/core'
 import { computed, ref, onMounted, watch } from 'vue'
-const useVirtualList = window.useVirtualList
 
 const metadata = ref({})
 onMounted(async () => {
-	metadata.value = await window.fetch('./icons-metadata.json').then((r) => r.json())
+	metadata.value = await window.fetch('/core/img/icons-metadata.json').then((r) => r.json())
 })
 
 const query = ref('')
@@ -306,7 +310,7 @@ import { ref } from 'vue'
 const isStarred = ref(false)
 </script>
 
-<style>
+<style scoped>
 .grid {
 	display: grid;
 	grid-template-columns: repeat(5, max-content);
