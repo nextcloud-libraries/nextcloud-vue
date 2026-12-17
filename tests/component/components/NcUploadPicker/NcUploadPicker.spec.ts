@@ -6,7 +6,7 @@
 import { expect, test } from '@playwright/experimental-ct-vue'
 import { join } from 'node:path'
 import NcUploadPickerStory from './NcUploadPicker.story.vue'
-import { createFile, mockDav, pickFiles } from './upload-helpers.ts'
+import { createFile, mockDav, openUploadManager, pickFiles } from './upload-helpers.ts'
 
 /** The upload of a file finished successfully */
 const UPLOAD_FINISHED = 4
@@ -40,11 +40,11 @@ test.describe('NcUploadPicker: rendering', () => {
 		await expect(page.getByRole('button', { name: 'New' })).toBeDisabled()
 	})
 
-	test('has no progress bar and no cancel button while idle', async ({ mount, page }) => {
+	test('has no progress bar and no upload manager while idle', async ({ mount, page }) => {
 		await mount(NcUploadPickerStory)
 
 		await expect(page.getByRole('progressbar')).toBeHidden()
-		await expect(page.getByRole('button', { name: 'Cancel uploads' })).toBeHidden()
+		await expect(page.getByRole('button', { name: 'Upload manager' })).toBeHidden()
 	})
 })
 
@@ -60,14 +60,15 @@ test.describe('NcUploadPicker: uploading', () => {
 
 		// While uploading the progress and the cancel button are shown, but the picker keeps its label
 		await expect(page.getByRole('progressbar')).toBeVisible()
-		await expect(page.getByRole('button', { name: 'Cancel uploads' })).toBeVisible()
 		await expect(page.getByRole('button', { name: 'New' })).toBeVisible()
+		const popover = await openUploadManager(page)
+		await expect(popover.getByRole('button', { name: 'Cancel' })).toBeVisible()
 
 		dav.releaseAll()
 
 		// Once done the progress and the cancel button are hidden again
-		await expect(page.getByRole('progressbar')).toBeHidden()
-		await expect(page.getByRole('button', { name: 'Cancel uploads' })).toBeHidden()
+		await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toBeHidden()
+		await expect(popover.getByRole('button', { name: 'Cancel' })).toBeHidden()
 	})
 
 	test('uploads a file to the destination', async ({ mount, page }) => {

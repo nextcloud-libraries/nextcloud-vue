@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 
 import { expect } from '@playwright/experimental-ct-vue'
 
@@ -39,6 +39,29 @@ export async function pickFiles(page: Page, ...files: FakeFile[]): Promise<void>
 	const fileChooser = page.waitForEvent('filechooser')
 	await page.getByRole('button', { name: 'New' }).click()
 	await (await fileChooser).setFiles(files)
+}
+
+/**
+ * Open the popover with all uploads of the upload picker.
+ *
+ * @param page - The page of the test
+ * @return The opened popover
+ */
+export async function openUploadManager(page: Page): Promise<Locator> {
+	await page.getByRole('button', { name: 'Upload manager' }).click()
+	const popover = page.getByRole('dialog', { name: 'Upload manager' })
+	await expect(popover).toBeVisible()
+	return popover
+}
+
+/**
+ * Cancel all uploads using the upload manager.
+ *
+ * @param page - The page of the test
+ */
+export async function cancelUploads(page: Page): Promise<void> {
+	const popover = await openUploadManager(page)
+	await popover.getByRole('button', { name: 'Cancel' }).click()
 }
 
 export interface DavRequest {
