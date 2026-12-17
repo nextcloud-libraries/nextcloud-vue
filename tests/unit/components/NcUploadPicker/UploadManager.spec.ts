@@ -564,6 +564,24 @@ describe('UploadManager', () => {
 		expect(button(wrapper, 'Retry')).toBeDefined()
 	})
 
+	it('does not retry if resolving conflicts failed', async () => {
+		const failed = file('/dest/a.txt', UploadStatus.FAILED)
+		uploadFiles.set(failed, new File(['a'], 'a.txt'))
+		const upload = vi.fn(() => new Promise<IUpload>(() => {}))
+		Object.assign(uploader, { upload })
+		uploader.queue = [failed]
+		const wrapper = mountManager({ resolveConflicts: async () => {
+			throw new Error('No connection')
+		} })
+		await nextTick()
+
+		await button(wrapper, 'Retry')!.trigger('click')
+		await flushPromises()
+
+		expect(upload).not.toHaveBeenCalled()
+		expect(button(wrapper, 'Retry')).toBeDefined()
+	})
+
 	it('offers no retry outside the destination, where conflicts cannot be resolved', async () => {
 		const failed = file('/elsewhere/a.txt', UploadStatus.FAILED)
 		uploadFiles.set(failed, new File(['a'], 'a.txt'))

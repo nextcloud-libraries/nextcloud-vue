@@ -492,6 +492,9 @@ async function retry(upload: IUpload) {
 		let mapping: Record<string, string> | false
 		try {
 			mapping = await props.resolveConflicts(names, folder.slice(destination.length + 1))
+		} catch (error) {
+			logger.error('Could not resolve conflicts of retried uploads', { error })
+			mapping = false
 		} finally {
 			for (const failed of failedUploads) {
 				pendingRetries.delete(failed)
