@@ -220,3 +220,24 @@ test.describe('Full size modal header', () => {
 		})
 	}
 })
+
+test.describe('Breakpoints', () => {
+	// The full-screen mobile layout only applies below 512px, the small mobile breakpoint (exclusive)
+	test.use({ viewport: { width: 512, height: 800 } })
+
+	test('Small modal is not full screen at 512px width', async ({ mount, page }) => {
+		await mount(NcModal, {
+			props: {
+				show: true,
+				size: 'small',
+				name: 'My modal',
+			},
+			slots: {
+				default: 'Text',
+			},
+		})
+
+		const container = await page.locator('.modal-container').boundingBox()
+		expect(container!.width).toBeLessThan(512)
+	})
+})
