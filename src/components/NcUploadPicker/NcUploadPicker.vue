@@ -424,8 +424,8 @@ function onBeforePageUnload(event: BeforeUnloadEvent) {
 .uploadPicker_progress__uploading {
 	max-width: var(--upload-picker-progress-width);
 
-	/* Visually more pleasing spacing */
-	margin-inline: calc(2 * var(--default-grid-baseline)) var(--default-grid-baseline);
+	/* Visually more pleasing spacing, the upload manager next to it has its own */
+	margin-inline-start: calc(2 * var(--default-grid-baseline));
 }
 
 .uploadPicker_progress__paused {

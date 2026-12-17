@@ -695,6 +695,8 @@ onUnmounted(() => {
 <style module>
 .manager {
 	flex: 0 0 auto;
+	/* Keep a gap to the picker button, also once the progress next to it is hidden */
+	margin-inline-start: var(--default-grid-baseline);
 }
 
 .popover {
