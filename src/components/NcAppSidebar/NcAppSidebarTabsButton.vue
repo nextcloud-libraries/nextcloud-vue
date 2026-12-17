@@ -54,6 +54,7 @@ function onClick() {
 		role="tab"
 		:aria-selected="selected"
 		:tabindex="selected ? 0 : -1"
+		:title="tab.name"
 		@click="onClick">
 		<span
 			:class="[$style.sidebarTabsButton__icon, { [$style.sidebarTabsButton__icon_pop]: popping }]"
