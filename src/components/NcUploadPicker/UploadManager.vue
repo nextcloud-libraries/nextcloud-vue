@@ -20,34 +20,37 @@ import { logger } from '../../utils/logger.ts'
 import { fileTypeIcon, isPreviewable } from './fileTypeIcon.ts'
 import { uploadFiles } from './uploadFiles.ts'
 
-interface IUploadRow {
-	/** Stable key of the row */
-	key: number
-	/** Name of the file or folder */
-	name: string
-	/** Whether the row summarizes a folder */
-	folder: boolean
-	/** The picked file of a single file row, if known */
-	file?: File
-	/** Whether failed uploads of the row can be retried */
-	retry: boolean
+interface IEntry {
+	/** The upload of the row */
+	upload: IUpload
 	/** Effective upload status */
 	status: number
-	/** Progress in percent */
-	progress: number
+	/** Whether the row summarizes a folder */
+	folder: boolean
 	/** Finished files of a folder */
 	done: number
 	/** All files of a folder */
 	total: number
+	/** Progress in percent */
+	progress: number
 }
 
-interface ILeaf {
-	/** The latest attempt of the upload */
-	upload: IUpload
-	/** Effective upload status */
-	status: number
-	/** Whether the upload can be started again */
-	retryable: boolean
+interface IUploadRow extends IEntry {
+	/** Stable key of the row */
+	key: number
+	/** Name of the file or folder */
+	name: string
+	/** The picked file of a single file row, if known */
+	file?: File
+	/** Whether failed uploads of the row can be retried */
+	retry: boolean
+}
+
+interface IFailures {
+	/** Files that were cancelled because another file of their batch failed */
+	stopped: Set<IUpload>
+	/** Stopped files whose folder was never created, so they cannot be uploaded there again */
+	homeless: Set<IUpload>
 }
 
 const props = defineProps<{
@@ -81,7 +84,8 @@ const emit = defineEmits<{
 const uploader = getUploader()
 const open = ref(false)
 const limit = ref(50)
-const uploads = shallowRef<IUpload[]>([])
+/** The top level uploads of all tracked trees, triggered whenever the state of an upload may have changed */
+const roots = shallowRef<IUpload[]>([])
 const tracked = new Set<IUpload>()
 /** Uploads whose rows were cleared, so they are not shown or tracked again */
 const dismissed = new WeakSet<IUpload>()
@@ -150,16 +154,30 @@ function synchronize() {
 		added = true
 	}
 	if (added) {
-		uploads.value = [...tracked]
+		updateRoots()
+	} else {
+		triggerRef(roots)
 	}
-	triggerRef(uploads)
+}
+
+/**
+ * Update the top level uploads after uploads were tracked or forgotten.
+ */
+function updateRoots() {
+	const nested = new Set<IUpload>()
+	for (const upload of tracked) {
+		for (const child of upload.children ?? []) {
+			nested.add(child)
+		}
+	}
+	roots.value = [...tracked].filter((upload) => !nested.has(upload))
 }
 
 /**
  * Update the rows for changed states of known uploads.
  * Progress is reported very often, so the rows are updated at most a few times per second.
  */
-const refresh = useThrottleFn(() => triggerRef(uploads), 250, true)
+const refresh = useThrottleFn(() => triggerRef(roots), 250, true)
 
 /**
  * Status of an upload, an aborted but unfinished upload counts as cancelled.
@@ -173,13 +191,20 @@ function statusOf(upload: IUpload): number {
 }
 
 /**
- * Get all uploads of a tree that do not have children, so all files and empty folders.
+ * Call a function for all uploads of a tree that do not have children, so all files and empty folders.
  *
  * @param upload - The upload
+ * @param callback - The function to call
  */
-function originalLeavesOf(upload: IUpload): IUpload[] {
+function forEachLeaf(upload: IUpload, callback: (leaf: IUpload) => void) {
 	const children = upload.children ?? []
-	return children.length > 0 ? children.flatMap(originalLeavesOf) : [upload]
+	if (children.length === 0) {
+		callback(upload)
+		return
+	}
+	for (const child of children) {
+		forEachLeaf(child, callback)
+	}
 }
 
 /**
@@ -188,165 +213,161 @@ function originalLeavesOf(upload: IUpload): IUpload[] {
  * @param upload - The folder upload
  */
 function failedItself(upload: IUpload): boolean {
-	return statusOf(upload) === UploadStatus.FAILED
-		&& !originalLeavesOf(upload).some((leaf) => statusOf(leaf) === UploadStatus.FAILED)
-}
-
-/**
- * Get the state of a single upload of a tree.
- *
- * @param upload - The upload
- * @param stopped - Whether a failure stopped the upload if it was cancelled
- * @param folderExists - Whether the folder of the upload exists, so it can be retried there
- */
-function leafOf(upload: IUpload, stopped = false, folderExists = true): ILeaf {
-	const current = latest(upload)
-	const status = current === upload && stopped && statusOf(upload) === UploadStatus.CANCELLED
-		? UploadStatus.FAILED
-		: statusOf(current)
-	const [folder] = splitSource(current.source)
-	const destination = props.destination?.replace(/\/+$/, '')
-	return {
-		upload: current,
-		status,
-		retryable: folderExists
-			&& status === UploadStatus.FAILED
-			&& uploadFiles.has(current)
-			&& destination !== undefined
-			&& `${folder}/`.startsWith(`${destination}/`),
+	if (statusOf(upload) !== UploadStatus.FAILED) {
+		return false
 	}
+	let failedLeaf = false
+	forEachLeaf(upload, (leaf) => {
+		failedLeaf ||= statusOf(leaf) === UploadStatus.FAILED
+	})
+	return !failedLeaf
 }
 
 /**
- * Collect the states of all files of a tree.
+ * Collect the files a failure stopped.
  *
  * A failing file cancels all other files of its batch, they were not uploaded either and count as failed.
  * Files skipped while resolving conflicts are cancelled before the other files of their folder start, so they stay cancelled.
  *
  * @param tree - The folder upload
  * @param stopped - Whether a failure stopped the tree
- * @param result - The states by upload
+ * @param failures - The collected files
  */
-function collectLeaves(tree: IUpload, stopped: boolean, result: Map<IUpload, ILeaf>) {
+function collectFailures(tree: IUpload, stopped: boolean, failures: IFailures) {
 	const failed = stopped || statusOf(tree) === UploadStatus.FAILED
 	const children = tree.children ?? []
 	// The folder exists once the uploads of its content started
-	const created = children.some((child) => child.startTime !== undefined)
+	const created = failed && children.some((child) => child.startTime !== undefined)
 	for (const child of children) {
 		const interrupted = failed && (!created || child.startTime !== undefined)
 		if ((child.children?.length ?? 0) > 0) {
-			collectLeaves(child, interrupted, result)
-		} else {
-			result.set(child, leafOf(child, interrupted, created))
+			collectFailures(child, interrupted, failures)
+		} else if (interrupted) {
+			failures.stopped.add(child)
+			if (!created) {
+				failures.homeless.add(child)
+			}
 		}
 	}
 }
 
-/**
- * All uploads that are part of a tracked tree, so not top level entries.
- */
-const nested = computed(() => {
-	const set = new Set<IUpload>()
-	for (const upload of uploads.value) {
-		for (const child of upload.children ?? []) {
-			set.add(child)
-		}
-	}
-	return set
-})
-
-const roots = computed(() => uploads.value.filter((upload) => !nested.value.has(upload)))
-/** The states of all files of all tracked trees */
-const leaves = computed(() => {
-	const result = new Map<IUpload, ILeaf>()
+const failures = computed(() => {
+	const result: IFailures = { stopped: new Set(), homeless: new Set() }
 	for (const root of roots.value) {
-		collectLeaves(root, false, result)
+		collectFailures(root, false, result)
 	}
 	return result
 })
 
 /**
- * Get the states of all files and empty folders of a tree, using their latest attempts.
+ * Effective status of the latest attempt of a file.
  *
- * @param upload - The upload
+ * @param upload - The original upload of the file
+ * @param stopped - The files a failure stopped
  */
-function leavesOf(upload: IUpload): ILeaf[] {
-	return originalLeavesOf(upload).map((leaf) => leaves.value.get(leaf) ?? leafOf(leaf))
+function leafStatus(upload: IUpload, stopped: Set<IUpload>): number {
+	const current = latest(upload)
+	return current === upload && stopped.has(upload) && statusOf(upload) === UploadStatus.CANCELLED
+		? UploadStatus.FAILED
+		: statusOf(current)
 }
 
 /**
- * The failed uploads of a tree that can be uploaded again.
+ * The latest attempts of the failed files of a tree that can be uploaded again.
  *
  * @param upload - The upload
  */
 function retryableOf(upload: IUpload): IUpload[] {
-	return leavesOf(upload)
-		.filter((leaf) => leaf.retryable && !pendingRetries.has(leaf.upload))
-		.map((leaf) => leaf.upload)
+	const destination = props.destination?.replace(/\/+$/, '')
+	const { stopped, homeless } = failures.value
+	const result: IUpload[] = []
+	if (destination === undefined) {
+		return result
+	}
+	forEachLeaf(upload, (leaf) => {
+		const current = latest(leaf)
+		if (leafStatus(leaf, stopped) === UploadStatus.FAILED
+			&& !homeless.has(leaf)
+			&& !pendingRetries.has(current)
+			&& uploadFiles.has(current)
+			&& `${splitSource(current.source)[0]}/`.startsWith(`${destination}/`)) {
+			result.push(current)
+		}
+	})
+	return result
 }
 
 /**
- * Combine the status of many uploads: failures first, then running uploads, then the least advanced one.
+ * Summarize an upload of a tree by the states of its files, without anything only needed to show it.
+ * Failures come first, then running uploads, then the least advanced one.
+ * The progress is byte-weighted, or the share of finished files if the sizes are unknown.
+ * A failed batch root is shown as a single entry.
  *
- * @param statuses - The status of all leaves
+ * @param upload - The upload of the row
+ * @param root - The root of the tree
  */
-function combineStatus(statuses: number[]): number {
-	if (statuses.includes(UploadStatus.FAILED)) {
-		return UploadStatus.FAILED
-	}
-	if (statuses.every((status) => status === UploadStatus.FINISHED)) {
-		return UploadStatus.FINISHED
-	}
-	if (statuses.includes(UploadStatus.UPLOADING)) {
-		return UploadStatus.UPLOADING
-	}
-	if (statuses.includes(UploadStatus.ASSEMBLING)) {
-		return UploadStatus.ASSEMBLING
-	}
-	// Not spread into Math.min, large folders exceed the maximum number of arguments
-	return statuses.reduce((least, status) => status < UploadStatus.FINISHED && status < least ? status : least, UploadStatus.CANCELLED)
-}
-
-/**
- * Byte-weighted progress in percent, or the share of finished entries if the sizes are unknown.
- *
- * @param leaves - The file uploads
- */
-function progressOf(leaves: ILeaf[]): number {
-	const total = leaves.reduce((sum, { upload }) => sum + Math.max(0, upload.totalBytes), 0)
-	if (total === 0) {
-		const done = leaves.filter(({ status }) => status === UploadStatus.FINISHED).length
-		return leaves.length > 0 ? Math.floor(100 * done / leaves.length) : 0
-	}
-	const bytes = leaves.reduce((sum, { upload, status }) => sum + (status === UploadStatus.FINISHED
-		? Math.max(0, upload.totalBytes)
-		: Math.max(0, Math.min(upload.totalBytes, upload.uploadedBytes))), 0)
-	return Math.max(0, Math.min(100, Math.floor(100 * bytes / total)))
-}
-
-/**
- * Create the row for a single upload, folders are summarized by their files.
- *
- * @param upload - The upload
- */
-function createRow(upload: IUpload): IUploadRow {
-	const leaves = leavesOf(upload)
+function createEntry(upload: IUpload, root: IUpload): IEntry {
+	const { stopped } = failures.value
 	const folder = (upload.children?.length ?? 0) > 0
-	const statuses = leaves.map(({ status }) => status)
-	if (folder && failedItself(upload)) {
-		// the folder itself could not be prepared
-		statuses.push(UploadStatus.FAILED)
+	let total = 0
+	let done = 0
+	let totalBytes = 0
+	let bytes = 0
+	let failed = folder && failedItself(upload)
+	let uploading = false
+	let assembling = false
+	let least: number = UploadStatus.CANCELLED
+	forEachLeaf(upload, (leaf) => {
+		const current = latest(leaf)
+		const status = leafStatus(leaf, stopped)
+		const size = Math.max(0, current.totalBytes)
+		total++
+		totalBytes += size
+		bytes += status === UploadStatus.FINISHED ? size : Math.max(0, Math.min(current.totalBytes, current.uploadedBytes))
+		if (status === UploadStatus.FINISHED) {
+			done++
+		} else if (status === UploadStatus.FAILED) {
+			failed = true
+		} else if (status === UploadStatus.UPLOADING) {
+			uploading = true
+		} else if (status === UploadStatus.ASSEMBLING) {
+			assembling = true
+		} else if (status < least) {
+			least = status
+		}
+	})
+	let status = least
+	if (failed) {
+		status = UploadStatus.FAILED
+	} else if (done === total) {
+		status = UploadStatus.FINISHED
+	} else if (uploading) {
+		status = UploadStatus.UPLOADING
+	} else if (assembling) {
+		status = UploadStatus.ASSEMBLING
 	}
+	const progress = totalBytes === 0
+		? Math.floor(100 * done / total)
+		: Math.max(0, Math.min(100, Math.floor(100 * bytes / totalBytes)))
+	return upload === root && folder
+		? { upload, status, folder: false, done: 0, total: 0, progress }
+		: { upload, status, folder, done, total, progress }
+}
+
+/**
+ * Create the row to show for an entry.
+ *
+ * @param entry - The entry of the row
+ */
+function createRow(entry: IEntry): IUploadRow {
+	const { upload, folder } = entry
+	const batchRoot = !folder && (upload.children?.length ?? 0) > 0
 	return {
+		...entry,
 		key: keyOf(upload),
 		name: splitSource(upload.source)[1] || t('Upload preparation'),
-		folder,
-		file: folder ? undefined : uploadFiles.get(leaves[0]!.upload),
-		retry: retryableOf(upload).length > 0,
-		status: combineStatus(statuses),
-		progress: progressOf(leaves),
-		done: statuses.filter((status) => status === UploadStatus.FINISHED).length,
-		total: leaves.length,
+		file: folder || batchRoot ? undefined : uploadFiles.get(latest(upload)),
+		retry: !batchRoot && entry.status === UploadStatus.FAILED && retryableOf(upload).length > 0,
 	}
 }
 
@@ -364,37 +385,25 @@ function rowUploadsOf(root: IUpload): IUpload[] {
 	return result.filter((upload) => !dismissed.has(upload))
 }
 
-/**
- * Create the row for an upload of a tree, a failed batch root is shown as a single entry.
- *
- * @param upload - The upload of the row
- * @param root - The root of the tree
- */
-function createTreeRow(upload: IUpload, root: IUpload): IUploadRow {
-	const row = createRow(upload)
-	return upload === root && (root.children?.length ?? 0) > 0
-		? { ...row, folder: false, total: 0, retry: false }
-		: row
-}
-
+/** The states of all rows, rows are only created for the rows that are shown */
 const entries = computed(() => roots.value.flatMap((root) => rowUploadsOf(root)
-	.map((upload) => ({ upload, row: createTreeRow(upload, root) }))))
-const rows = computed<IUploadRow[]>(() => entries.value.map(({ row }) => row))
+	.map((upload) => createEntry(upload, root))))
+const visibleRows = computed(() => entries.value.slice(0, limit.value).map(createRow))
 
-const active = computed(() => rows.value.some((row) => row.status < UploadStatus.FINISHED))
-const failed = computed(() => rows.value.some((row) => row.status === UploadStatus.FAILED))
+const active = computed(() => entries.value.some((entry) => entry.status < UploadStatus.FINISHED))
+const failed = computed(() => entries.value.some((entry) => entry.status === UploadStatus.FAILED))
 const settled = computed(() => !props.preparing && !props.uploading && !active.value)
-const visible = computed(() => props.preparing || props.uploading || rows.value.length > 0)
+const visible = computed(() => props.preparing || props.uploading || entries.value.length > 0)
 const title = computed(() => {
-	if (props.preparing && rows.value.length === 0) {
+	if (props.preparing && entries.value.length === 0) {
 		return t('Preparing uploads')
 	}
 	if (active.value) {
-		return n('Uploading {count} item', 'Uploading {count} items', rows.value.length, { count: rows.value.length })
+		return n('Uploading {count} item', 'Uploading {count} items', entries.value.length, { count: entries.value.length })
 	}
 	return failed.value
 		? t('Some uploads failed')
-		: n('{count} item uploaded', '{count} items uploaded', rows.value.length, { count: rows.value.length })
+		: n('{count} item uploaded', '{count} items uploaded', entries.value.length, { count: entries.value.length })
 })
 const triggerIcon = computed(() => failed.value ? mdiAlertCircle : open.value ? mdiChevronUp : mdiChevronDown)
 
@@ -424,7 +433,7 @@ function clear() {
 		dismissed.add(upload)
 	}
 	tracked.clear()
-	uploads.value = []
+	updateRoots()
 	limit.value = 50
 	open.value = false
 }
@@ -447,8 +456,8 @@ function forget(upload: IUpload) {
  */
 function clearSucceeded() {
 	let changed = false
-	for (const { upload, row } of entries.value) {
-		if (row.status !== UploadStatus.FAILED) {
+	for (const { upload, status } of entries.value) {
+		if (status !== UploadStatus.FAILED) {
 			dismissed.add(upload)
 			changed = true
 		}
@@ -459,7 +468,7 @@ function clearSucceeded() {
 		}
 	}
 	if (changed) {
-		uploads.value = [...tracked]
+		updateRoots()
 		limit.value = 50
 	}
 }
@@ -554,21 +563,20 @@ function releasePreviews(keep: Set<File | undefined> = new Set()) {
 	}
 }
 
-const visibleRows = computed(() => rows.value.slice(0, limit.value))
 watch(visibleRows, (shown) => releasePreviews(new Set(shown.map((row) => row.file))))
 
 // Once all uploads of the batch are done, successful (and cancelled) uploads clear themselves.
 // While the popover is open the results stay visible until it is closed.
-watch([settled, open, rows], () => {
+watch([settled, open, entries], () => {
 	if (settled.value && !open.value) {
 		clearSucceeded()
 	}
 })
 
 /** Events that change which uploads are queued */
-const queueEvents = ['uploadStarted', 'uploadFinished', 'finished', 'reset'] as const
+const queueEvents = ['uploadStarted', 'finished', 'reset'] as const
 /** Events that only change the state of queued uploads */
-const stateEvents = ['uploadProgress', 'paused', 'resumed'] as const
+const stateEvents = ['uploadProgress', 'uploadFinished', 'paused', 'resumed'] as const
 onMounted(() => {
 	synchronize()
 	for (const event of queueEvents) {
@@ -628,7 +636,7 @@ onUnmounted(() => {
 				</div>
 				<ul :class="$style.list">
 					<li
-						v-for="({ upload, row }) in entries.slice(0, limit)"
+						v-for="row in visibleRows"
 						:key="row.key"
 						:class="$style.row">
 						<span :class="$style.kind">
@@ -650,7 +658,7 @@ onUnmounted(() => {
 							:aria-label="t('Retry upload of {name}', { name: row.name })"
 							size="small"
 							variant="tertiary"
-							@click="retry(upload)">
+							@click="retry(row.upload)">
 							{{ t('Retry') }}
 						</NcButton>
 						<span :class="$style.status" role="img" :aria-label="statusLabel(row.status)">
@@ -669,7 +677,7 @@ onUnmounted(() => {
 						</span>
 					</li>
 				</ul>
-				<NcButton v-if="rows.length > limit" variant="tertiary" @click="limit += 50">
+				<NcButton v-if="entries.length > limit" variant="tertiary" @click="limit += 50">
 					{{ t('Show more') }}
 				</NcButton>
 			</div>

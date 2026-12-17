@@ -228,7 +228,7 @@ describe('UploadManager', () => {
 		await expect.poll(() => statuses(wrapper)).toEqual(['Assembling'])
 		Object.assign(upload, { status: UploadStatus.FINISHED })
 		await emit('uploadFinished')
-		expect(statuses(wrapper)).toEqual(['Completed'])
+		await expect.poll(() => statuses(wrapper)).toEqual(['Completed'])
 	})
 
 	it('keeps only failed results after the batch finished and the queue was reset', async () => {
