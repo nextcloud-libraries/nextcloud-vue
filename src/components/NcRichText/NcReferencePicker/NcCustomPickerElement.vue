@@ -13,6 +13,7 @@ import {
 	isCustomPickerElementRegistered,
 	renderCustomPickerElement,
 } from '../../../functions/reference/customPickerElements.ts'
+import { logger } from '../../../utils/logger.ts'
 
 export default {
 	name: 'NcCustomPickerElement',
@@ -36,6 +37,7 @@ export default {
 		return {
 			isRegistered: isCustomPickerElementRegistered(this.provider.id),
 			renderResult: null,
+			rendering: null,
 		}
 	},
 
@@ -46,8 +48,23 @@ export default {
 	},
 
 	beforeUnmount() {
-		if (this.isRegistered) {
-			destroyCustomPickerElement(this.provider.id, this.$el, this.renderResult)
+		if (!this.isRegistered) {
+			return
+		}
+
+		const el = this.$el
+		const destroy = (renderResult = null) => {
+			try {
+				destroyCustomPickerElement(this.provider.id, el, renderResult)
+			} catch (error) {
+				logger.error(`Could not destroy the custom picker element ${this.provider.id}`, { error })
+			}
+		}
+		if (this.rendering) {
+			// There is nothing to destroy before the element is rendered
+			this.rendering.then(destroy, () => destroy())
+		} else {
+			destroy(this.renderResult)
 		}
 	},
 
@@ -59,7 +76,8 @@ export default {
 
 			const renderFunctionResult = renderCustomPickerElement(this.$refs.domElement, { providerId: this.provider.id, accessible: false })
 			// this works whether renderCustomPickerElement returns a promise or a value
-			Promise.resolve(renderFunctionResult).then((result) => {
+			this.rendering = Promise.resolve(renderFunctionResult)
+			this.rendering.then((result) => {
 				this.renderResult = result
 				if (this.renderResult.object?._isVue && this.renderResult.object?.$on) {
 					this.renderResult.object.$on('submit', this.onSubmit)
@@ -73,6 +91,8 @@ export default {
 					this.onPick(e.detail)
 				})
 				this.renderResult.element.addEventListener('cancel', this.onCancel)
+			}).finally(() => {
+				this.rendering = null
 			})
 		},
 
