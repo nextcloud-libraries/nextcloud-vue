@@ -35,6 +35,7 @@
 			class="custom-element-wrapper">
 			<NcCustomPickerElement
 				:provider="selectedProvider"
+				:contextText="contextText"
 				class="custom-element"
 				@submit="submitLink"
 				@pick="pickLink"
@@ -92,6 +93,15 @@ export default {
 		focusOnCreate: {
 			type: Boolean,
 			default: true,
+		},
+
+		/**
+		 * Text the picker was opened for, for example what the user wrote in front of the "/".
+		 * Custom picker elements receive it and can start from it.
+		 */
+		contextText: {
+			type: String,
+			default: undefined,
 		},
 	},
 
