@@ -5,16 +5,11 @@
 
 import type { FocusTrap } from 'focus-trap'
 
-declare global {
-	interface Window {
-		_nc_focus_trap: FocusTrap[]
-	}
-}
-
 /**
- * Get the default global focus trap stack
+ * Get the focus trap stack that all components on the page share, also those of other apps.
+ * While a focus trap with this stack is active, the trap that was active before it, like the one of an open modal, is paused.
  */
-export function getTrapStack() {
+export function getTrapStack(): FocusTrap[] {
 	// Create global stack if undefined
 	window._nc_focus_trap ??= []
 
