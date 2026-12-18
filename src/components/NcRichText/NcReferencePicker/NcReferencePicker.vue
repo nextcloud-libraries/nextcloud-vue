@@ -34,6 +34,7 @@
 			v-else-if="mode === MODES.customElement"
 			class="custom-element-wrapper">
 			<NcCustomPickerElement
+				ref="url-input"
 				:provider="selectedProvider"
 				class="custom-element"
 				@submit="submitLink"
