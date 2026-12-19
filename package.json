@@ -129,7 +129,7 @@
     "@nextcloud/browserslist-config": "^3.1.2",
     "@nextcloud/dialogs": "^8.0.0",
     "@nextcloud/eslint-config": "^9.1.0",
-    "@nextcloud/files": "^4.2.0",
+    "@nextcloud/files": "^4.2.1",
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/vite-config": "^2.5.0",
     "@playwright/experimental-ct-vue": "^1.62.1",
@@ -162,7 +162,7 @@
   },
   "peerDependencies": {
     "@nextcloud/dialogs": "^7.4.0 || ^8.0.0",
-    "@nextcloud/files": "^4.2.0"
+    "@nextcloud/files": "^4.2.1"
   },
   "peerDependenciesMeta": {
     "@nextcloud/dialogs": {
