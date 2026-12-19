@@ -295,7 +295,7 @@ export default {
 		<input
 			v-if="!isButtonType"
 			:id="id"
-			:aria-labelledby="!isButtonType && !ariaLabel ? labelId : null"
+			:aria-labelledby="!isButtonType && !ariaLabel && $slots.default ? labelId : null"
 			:aria-describedby="!isButtonType && (description || $slots.description) ? descriptionId : null"
 			:aria-label="ariaLabel || undefined"
 			class="checkbox-radio-switch__input"
