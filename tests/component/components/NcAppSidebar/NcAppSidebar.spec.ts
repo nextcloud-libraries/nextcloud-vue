@@ -17,3 +17,25 @@ test('sidebar stays inside the content area on small screens', async ({ mount, p
 	await expect.poll(async () => (await sidebar.boundingBox())!.x + (await sidebar.boundingBox())!.width).toBe(content.x + content.width)
 	expect((await sidebar.boundingBox())!.x).toBeGreaterThanOrEqual(content.x)
 })
+
+test.describe('Small mobile breakpoint', () => {
+	test.use({ viewport: { width: 511, height: 800 } })
+
+	test('sidebar is absolutely positioned below 512px', async ({ mount, page }) => {
+		await mount(NcAppSidebarStory, { props: { compact: false, subname: false, nameEditable: false, header: false, secondaryActions: false } })
+
+		const position = await page.locator('aside.app-sidebar').evaluate((el) => getComputedStyle(el).position)
+		expect(position).toBe('absolute')
+	})
+})
+
+test.describe('Not small mobile at 512px', () => {
+	test.use({ viewport: { width: 512, height: 800 } })
+
+	test('sidebar is not absolutely positioned at 512px', async ({ mount, page }) => {
+		await mount(NcAppSidebarStory, { props: { compact: false, subname: false, nameEditable: false, header: false, secondaryActions: false } })
+
+		const position = await page.locator('aside.app-sidebar').evaluate((el) => getComputedStyle(el).position)
+		expect(position).not.toBe('absolute')
+	})
+})

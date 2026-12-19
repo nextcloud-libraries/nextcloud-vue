@@ -818,7 +818,7 @@ function clearFocusTrap() {
 	}
 
 	// Make modal full screen on mobile
-	@media only screen and ((max-width: $breakpoint-small-mobile) or (max-height: 400px)) {
+	@media only screen and ((max-width: $breakpoint-small-mobile - 1px) or (max-height: 400px)) {
 		.modal-container {
 			max-width: initial;
 			width: 100%;
