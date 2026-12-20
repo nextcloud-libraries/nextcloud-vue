@@ -29,6 +29,11 @@ export class NcCustomPickerRenderResult {
 interface CustomPickerElementProps {
 	providerId: number
 	accessible: boolean
+	/**
+	 * Text the picker was opened for, for example what the user wrote in front of the "/".
+	 * Missing when the caller gave none, or bundles an older version of this library.
+	 */
+	contextText?: string
 }
 
 type CustomPickerElementRegistrationCallback = (el: HTMLElement, options: CustomPickerElementProps) => void
@@ -90,14 +95,14 @@ export function registerCustomPickerElement(
  * @param options - Element options
  */
 export function renderCustomPickerElement(el: HTMLElement, options: CustomPickerElementProps) {
-	const { providerId, accessible } = options
+	const { providerId, accessible, contextText } = options
 	if (!window._vue_richtext_custom_picker_elements[providerId]) {
 		logger.error(`Custom reference picker element for reference provider ID ${providerId} not registered`)
 		return
 	}
 
 	return window._vue_richtext_custom_picker_elements[providerId]
-		.callback(el, { providerId, accessible })
+		.callback(el, { providerId, accessible, contextText })
 }
 
 /**
