@@ -320,7 +320,7 @@ msgid "Medium light skin tone"
 msgstr "Medelljus hudton"
 
 msgid "Medium skin tone"
-msgstr "Mellanljus hudton"
+msgstr "Medelljus hudton"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
@@ -340,7 +340,7 @@ msgid "More options"
 msgstr "Fler alternativ"
 
 msgid "Neutral skin color"
-msgstr "Neutral hudfärg"
+msgstr "Neutral hudton"
 
 msgid "New"
 msgstr "Ny"
@@ -429,7 +429,7 @@ msgid "paused"
 msgstr "pausad"
 
 msgid "People & Body"
-msgstr "Människor och kropp"
+msgstr "Människor och kroppar"
 
 msgid "Pick"
 msgstr "Välj"
