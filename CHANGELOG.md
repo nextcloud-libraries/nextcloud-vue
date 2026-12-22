@@ -7,6 +7,37 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v9.16.0](https://github.com/nextcloud-libraries/nextcloud-vue/tree/v9.16.0) (2026-12-22)
+[Full Changelog](https://github.com/nextcloud-libraries/nextcloud-vue/compare/v9.15.0...v9.16.0)
+
+### 🚀 Enhancements
+* feat(NcChip): add a small size, an info variant and a light style [\#9129](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9129) \([remko48](https://github.com/remko48)\)
+* feat: add NcCard component [\#9144](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9144) \([remko48](https://github.com/remko48)\)
+* feat(NcRichText): hide https:// in the text of links to their own URL [\#9321](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9321) \([jancborchardt](https://github.com/jancborchardt)\)
+* feat(NcBreadcrumbs): accept the breadcrumbs as data [\#9141](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9141) \([remko48](https://github.com/remko48)\)
+* feat(NcAppNavigationToggle): Secondary icon [\#9366](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9366) \([kra-mo](https://github.com/kra-mo)\)
+
+### 🐛 Fixed bugs
+* fix: add UTC timezone by default [\#9295](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9295) \([SebastianKrupinski](https://github.com/SebastianKrupinski)\)
+* fix(NcDateTimePicker): fix selected offset day and bottom button colors [\#8479](https://github.com/nextcloud-libraries/nextcloud-vue/pull/8479) \([GVodyanov](https://github.com/GVodyanov)\)
+* fix(NcAction*): do not render role="false" outside a semantic menu [\#9293](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9293) \([bycorekci](https://github.com/bycorekci)\)
+* fix(useHotKey): register listeners in the bubble phase [\#9294](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9294) \([bycorekci](https://github.com/bycorekci)\)
+* fix(NcHeaderMenu): keep triggers fully opaque [\#9302](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9302) \([colebidex2483](https://github.com/colebidex2483)\)
+* fix(NcReferenceWidget): make the resize handle resize the widget content [\#9318](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9318) \([mejo-](https://github.com/mejo-)\)
+* fix(NcRadioGroupButton): keep the native input hidden when disabled [\#9312](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9312) \([AndyScherzinger](https://github.com/AndyScherzinger)\)
+* fix(NcFormBox): use the theming light colors instead of extra light [\#9330](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9330) \([pringelmann](https://github.com/pringelmann)\)
+* fix(NcListItem,NcAppNavigationItem): keep the direction of names [\#9259](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9259) \([DerDreschner](https://github.com/DerDreschner)\)
+* fix(NcAppSidebar): keep the sidebar inside the content area on small screens [\#9342](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9342) \([AndyScherzinger](https://github.com/AndyScherzinger)\)
+* fix(NcReferenceWidget): no interactive view for inaccessible references [\#9256](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9256) \([DerDreschner](https://github.com/DerDreschner)\)
+* fix(NcAppSidebarTab): show full tab title on hover [\#9290](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9290) \([colebidex2483](https://github.com/colebidex2483)\)
+
+### Other Changes
+* test: await Playwright calls in component tests [\#9260](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9260) \([DerDreschner](https://github.com/DerDreschner)\)
+* docs: migrate component documentation to vitepress [\#9232](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9232) \([susnux](https://github.com/susnux)\)
+* test(NcReferenceWidget): cover a widget that is back in the viewport [\#9268](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9268) \([DerDreschner](https://github.com/DerDreschner)\)
+* Updated dependencies
+* Updated translations
+
 ## [v9.15.0](https://github.com/nextcloud-libraries/nextcloud-vue/tree/v9.15.0) (2026-12-02)
 [Full Changelog](https://github.com/nextcloud-libraries/nextcloud-vue/compare/v9.14.1...v9.15.0)
 
