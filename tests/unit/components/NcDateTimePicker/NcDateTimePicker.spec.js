@@ -80,6 +80,71 @@ describe('NcDateTimePicker.vue', () => {
 		})
 	})
 
+	describe('Changing the format', () => {
+		const toISODate = (date) => `ISO ${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
+		const toYear = (date) => `Year ${date.getFullYear()}`
+
+		it('shows the value in the new format after the menu was closed', async () => {
+			const wrapper = mount(NcDateTimePicker, {
+				props: {
+					type: 'date',
+					modelValue: new Date(2026, 1, 10),
+					format: toISODate,
+				},
+				attachTo: document.body,
+			})
+			const input = wrapper.find('input')
+			await input.trigger('click')
+			await input.trigger('keydown', { key: 'Escape' })
+			expect(input.element.value).toBe('ISO 2026-2-10')
+
+			await wrapper.setProps({ format: toYear })
+
+			expect(input.element.value).toBe('Year 2026')
+			wrapper.unmount()
+		})
+
+		it('does not call the function without a date', async () => {
+			const format = vi.fn(() => 'formatted')
+			const wrapper = mount(NcDateTimePicker, {
+				props: {
+					type: 'date',
+					modelValue: null,
+					clearable: true,
+					format: toYear,
+				},
+			})
+
+			await wrapper.setProps({ format })
+
+			expect(format).not.toHaveBeenCalled()
+			expect(wrapper.find('input').element.value).toBe('')
+		})
+
+		it('keeps the date that is selected but not confirmed yet', async () => {
+			const wrapper = mount(NcDateTimePicker, {
+				props: {
+					type: 'date',
+					modelValue: new Date(2026, 1, 10),
+					format: toISODate,
+					confirm: true,
+					appendToBody: false,
+				},
+				attachTo: document.body,
+			})
+			const input = wrapper.find('input')
+			await input.trigger('click')
+			await wrapper.find('[data-test-id="dp-2026-02-20"]').trigger('click')
+
+			await wrapper.setProps({ format: toYear })
+
+			expect(wrapper.find('.dp__active_date').text()).toBe('20')
+			await input.trigger('keydown', { key: 'Escape' })
+			expect(input.element.value).toBe('Year 2026')
+			wrapper.unmount()
+		})
+	})
+
 	describe('Time picker visibility', () => {
 		it.for([
 			['week', false],

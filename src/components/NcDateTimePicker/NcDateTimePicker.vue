@@ -607,15 +607,6 @@ const placeholderFallback = computed(() => {
 })
 
 const { isLoading: dateFnsLocaleIsLoading, locale: dateFnsLocale } = useDateFnsLocale()
-watch(dateFnsLocale, () => {
-	// Force reformating of values once the locale updates.
-	// By default Existing values are not reformated once locale is updated.
-	// See https://github.com/Vuepic/vue-datepicker/issues/1284
-	pickerInstance.value?.parseModel()
-}, {
-	// Apply only after new locale was reaplied to VueDatePicker.
-	flush: 'post',
-})
 
 watchEffect(() => {
 	if (typeof props.format !== 'string') {
@@ -637,10 +628,15 @@ watchEffect(() => {
  * using `date-fns/locale' which is mostly similiar to Intl.DateTime formating.
  */
 const realFormat = computed<LibraryFormatOptions>(() => {
-	if (props.format) {
-		// we can cast the type here as in this case its either string
-		// function `(Date) => string` or `([Date, Date]) => string` where we cast to `(Date[]) => string` here.
-		return props.format as LibraryFormatOptions
+	const { format } = props
+	if (typeof format === 'function') {
+		// When the format changes, the library calls the function with null if there is no date or the menu was closed before.
+		// This is fixed in v12.0.0 and can then be simplified.
+		return (value) => value ? format(value as Date & [Date, Date]) : ''
+	}
+
+	if (format) {
+		return format
 	}
 
 	switch (props.type) {
@@ -663,6 +659,18 @@ const realFormat = computed<LibraryFormatOptions>(() => {
 
 	// fallback to default formatting
 	return undefined
+})
+
+watch([dateFnsLocale, realFormat], () => {
+	// Force reformatting of the value. The library does not do that when the locale updates (https://github.com/Vuepic/vue-datepicker/issues/1284),
+	// and has no value to format when a format function updates after the menu was closed.
+	// While the menu is open, this would discard a selected date that is not confirmed yet. Closing the menu reformats the value anyway.
+	if (!pickerInstance.value?.getDpWrapMenuRef().value) {
+		pickerInstance.value?.parseModel()
+	}
+}, {
+	// Apply only after the new locale and format were reapplied to VueDatePicker.
+	flush: 'post',
 })
 
 /**
