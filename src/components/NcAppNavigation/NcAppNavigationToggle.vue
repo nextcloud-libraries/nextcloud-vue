@@ -8,6 +8,7 @@ import { mdiDockLeft } from '@mdi/js'
 import { computed } from 'vue'
 import NcIconSvgWrapper from '../NcIconSvgWrapper/NcIconSvgWrapper.vue'
 import { t } from '../../l10n.ts'
+import { isLegacy36 } from '../../utils/legacy.ts'
 import NcButton from '../NcButton/index.ts'
 
 /**
@@ -28,7 +29,7 @@ const title = computed(() => open.value ? t('Close navigation') : t('Open naviga
 			:aria-expanded="open ? 'true' : 'false'"
 			:aria-label="title"
 			:title
-			variant="tertiary"
+			:variant="isLegacy36 ? 'tertiary' : 'secondary'"
 			@click="open = !open">
 			<template #icon>
 				<NcIconSvgWrapper :path="mdiDockLeft" directional />
@@ -45,7 +46,7 @@ const title = computed(() => open.value ? t('Close navigation') : t('Open naviga
 	margin-inline-end: calc(-1 * var(--default-clickable-area));
 }
 
-button.app-navigation-toggle {
+button.app-navigation-toggle.button-vue--tertiary {
 	background-color: var(--color-main-background);
 }
 </style>
