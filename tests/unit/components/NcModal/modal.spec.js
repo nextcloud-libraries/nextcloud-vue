@@ -70,6 +70,34 @@ describe('NcModal', () => {
 			await flushPromises()
 			expect(getTrapStack()).toHaveLength(1)
 		})
+
+		it.each([
+			{ context: 'when Escape reaches the modal', shouldClose: true },
+			{ context: 'when the input handles Escape', stopPropagation: true },
+			{ context: 'while composing text', isComposing: true },
+			{ context: 'when noClose is set', noClose: true },
+		])('handles Escape from a focused input $context', async ({ shouldClose, stopPropagation, isComposing, noClose }) => {
+			const wrapper = mount(NcModal, {
+				attachTo: document.body,
+				props: { container: null, name: 'modal', show: true, noClose },
+				global: { stubs: { transition } },
+				slots: { default: '<input aria-label="Filter files">' },
+			})
+
+			try {
+				await flushPromises()
+				const input = wrapper.get('input')
+				input.element.focus()
+				expect(document.activeElement).toBe(input.element)
+				if (stopPropagation) {
+					input.element.addEventListener('keydown', (event) => event.stopPropagation(), { once: true })
+				}
+				await input.trigger('keydown', { key: 'Escape', isComposing })
+				expect(wrapper.emitted('update:show')).toEqual(shouldClose ? [[false]] : undefined)
+			} finally {
+				wrapper.unmount()
+			}
+		})
 	})
 
 	describe('the name in the header', () => {

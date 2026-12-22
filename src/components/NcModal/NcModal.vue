@@ -242,13 +242,13 @@ const { stop: stopSwipe } = useSwipe(maskElement, {
 onUnmounted(stopSwipe)
 
 // Setup hotkeys (keyboard navigation)
-useHotKey('Escape', () => {
+useHotKey('Escape', (event) => {
 	const trapStack = getTrapStack()
 	// Only close the most recent focus trap modal
-	if (trapStack.at(-1) === focusTrap) {
+	if (focusTrap && trapStack.at(-1) === focusTrap && !event.isComposing) {
 		close()
 	}
-}, { allowInModal: true })
+}, { allowInModal: true, allowInInput: true })
 
 useHotKey(['ArrowLeft', 'ArrowRight'], (event) => {
 	// Ignore arrow navigation, if there is a current focus outside the modal.
