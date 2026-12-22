@@ -11,7 +11,6 @@ import { join, resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import dateFnsLocalesPlugin from './build/date-fns-locales-plugin.mts'
 import vueDocsPlugin from './build/docs-plugin.ts'
-import l10nPlugin from './build/l10n-plugin.mjs'
 import packageJson from './package.json' with { type: 'json' }
 
 // Entry points which we build using vite
@@ -33,7 +32,6 @@ const overrides = defineConfig({
 	plugins: [
 		vueDocsPlugin,
 		dateFnsLocalesPlugin(),
-		l10nPlugin(resolve(import.meta.dirname, 'l10n')),
 	],
 	css: {
 		devSourcemap: true,

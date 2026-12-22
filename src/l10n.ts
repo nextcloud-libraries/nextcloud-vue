@@ -3,13 +3,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-// This is only a dummy file, the real translations are injected by the vite plugin from build/l10n-plugin!
-import { getGettextBuilder } from '@nextcloud/l10n/gettext'
+import { loadGettext } from '@nextcloud/l10n/gettext'
+import { loaders } from './l10n/index.mjs'
 
-const gtBuilder = getGettextBuilder().detectLanguage()
-const gt = gtBuilder.build()
+const gt = await loadGettext(loaders)
 
-const n = gt.ngettext.bind(gt)
-const t = gt.gettext.bind(gt)
-
-export { n, t }
+export const n = gt.ngettext.bind(gt)
+export const t = gt.gettext.bind(gt)
