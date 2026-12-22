@@ -1,11 +1,10 @@
-# 
 # Translators:
-# John Molakvoæ <skjnldsv@protonmail.com>, 2023
-# Alexander Gabilondo <alexgabi@disroot.org>, 2023
+# Joas Schilling, 2025
+# Iametza Interaktiboa, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Alexander Gabilondo <alexgabi@disroot.org>, 2023\n"
+"Last-Translator: Iametza Interaktiboa, 2026\n"
 "Language-Team: Basque (https://app.transifex.com/nextcloud/teams/64236/eu/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: eu\n"
@@ -17,17 +16,28 @@ msgstr "{tag} (ikusezina)"
 msgid "{tag} (restricted)"
 msgstr "{tag} (mugatua)"
 
+msgid "A color with a HEX value {hex}"
+msgstr "{hex} HEX balioa duen kolorea"
+
 msgid "a few seconds ago"
 msgstr "duela segundo batzuk"
+
+#. TRANSLATORS: A color name for RGB(110, 166, 143)
+msgid "Acapulco"
+msgstr "Acapulco"
 
 msgid "Actions"
 msgstr "Ekintzak"
 
-msgid "Actions for item with name \"{name}\""
-msgstr "\"{name}\" izeneko elementuaren ekintzak"
-
 msgid "Activities"
 msgstr "Jarduerak"
+
+msgid "Add to a project"
+msgstr "Gehitu proiektu batera"
+
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
 
 msgid "Animals & Nature"
 msgstr "Animaliak eta Natura"
@@ -38,11 +48,20 @@ msgstr "Edozein esteka"
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Pertsona-talde berarekin partekatutako edozer agertuko da hemen"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "muntatzen"
+
 msgid "Avatar of {displayName}"
 msgstr "{displayName}-(e)n irudia"
 
 msgid "Avatar of {displayName}, {status}"
 msgstr "{displayName} -(e)n irudia, {status}"
+
+#. TRANSLATORS: User status if the user is currently away from keyboard
+msgid "away"
+msgstr "kanpoan"
 
 msgid "Back"
 msgstr "Atzera"
@@ -50,8 +69,31 @@ msgstr "Atzera"
 msgid "Back to provider selection"
 msgstr "Itzuli hornitzaileen hautapenera"
 
+msgid "Black"
+msgstr "Beltza"
+
+#. TRANSLATORS: A color name for RGB(91, 100, 179)
+msgid "Blue Violet"
+msgstr "Urdin bioleta"
+
+#. TRANSLATORS: A color name for RGB(55, 148, 172)
+msgid "Boston Blue"
+msgstr "Boston urdina"
+
+msgid "busy"
+msgstr "lanpetuta"
+
+msgid "Calendar icon"
+msgstr "Egutegiaren ikonoa"
+
+msgid "Cancel"
+msgstr "Utzi"
+
 msgid "Cancel changes"
 msgstr "Ezeztatu aldaketak"
+
+msgid "Cancel uploads"
+msgstr "Utzi igoerak"
 
 msgid "Change name"
 msgstr "Aldatu izena"
@@ -62,14 +104,17 @@ msgstr "Aukeratu"
 msgid "Clear search"
 msgstr "Garbitu bilaketa"
 
+msgid "Clear selected"
+msgstr "Garbitu hautatutakoak"
+
 msgid "Clear text"
 msgstr "Garbitu testua"
 
+msgid "Clear value"
+msgstr "Garbitu balioa"
+
 msgid "Close"
 msgstr "Itxi"
-
-msgid "Close modal"
-msgstr "Itxi modala"
 
 msgid "Close navigation"
 msgstr "Itxi nabigazioa"
@@ -80,17 +125,89 @@ msgstr "Itxi albo-barra"
 msgid "Close Smart Picker"
 msgstr "Itxi hautatzaile adimenduna"
 
+msgid "Close time Picker"
+msgstr "Itxi ordu-hautatzailea"
+
 msgid "Collapse menu"
 msgstr "Tolestu menua"
+
+msgid "Color picker"
+msgstr "Kolore-hautatzailea"
+
+msgid "Completed"
+msgstr "Osatuta"
 
 msgid "Confirm changes"
 msgstr "Baieztatu aldaketak"
 
+msgid "Connect items to a project to make them easier to find"
+msgstr "Konektatu elementuak proiektu batera errazago aurkitzeko"
+
+msgid "Copied"
+msgstr "Kopiatuta"
+
+msgid "Copy to clipboard"
+msgstr "Kopiatu arbelera"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ktrl"
+
 msgid "Custom"
 msgstr "Pertsonalizatua"
 
+msgid "Dark skin tone"
+msgstr "Azal-tonu iluna"
+
+msgid "Datepicker input"
+msgstr "Data-hautatzailearen sarrera"
+
+msgid "Datepicker menu"
+msgstr "Data-hautatzailearen menua"
+
+msgid "Decrement hours"
+msgstr "Txikitu orduak"
+
+msgid "Decrement minutes"
+msgstr "Txikitu minutuak"
+
+msgid "Decrement seconds"
+msgstr "Txikitu segundoak"
+
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "Ezabatu"
+
+#. TRANSLATORS: A color name for RGB(136, 85, 168)
+msgid "Deluge"
+msgstr "Deluge"
+
+msgid "Deselect {option}"
+msgstr "Desautatu {option}"
+
+msgid "do not disturb"
+msgstr "ez molestatu"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Editatu {label}"
+
 msgid "Edit item"
 msgstr "Editatu elementua"
+
+msgid "Edit profile"
+msgstr "Editatu profila"
+
+msgid "Emoji picker"
+msgstr "Emoji-hautatzailea"
+
+msgid "Enable interactive view"
+msgstr "Gaitu ikuspegi interaktiboa"
+
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Sartu"
 
 msgid "Enter link"
 msgstr "Sartu esteka"
@@ -102,11 +219,31 @@ msgstr ""
 "Errore bat gertatu da erlazionatutako baliabideak eskuratzean. Jarri "
 "harremanetan zure sistemaren administratzailearekin galderarik baduzu."
 
-msgid "External documentation for {name}"
-msgstr "{name}-ren kanpoko dokumentazioa"
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "Ihes"
+
+msgid "Estimating …"
+msgstr "Kalkulatzen …"
+
+msgid "External documentation"
+msgstr "Kanpoko dokumentazioa"
+
+msgid "Failed to add the item to the project"
+msgstr "Ezin izan da elementua proiektuari gehitu"
+
+msgid "Failed to create a project"
+msgstr "Ezin izan da proiektua sortu"
+
+msgid "Failed to rename the project"
+msgstr "Ezin izan da proiektua berrizendatu"
 
 msgid "Favorite"
 msgstr "Gogokoa"
+
+#. TRANSLATORS: A color name for RGB(201, 136, 121)
+msgid "Feldspar"
+msgstr "Feldespatoa"
 
 msgid "Flags"
 msgstr "Banderak"
@@ -117,20 +254,81 @@ msgstr "Janaria eta edariak"
 msgid "Frequently used"
 msgstr "Askotan erabilia"
 
-msgid "Global"
-msgstr "Globala"
-
 msgid "Go back to the list"
 msgstr "Bueltatu zerrendara"
+
+msgid "Gold"
+msgstr "Urrea"
+
+msgid "Hide details"
+msgstr "Ezkutatu xehetasunak"
 
 msgid "Hide password"
 msgstr "Ezkutatu pasahitza"
 
+msgid "Increment hours"
+msgstr "Handitu orduak"
+
+msgid "Increment minutes"
+msgstr "Handitu minutuak"
+
+msgid "Increment seconds"
+msgstr "Handitu segundoak"
+
+msgid "Invalid date"
+msgstr "Data baliogabea"
+
+msgid "invisible"
+msgstr "ikusezina"
+
+msgid "Keyboard navigation help"
+msgstr "Teklatu bidezko nabigazioaren laguntza"
+
+msgid "Keyboard shortcuts"
+msgstr "Laster-teklak"
+
+msgid "Light skin tone"
+msgstr "Azal-tonu argia"
+
 msgid "Load more \"{options}\""
 msgstr "Kargatu \"{options}\" gehiago"
 
-msgid "Message limit of {count} characters reached"
-msgstr "Mezuaren {count} karaketere-limitera heldu zara"
+#. TRANSLATORS: The button is in a loading state
+msgid "Loading …"
+msgstr "Kargatzen …"
+
+msgid "Loading actions"
+msgstr "Ekintzak kargatzen"
+
+msgid "Loading profile"
+msgstr "Profila kargatzen"
+
+msgid "Local time: {time}"
+msgstr "Ordu lokala: {time}"
+
+#. TRANSLATORS: A color name for RGB(45, 115, 190)
+msgid "Mariner"
+msgstr "Mariner"
+
+msgid "Medium dark skin tone"
+msgstr "Azal-tonu ertain iluna"
+
+msgid "Medium light skin tone"
+msgstr "Azal-tonu ertain argia"
+
+msgid "Medium skin tone"
+msgstr "Azal-tonu ertaina"
+
+msgid "Message limit of %n character reached"
+msgid_plural "Message limit of %n characters reached"
+msgstr[0] "Mezuaren karaktere %n-ko muga gainditu da"
+msgstr[1] "Mezuaren %n karaktereko muga gainditu da"
+
+msgid "Month picker"
+msgstr "Hilabete-hautatzailea"
+
+msgid "Month picker overlay"
+msgstr "Hilabete-hautatzailearen geruza"
 
 msgid "More items …"
 msgstr "Elementu gehiago …"
@@ -138,8 +336,26 @@ msgstr "Elementu gehiago …"
 msgid "More options"
 msgstr "Aukera gehiago"
 
+msgid "Neutral skin color"
+msgstr "Azal-kolore neutroa"
+
+msgid "New"
+msgstr "Berria"
+
 msgid "Next"
 msgstr "Hurrengoa"
+
+msgid "Next month"
+msgstr "Hurrengo hilabetea"
+
+msgid "Next year"
+msgstr "Hurrengo urtea"
+
+msgid "Nextcloud blue"
+msgstr "Nextcloud urdina"
+
+msgid "No color"
+msgstr "Kolorerik ez"
 
 msgid "No emoji found"
 msgstr "Ez da emojirik aurkitu"
@@ -150,11 +366,24 @@ msgstr "Ez da aurkitu esteka-hornitzailerik"
 msgid "No results"
 msgstr "Emaitzarik ez"
 
+msgid "Now"
+msgstr "Orain"
+
 msgid "Objects"
 msgstr "Objektuak"
 
-msgid "Open contact menu"
-msgstr "Ireki kontaktuen menua"
+msgid "offline"
+msgstr "lineaz kanpo"
+
+#. TRANSLATORS: A color name for RGB(165, 184, 114)
+msgid "Olivine"
+msgstr "Olibinoa"
+
+msgid "online"
+msgstr "linean"
+
+msgid "Open hours overlay"
+msgstr "Ireki orduen geruza"
 
 msgid "Open link to \"{resourceName}\""
 msgstr "Ireki \"{resourceName}\" esteka"
@@ -162,11 +391,29 @@ msgstr "Ireki \"{resourceName}\" esteka"
 msgid "Open menu"
 msgstr "Ireki menua"
 
+msgid "Open minutes overlay"
+msgstr "Ireki minutuen geruza"
+
+msgid "Open months overlay"
+msgstr "Ireki hilabeteen geruza"
+
 msgid "Open navigation"
 msgstr "Ireki nabigazioa"
 
-msgid "Open settings menu"
-msgstr "Ireki ezarpenen menua"
+msgid "Open seconds overlay"
+msgstr "Ireki segundoen geruza"
+
+msgid "Open sidebar"
+msgstr "Ireki albo-barra"
+
+msgid "Open time picker"
+msgstr "Ireki ordu-hautatzailea"
+
+msgid "Open years overlay"
+msgstr "Ireki urteen geruza"
+
+msgid "Options"
+msgstr "Aukerak"
 
 msgid "Password is secure"
 msgstr "Pasahitza segurua da"
@@ -174,38 +421,48 @@ msgstr "Pasahitza segurua da"
 msgid "Pause slideshow"
 msgstr "Pausatu diaporama"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "pausatuta"
+
 msgid "People & Body"
 msgstr "Jendea eta gorputza"
 
-msgid "Pick a date"
-msgstr "Aukeratu data bat"
-
-msgid "Pick a date and a time"
-msgstr "Aukeratu data eta ordu bat"
-
-msgid "Pick a month"
-msgstr "Aukeratu hilabete bat"
-
-msgid "Pick a time"
-msgstr "Aukeratu ordu bat"
-
-msgid "Pick a week"
-msgstr "Aukeratu aste bat"
-
-msgid "Pick a year"
-msgstr "Aukeratu urte bat"
+msgid "Pick"
+msgstr "Hautatu"
 
 msgid "Pick an emoji"
 msgstr "Hautatu emoji bat"
 
-msgid "Please select a time zone:"
-msgstr "Mesedez hautatu ordu-zona bat:"
+msgid "Pick file"
+msgstr "Hautatu fitxategia"
+
+msgid "Pick files"
+msgstr "Hautatu fitxategiak"
+
+msgid "Pick folder"
+msgstr "Hautatu karpeta"
+
+msgid "Please choose a date"
+msgstr "Aukeratu data bat"
 
 msgid "Previous"
 msgstr "Aurrekoa"
 
+msgid "Previous month"
+msgstr "Aurreko hilabetea"
+
+msgid "Previous year"
+msgstr "Aurreko urtea"
+
+msgid "Profile of {user}"
+msgstr "{user}(r)en profila"
+
 msgid "Provider icon"
 msgstr "Hornitzailearen ikonoa"
+
+msgid "Purple"
+msgstr "Morea"
 
 msgid "Raw link {options}"
 msgstr "Formaturik gabeko esteka {aukerak}"
@@ -213,11 +470,30 @@ msgstr "Formaturik gabeko esteka {aukerak}"
 msgid "Related resources"
 msgstr "Erlazionatutako baliabideak"
 
+msgid "Related team resources"
+msgstr "Lantaldearen erlazionatutako baliabideak"
+
+msgid "Rename project"
+msgstr "Berrizendatu proiektua"
+
+#. TRANSLATORS: A color name for RGB(191, 103, 139)
+msgid "Rosy brown"
+msgstr "Marroi arrosa"
+
+msgid "Save changes"
+msgstr "Gorde aldaketak"
+
 msgid "Search"
 msgstr "Bilatu"
 
+msgid "Search …"
+msgstr "Bilatu …"
+
 msgid "Search emoji"
 msgstr "Bilatu emojiak"
+
+msgid "Search for time zone"
+msgstr "Bilatu ordu-zona"
 
 msgid "Search results"
 msgstr "Bilaketa emaitzak"
@@ -234,11 +510,35 @@ msgstr "duela segundo"
 msgid "Select a tag"
 msgstr "Hautatu etiketa bat"
 
+msgid "Select date"
+msgstr "Hautatu data"
+
+msgid "Select date and time"
+msgstr "Hautatu data eta ordua"
+
+msgid "Select month"
+msgstr "Hautatu hilabetea"
+
 msgid "Select provider"
 msgstr "Hautatu hornitzailea"
 
+msgid "Select time"
+msgstr "Hautatu ordua"
+
+msgid "Select time range"
+msgstr "Hautatu ordu-tartea"
+
+msgid "Select week"
+msgstr "Hautatu astea"
+
+msgid "Select year"
+msgstr "Hautatu urtea"
+
 msgid "Selected"
 msgstr "Hautatuta"
+
+msgid "Send message"
+msgstr "Bidali mezua"
 
 msgid "Settings"
 msgstr "Ezarpenak"
@@ -246,8 +546,24 @@ msgstr "Ezarpenak"
 msgid "Settings navigation"
 msgstr "Nabigazio ezarpenak"
 
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Maius"
+
+msgid "Show details"
+msgstr "Erakutsi xehetasunak"
+
 msgid "Show password"
 msgstr "Erakutsi pasahitza"
+
+msgid "Skin tone"
+msgstr "Azal-tonua"
+
+msgid "Skip to app navigation"
+msgstr "Saltatu aplikazioaren nabigaziora"
+
+msgid "Skip to main content"
+msgstr "Saltatu eduki nagusira"
 
 msgid "Smart Picker"
 msgstr "Hautatzaile adimenduna"
@@ -255,20 +571,49 @@ msgstr "Hautatzaile adimenduna"
 msgid "Smileys & Emotion"
 msgstr "Smileyak eta emozioa"
 
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Zuriune-barra"
+
+msgid "Start call"
+msgstr "Hasi deia"
+
 msgid "Start slideshow"
 msgstr "Hasi diaporama"
 
 msgid "Start typing to search"
 msgstr "Hasi idazten bilatzeko"
 
+msgid "Steps"
+msgstr "Urratsak"
+
 msgid "Submit"
 msgstr "Bidali"
+
+msgid "Switch AM/PM mode"
+msgstr "Aldatu AM/PM modua"
 
 msgid "Symbols"
 msgstr "Sinboloak"
 
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Time picker"
+msgstr "Ordu-hautatzailea"
+
+msgid "Time zone"
+msgstr "Ordu-zona"
+
+msgid "Toggle overlay"
+msgstr "Txandakatu geruza"
+
 msgid "Travel & Places"
 msgstr "Bidaiak eta lekuak"
+
+msgid "Type to search for existing projects"
+msgstr "Idatzi lehendik dauden proiektuak bilatzeko"
 
 msgid "Type to search time zone"
 msgstr "Idatzi ordu-zona bat bilatzeko"
@@ -279,5 +624,51 @@ msgstr "Ezin izan da taldea bilatu"
 msgid "Undo changes"
 msgstr "Aldaketak desegin"
 
+msgid "Upload file"
+msgstr "Igo fitxategia"
+
+msgid "Upload files"
+msgstr "Igo fitxategiak"
+
+msgid "Upload folder"
+msgstr "Igo karpeta"
+
+msgid "Upload from device"
+msgstr "Igo gailutik"
+
+msgid "Upload progress"
+msgstr "Igoeraren aurrerapena"
+
+msgid "Uploading …"
+msgstr "Igotzen …"
+
+msgid "User status: {status}"
+msgstr "Erabiltzailearen egoera: {status}"
+
+msgid "View profile"
+msgstr "Ikusi profila"
+
+msgid "View team"
+msgstr "Ikusi lantaldea"
+
+msgid "W"
+msgstr "A"
+
+#. TRANSLATORS: A color name for RGB(211, 169, 103)
+msgid "Whiskey"
+msgstr "Whiskey"
+
+msgid "White"
+msgstr "Zuria"
+
+msgid "Widget height"
+msgstr "Trepetaren altuera"
+
 msgid "Write a message …"
-msgstr "Idatzi mezu bat…"
+msgstr "Idatzi mezu bat …"
+
+msgid "Year picker"
+msgstr "Urte-hautatzailea"
+
+msgid "Year picker overlay"
+msgstr "Urte-hautatzailearen geruza"
