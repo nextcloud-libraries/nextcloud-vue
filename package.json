@@ -149,7 +149,7 @@
     "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
     "remark-gfm": "^4.0.1",
-    "sass": "^1.109.0",
+    "sass": "^2.2.0",
     "stylelint": "^17.16.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
