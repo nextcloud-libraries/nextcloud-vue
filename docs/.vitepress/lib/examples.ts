@@ -10,7 +10,7 @@ import { compileTemplate, parse } from '@vue/compiler-sfc'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { DOCS } from './components.ts'
-import { SCOPE_SELECTOR } from './scopeServerStyles.ts'
+import { SCOPE_CLASS } from './scopeServerStyles.ts'
 
 /**
  * Directory of the virtual example modules.
@@ -88,16 +88,20 @@ export function validateExample(code: string): string | undefined {
 /**
  * Scope global styles of an example to the examples.
  * Examples use global styles to style the components, so they cannot be scoped like `<style scoped>`.
- * Instead they are nested within the example scope, which is supported by Sass for any CSS.
+ * Instead they are nested within the scope of this example only (the preview has the example id as class),
+ * so equal class names in different examples do not collide. This is supported by Sass for any CSS.
+ * Elements teleported to the body cannot be scoped to the example, so they stay global.
  *
  * @param code - The SFC code of the example
+ * @param id - The id of the example
  */
-export function scopeExampleStyles(code: string): string {
+export function scopeExampleStyles(code: string, id: string): string {
+	const scope = `:where(.${SCOPE_CLASS}.${id}, body > :not(#app))`
 	return code.replace(/<style(\s[^>]*)?>([\s\S]*?)<\/style>/g, (match, attrs = '', content) => {
 		if (/\sscoped\b/.test(attrs) || /\smodule\b/.test(attrs)) {
 			return match
 		}
-		return `<style lang="scss">\n${SCOPE_SELECTOR} {\n${content}\n}\n</style>`
+		return `<style lang="scss">\n${scope} {\n${content}\n}\n</style>`
 	})
 }
 
@@ -125,7 +129,7 @@ export function examplesMarkdownPlugin(md: MarkdownRenderer) {
 
 		token.info = 'vue'
 		const highlighted = fence(tokens, idx, options, env, self)
-		return `<NcExample :code="__ncExampleCode.${id}" :component="__ncExamples.${id}">${highlighted}</NcExample>\n`
+		return `<NcExample :code="__ncExampleCode.${id}" :component="__ncExamples.${id}" example-id="${id}">${highlighted}</NcExample>\n`
 	}
 
 	// Inject the imports of the examples into the page component
@@ -195,7 +199,7 @@ export function examplesVitePlugin(): Plugin {
 				if (error) {
 					this.error(`Invalid example on page "${origins.get(match[1]!)}":\n${error}\n\n${code}`)
 				}
-				return scopeExampleStyles(code)
+				return scopeExampleStyles(code, match[1]!)
 			}
 		},
 	}
