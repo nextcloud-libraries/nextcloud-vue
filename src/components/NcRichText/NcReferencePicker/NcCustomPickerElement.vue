@@ -8,6 +8,7 @@
 </template>
 
 <script>
+import { tabbable } from 'tabbable'
 import {
 	destroyCustomPickerElement,
 	isCustomPickerElementRegistered,
@@ -36,6 +37,7 @@ export default {
 		return {
 			isRegistered: isCustomPickerElementRegistered(this.provider.id),
 			renderResult: null,
+			rendering: null,
 		}
 	},
 
@@ -59,7 +61,8 @@ export default {
 
 			const renderFunctionResult = renderCustomPickerElement(this.$refs.domElement, { providerId: this.provider.id, accessible: false })
 			// this works whether renderCustomPickerElement returns a promise or a value
-			Promise.resolve(renderFunctionResult).then((result) => {
+			this.rendering = Promise.resolve(renderFunctionResult)
+			this.rendering.then((result) => {
 				this.renderResult = result
 				if (this.renderResult.object?._isVue && this.renderResult.object?.$on) {
 					this.renderResult.object.$on('submit', this.onSubmit)
@@ -74,6 +77,20 @@ export default {
 				})
 				this.renderResult.element.addEventListener('cancel', this.onCancel)
 			})
+		},
+
+		/**
+		 * Focus the first focusable element of the custom element once it is rendered,
+		 * unless the custom element already moved the focus into itself.
+		 */
+		async focus() {
+			// Failures are reported where the element is rendered
+			await this.rendering?.catch(() => {})
+			// The root of a component with several root elements is a text node
+			const element = this.renderResult?.element instanceof Element ? this.renderResult.element : this.$el
+			if (!element.contains(document.activeElement)) {
+				tabbable(element)[0]?.focus()
+			}
 		},
 
 		onSubmit(value) {
