@@ -332,10 +332,13 @@ import {
 } from '@nextcloud/l10n'
 import VueDatePicker from '@vuepic/vue-datepicker'
 import { parse } from 'date-fns/parse'
-import { computed, useTemplateRef, warn, watch, watchEffect } from 'vue'
+import { tabbable } from 'tabbable'
+import { computed, ref, useTemplateRef, warn, watch, watchEffect } from 'vue'
 import NcIconSvgWrapper from '../NcIconSvgWrapper/NcIconSvgWrapper.vue'
 import NcTimezonePicker from '../NcTimezonePicker/NcTimezonePicker.vue'
+import { useTrapStackControl } from '../../composables/useTrapStackControl.ts'
 import { t } from '../../l10n.ts'
+import { getTrapStack } from '../../utils/focusTrap.ts'
 import NcButton from '../NcButton/index.ts'
 import { getDateFormat, getDateTimeFormat, getMonthFormat, getTimeFormat, getWeekFormat, getYearFormat, uses24HourClock } from './format.ts'
 import { checkForNonStandardTokens } from './formatValidation.ts'
@@ -869,6 +872,68 @@ function cancelSelection() {
 	pickerInstance.value!.closeMenu()
 }
 
+/** Whether the focus trap of a modal is paused, because the menu is open in the body and so outside of the modal */
+const isTrapPaused = ref(false)
+useTrapStackControl(isTrapPaused)
+
+/**
+ * Return the focus to the input when the menu is closed, otherwise the modal would focus its first element.
+ */
+function onClosed() {
+	if (isTrapPaused.value) {
+		isTrapPaused.value = false
+		pickerInstance.value!.$el.querySelector('input').focus({ preventScroll: true })
+	}
+}
+
+/**
+ * Keep the focus in the menu when one of its lists opens or closes, for example the hours.
+ * The focused element is removed then, and without any focus Escape would close the modal.
+ */
+function onOverlayToggle() {
+	if (isTrapPaused.value) {
+		getMenu().focus({ preventScroll: true })
+	}
+}
+
+/**
+ * Keep the focus in the menu when an arrow key on a day changes the month, as all days are replaced then.
+ */
+function onMonthChange() {
+	if (isTrapPaused.value && document.activeElement?.matches('[role="gridcell"]')) {
+		getMenu().focus({ preventScroll: true })
+	}
+}
+
+/**
+ * Close the menu when Tab leaves its last element.
+ * This returns the focus to the input, from where Tab then goes on to the next element of the modal.
+ */
+function onTab() {
+	if (isTrapPaused.value && document.activeElement === tabbable(getMenu()).at(-1)) {
+		pickerInstance.value!.closeMenu()
+	}
+}
+
+/**
+ * Prevent the default action of Enter when it picks a date.
+ * The input already has the focus then, so Enter would open the menu again.
+ *
+ * @param event The keyboard event
+ */
+function onEnter(event: KeyboardEvent) {
+	if (isTrapPaused.value && (event.target as HTMLElement).matches('[role="gridcell"]')) {
+		event.preventDefault()
+	}
+}
+
+/**
+ * Get the open menu.
+ */
+function getMenu(): HTMLElement {
+	return targetElement.value!.querySelector('.dp__menu')!
+}
+
 /**
  * Calculate the min/max time restrictions based on the selected date(s) and provided min/max dates.
  */
@@ -955,6 +1020,10 @@ function sameDay(a: Date, b: Date): boolean {
 			:weekStart
 			v-bind="pickerType"
 			@update:modelValue="onUpdateModelValue"
+			@open="isTrapPaused = appendToBody && getTrapStack().length > 0"
+			@closed="onClosed"
+			@overlayToggle="onOverlayToggle"
+			@updateMonthYear="onMonthChange"
 			@blur="emit('blur')">
 			<template #action-buttons>
 				<NcButton size="small" variant="tertiary" @click="cancelSelection">
@@ -1001,7 +1070,11 @@ function sameDay(a: Date, b: Date): boolean {
 			</template>
 		</VueDatePicker>
 		<Teleport to="body" :disabled="!appendToBody">
-			<div ref="target" class="vue-date-time-picker__wrapper vue-date-time-picker__wrapper--teleport" />
+			<div
+				ref="target"
+				class="vue-date-time-picker__wrapper vue-date-time-picker__wrapper--teleport"
+				@keydown.tab.exact="onTab"
+				@keydown.enter.capture="onEnter" />
 		</Teleport>
 	</div>
 </template>
