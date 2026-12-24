@@ -60,7 +60,7 @@ describe('richEditor.js', () => {
 					},
 				},
 			})
-			const input = 'hello @jdoe!\nhow are you?'
+			const input = 'hello @"jdoe"!\nhow are you?'
 			const output = editor.vm.renderContent(input)
 
 			expect(output).toMatch(/^hello <span.+role="heading".+title="J. Doe".+\/span>!<br>how are you\?$/)
@@ -69,6 +69,50 @@ describe('richEditor.js', () => {
 
 			const parsedOutput = editor.vm.parseContent(output)
 			expect(parsedOutput).toEqual(input)
+		})
+
+		it.each([
+			['a simple id', 'jdoe'],
+			['an id with a period', 'j.doe'],
+			['an id with a space', 'j doe'],
+			['an id with a prefix', 'group/jdoe'],
+		])('keeps a mention of %s separated from the following period', (_, id) => {
+			const editor = shallowMount(TestEditor, {
+				props: {
+					userData: {
+						[id]: {
+							id,
+							label: 'J. Doe',
+							source: 'users',
+							icon: 'icon-user',
+						},
+					},
+				},
+			})
+			const input = `hello @"${id}".`
+			const output = editor.vm.renderContent(input)
+
+			expect(output).toMatch(/^hello <span.+title="J. Doe".+\/span>\.$/)
+			expect(editor.vm.parseContent(output)).toEqual(input)
+		})
+
+		it('wraps unquoted mentions with user data in double quotes', () => {
+			const editor = shallowMount(TestEditor, {
+				props: {
+					userData: {
+						jdoe: {
+							id: 'jdoe',
+							label: 'J. Doe',
+							source: 'users',
+							icon: 'icon-user',
+						},
+					},
+				},
+			})
+			const output = editor.vm.renderContent('hello @jdoe, how are you?')
+
+			expect(output).toMatch(/^hello <span.+title="J. Doe".+\/span>, how are you\?$/)
+			expect(editor.vm.parseContent(output)).toEqual('hello @"jdoe", how are you?')
 		})
 
 		it('keeps adjacent mentions with user data', () => {
@@ -90,7 +134,7 @@ describe('richEditor.js', () => {
 					},
 				},
 			})
-			const input = 'hello @jdoe @"guest/47e0a7cf"! how are you?'
+			const input = 'hello @"jdoe" @"guest/47e0a7cf"! how are you?'
 			const output = editor.vm.renderContent(input)
 
 			expect(output).toMatch(/^hello <span.+role="heading".+title="J. Doe".+\/span> <span.+role="heading".+title="J. Guest".+\/span>! how are you\?$/)

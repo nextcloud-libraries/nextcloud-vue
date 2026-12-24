@@ -105,9 +105,8 @@ export default {
 		},
 
 		mentionText() {
-			return !this.id.includes(' ') && !this.id.includes('/')
-				? `@${this.id}`
-				: `@"${this.id}"`
+			// Always quote the id to separate it from the following text, e.g. a period, which is valid in user ids
+			return `@"${this.id}"`
 		},
 	},
 }
