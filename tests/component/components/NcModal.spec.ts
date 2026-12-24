@@ -142,6 +142,18 @@ test('Modal focus trap works correctly', async ({ mount, page }) => {
 	await expect(testButton).toBeFocused()
 })
 
+test('Escape closes the modal while a text field has focus', async ({ mount, page }) => {
+	await mount(NcModal, {
+		props: { name: 'Pick a file' },
+		slots: { default: '<input aria-label="Filter file list">' },
+	})
+
+	const dialog = page.getByRole('dialog', { name: 'Pick a file' })
+	await expect(dialog.getByRole('textbox', { name: 'Filter file list' })).toBeFocused()
+	await page.keyboard.press('Escape')
+	await expect(dialog).toBeHidden()
+})
+
 test('Slideshow progress ring is centred on the play button', async ({ mount, page }) => {
 	await mount(NcModal, {
 		props: {
