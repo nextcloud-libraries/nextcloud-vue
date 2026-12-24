@@ -158,7 +158,7 @@
     "vitest": "^5.0.0",
     "vue-component-meta": "^3.4.3",
     "vue-material-design-icons": "^5.4.0",
-    "vue-tsc": "^3.4.3"
+    "vue-tsc": "^3.4.4"
   },
   "peerDependencies": {
     "@nextcloud/dialogs": "^7.4.0 || ^8.0.0",
