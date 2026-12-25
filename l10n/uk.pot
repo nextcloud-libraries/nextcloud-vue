@@ -1,11 +1,11 @@
-# 
 # Translators:
 # Joas Schilling, 2025
-# O St, 2025
+# O St, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: O St, 2025\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Ukrainian (https://app.transifex.com/nextcloud/teams/64236/uk/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: uk\n"
@@ -36,6 +36,10 @@ msgstr "Діяльність"
 msgid "Add to a project"
 msgstr "Додати до проєкту"
 
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
+
 msgid "Animals & Nature"
 msgstr "Тварини та природа"
 
@@ -44,6 +48,11 @@ msgstr "Будь-яке посилання"
 
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Будь-що доступне для цієї же групи людей буде показано тут"
+
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "збирання"
 
 msgid "Avatar of {displayName}"
 msgstr "Аватар {displayName}"
@@ -60,6 +69,9 @@ msgstr "Назад"
 
 msgid "Back to provider selection"
 msgstr "Назад до вибору постачальника"
+
+msgid "Black"
+msgstr "Чорний"
 
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
@@ -80,6 +92,9 @@ msgstr "Скасувати"
 
 msgid "Cancel changes"
 msgstr "Скасувати зміни"
+
+msgid "Cancel uploads"
+msgstr "Скасувати завантаження"
 
 msgid "Change name"
 msgstr "Змінити назву"
@@ -120,11 +135,24 @@ msgstr "Згорнути меню"
 msgid "Color picker"
 msgstr "Вибір кольору"
 
+msgid "Completed"
+msgstr "Завершено"
+
 msgid "Confirm changes"
 msgstr "Підтвердити зміни"
 
 msgid "Connect items to a project to make them easier to find"
 msgstr "Приєднайте ресурси до проєкту для швидшого  пошуку"
+
+msgid "Copied"
+msgstr "Скопійовано"
+
+msgid "Copy to clipboard"
+msgstr "Копіювати до буфера обміну"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ctrl"
 
 msgid "Custom"
 msgstr "Власне"
@@ -147,6 +175,10 @@ msgstr "Зменшення хвилин"
 msgid "Decrement seconds"
 msgstr "Зменшення секунд"
 
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "Delete"
+
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
 msgstr "Злива"
@@ -157,14 +189,26 @@ msgstr "Зняти вибір {option}"
 msgid "do not disturb"
 msgstr "не турбувати"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Редагувати {label}"
+
 msgid "Edit item"
 msgstr "Редагувати елемент"
+
+msgid "Edit profile"
+msgstr "Редагувати профіль"
 
 msgid "Emoji picker"
 msgstr "Вибір емоційки"
 
 msgid "Enable interactive view"
 msgstr "Увімкнути інтерактивний перегляд"
+
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Enter"
 
 msgid "Enter link"
 msgstr "Зазначте посилання"
@@ -175,6 +219,13 @@ msgid ""
 msgstr ""
 "Помилка під час отримання пов'язаних ресурсів. Будь ласка, сконтактуйте з "
 "системним адміністратором, якщо у вас виникли запитання."
+
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Оцінювання ..."
 
 msgid "External documentation"
 msgstr "Зовнішня документація"
@@ -204,10 +255,6 @@ msgstr "Їжа та напої"
 msgid "Frequently used"
 msgstr "Найчастіші"
 
-#. TRANSLATORS: This refers to global timezones in the timezone picker
-msgid "Global"
-msgstr "Глобальний"
-
 msgid "Go back to the list"
 msgstr "Повернутися до списку"
 
@@ -229,11 +276,17 @@ msgstr "Збільшення хвилин"
 msgid "Increment seconds"
 msgstr "Збільшення секунд"
 
+msgid "Invalid date"
+msgstr "Недійсна дата"
+
 msgid "invisible"
 msgstr "Невидимий"
 
 msgid "Keyboard navigation help"
 msgstr "Допомога з навігацією клавішами"
+
+msgid "Keyboard shortcuts"
+msgstr "Скорочення клавіш"
 
 msgid "Light skin tone"
 msgstr "Світла шкіра"
@@ -244,6 +297,15 @@ msgstr "Завантажити більше \"{options}\""
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Завантаження …"
+
+msgid "Loading actions"
+msgstr "Завантаження подій"
+
+msgid "Loading profile"
+msgstr "Завантаження профіля"
+
+msgid "Local time: {time}"
+msgstr "Місцевий час: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -280,6 +342,9 @@ msgstr "Більше об'єктів"
 msgid "Neutral skin color"
 msgstr "Нейтральний колір шкіри"
 
+msgid "New"
+msgstr "Нове"
+
 msgid "Next"
 msgstr "Вперед"
 
@@ -291,6 +356,9 @@ msgstr "Наступний рік"
 
 msgid "Nextcloud blue"
 msgstr "Блакитний Nextcloud"
+
+msgid "No color"
+msgstr "Без кольору"
 
 msgid "No emoji found"
 msgstr "Емоційки відсутні"
@@ -356,6 +424,10 @@ msgstr "Пароль безпечний"
 msgid "Pause slideshow"
 msgstr "Пауза у показі слайдів"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "призупинено"
+
 msgid "People & Body"
 msgstr "Люди та жести"
 
@@ -364,6 +436,15 @@ msgstr "Вибрати"
 
 msgid "Pick an emoji"
 msgstr "Виберіть емоційку"
+
+msgid "Pick file"
+msgstr "Вибрати файл"
+
+msgid "Pick files"
+msgstr "Вибрати файли"
+
+msgid "Pick folder"
+msgstr "Вибрати каталог"
 
 msgid "Please choose a date"
 msgstr "Виберіть дату"
@@ -376,6 +457,9 @@ msgstr "Попередній місяць"
 
 msgid "Previous year"
 msgstr "Попередній рік"
+
+msgid "Profile of {user}"
+msgstr "Профіль {user}"
 
 msgid "Provider icon"
 msgstr "Піктограма постачальника"
@@ -405,17 +489,17 @@ msgstr "Зберегти зміни"
 msgid "Search"
 msgstr "Пошук"
 
+msgid "Search …"
+msgstr "Пошук ..."
+
 msgid "Search emoji"
 msgstr "Шукати емоційки"
 
-msgid "Search for timezone"
+msgid "Search for time zone"
 msgstr "Пошук часового поясу"
 
 msgid "Search results"
 msgstr "Результати пошуку"
-
-msgid "Search…"
-msgstr "Пошук..."
 
 #. FOR TRANSLATORS: If possible in your language an even shorter version of 'a
 #. few seconds ago'
@@ -456,11 +540,18 @@ msgstr "Вибрати рік"
 msgid "Selected"
 msgstr "Вибрано"
 
+msgid "Send message"
+msgstr "Надіслати повідомлення"
+
 msgid "Settings"
 msgstr "Налаштування"
 
 msgid "Settings navigation"
 msgstr "Навігація у налаштуваннях"
+
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Shift"
 
 msgid "Show details"
 msgstr "Показати деталі"
@@ -483,11 +574,21 @@ msgstr "Асистент вибору"
 msgid "Smileys & Emotion"
 msgstr "Смайли та емоції"
 
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Пробіл"
+
+msgid "Start call"
+msgstr "Розпочати виклик"
+
 msgid "Start slideshow"
 msgstr "Почати показ слайдів"
 
 msgid "Start typing to search"
 msgstr "Почніть вводити для пошуку"
+
+msgid "Steps"
+msgstr "Кроки"
 
 msgid "Submit"
 msgstr "Надіслати"
@@ -498,10 +599,14 @@ msgstr "Перемкнути показ по полудні/до полудня"
 msgid "Symbols"
 msgstr "Символи"
 
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tab"
+
 msgid "Time picker"
 msgstr "Вибір часу"
 
-msgid "Timezone"
+msgid "Time zone"
 msgstr "Часовий пояс"
 
 msgid "Toggle overlay"
@@ -514,7 +619,7 @@ msgid "Type to search for existing projects"
 msgstr "Почніть вводити, щоб знайти проєкт"
 
 msgid "Type to search time zone"
-msgstr "Введіть для пошуку часовий пояс"
+msgstr "Виберіть часовий пояс"
 
 msgid "Unable to search the group"
 msgstr "Неможливо шукати в групі"
@@ -522,8 +627,29 @@ msgstr "Неможливо шукати в групі"
 msgid "Undo changes"
 msgstr "Скасувати зміни"
 
+msgid "Upload file"
+msgstr "Завантажити файл"
+
+msgid "Upload files"
+msgstr "Завантажити файли"
+
+msgid "Upload folder"
+msgstr "Завантажити каталог"
+
+msgid "Upload from device"
+msgstr "Завантажити з пристроя"
+
+msgid "Upload progress"
+msgstr "Поступ завантаження"
+
+msgid "Uploading …"
+msgstr "Завантаження ..."
+
 msgid "User status: {status}"
 msgstr "Статус користувача: {status}"
+
+msgid "View profile"
+msgstr "Переглянути профіль"
 
 msgid "View team"
 msgstr "Переглянути команду"
@@ -534,6 +660,12 @@ msgstr "Тиж."
 #. TRANSLATORS: A color name for RGB(211, 169, 103)
 msgid "Whiskey"
 msgstr "Кола"
+
+msgid "White"
+msgstr "Білий"
+
+msgid "Widget height"
+msgstr "Висота віджета"
 
 msgid "Write a message …"
 msgstr "Створити повідомлення …"
