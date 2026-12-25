@@ -1,10 +1,11 @@
 # Translators:
 # Joas Schilling, 2025
 # Ștefan Chelban, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Ștefan Chelban, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Romanian (https://app.transifex.com/nextcloud/teams/64236/ro/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ro\n"
@@ -135,6 +136,9 @@ msgstr "Restrânge meniul"
 msgid "Color picker"
 msgstr "Selector de culori"
 
+msgid "Completed"
+msgstr "Finalizat"
+
 msgid "Confirm changes"
 msgstr "Confirmă modificările"
 
@@ -185,6 +189,11 @@ msgstr "Deselectează {option}"
 
 msgid "do not disturb"
 msgstr "nu deranja"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Editează {label}"
 
 msgid "Edit item"
 msgstr "Editează elementul"
@@ -577,6 +586,9 @@ msgstr "Pornește prezentarea"
 
 msgid "Start typing to search"
 msgstr "Începe să tastezi pentru a căuta"
+
+msgid "Steps"
+msgstr "Pași"
 
 msgid "Submit"
 msgstr "Trimite"
