@@ -1,12 +1,12 @@
-# 
 # Translators:
-# Goudarz Jafari <goudarz.jafari@gmail.com>, 2023
-# Mostafa Ahangarha <ahangarha@riseup.net>, 2024
-# reza reza <forghan89@yahoo.com>, 2024
+# Joas Schilling, 2025
+# Omid Nateghi, 2025
+# Mohammad Hadi Amini, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: reza reza <forghan89@yahoo.com>, 2024\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Persian (https://app.transifex.com/nextcloud/teams/64236/fa/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fa\n"
@@ -37,6 +37,10 @@ msgstr "فعالیت‌ها"
 msgid "Add to a project"
 msgstr "افزودن به پروژه"
 
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
+
 msgid "Animals & Nature"
 msgstr "حیوانات و طبیعت"
 
@@ -45,6 +49,11 @@ msgstr "هر پیوندی"
 
 msgid "Anything shared with the same group of people will show up here"
 msgstr "هر چیزی که با گروه مشابهی هم‌رسانی شود در این قسمت نمایش می‌یابد"
+
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "در حال سرهم کردن"
 
 msgid "Avatar of {displayName}"
 msgstr "آواتار {displayName}"
@@ -62,6 +71,9 @@ msgstr "بازگشت"
 msgid "Back to provider selection"
 msgstr "بازگشت به انتخاب ارائه دهنده"
 
+msgid "Black"
+msgstr "سیاه"
+
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
 msgstr "بنفش آبی"
@@ -73,8 +85,17 @@ msgstr "آبی بوستونی"
 msgid "busy"
 msgstr "مشغول"
 
+msgid "Calendar icon"
+msgstr "آیکون تقویم"
+
+msgid "Cancel"
+msgstr "لغو"
+
 msgid "Cancel changes"
 msgstr "لغو تغییرات"
+
+msgid "Cancel uploads"
+msgstr "لغو بارگذاری‌ها"
 
 msgid "Change name"
 msgstr "تغییر نام"
@@ -91,6 +112,9 @@ msgstr "پاک کردن مورد انتخاب شده"
 msgid "Clear text"
 msgstr "پاک کردن متن"
 
+msgid "Clear value"
+msgstr "پاک کردن مقدار"
+
 msgid "Close"
 msgstr "بستن"
 
@@ -103,11 +127,17 @@ msgstr "بستن نوار کناری"
 msgid "Close Smart Picker"
 msgstr "بستن انتخاب‌گر هوشمند"
 
+msgid "Close time Picker"
+msgstr "بستن انتخابگر زمان"
+
 msgid "Collapse menu"
 msgstr "بستن فهرست"
 
 msgid "Color picker"
 msgstr "انتخاب‌گر رنگ"
+
+msgid "Completed"
+msgstr "تکمیل شد"
 
 msgid "Confirm changes"
 msgstr "تایید تغییرات"
@@ -115,11 +145,40 @@ msgstr "تایید تغییرات"
 msgid "Connect items to a project to make them easier to find"
 msgstr "برای پیدا کردن راحت‌تر، مواردی را به پروژه متصل کنید"
 
+msgid "Copied"
+msgstr "رونوشت انجام شد"
+
+msgid "Copy to clipboard"
+msgstr "رونوشت در clipboard انجام شد"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ctrl"
+
 msgid "Custom"
 msgstr "سفارشی"
 
 msgid "Dark skin tone"
 msgstr "رنگ پوسته تیره"
+
+msgid "Datepicker input"
+msgstr "ورودی انتخابگر تاریخ"
+
+msgid "Datepicker menu"
+msgstr "منوی انتخابگر تاریخ"
+
+msgid "Decrement hours"
+msgstr "کاهش ساعت"
+
+msgid "Decrement minutes"
+msgstr "کاهش دقیقه"
+
+msgid "Decrement seconds"
+msgstr "کاهش ثانیه"
+
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "حذف"
 
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
@@ -131,14 +190,26 @@ msgstr "لغو انتخاب {option}"
 msgid "do not disturb"
 msgstr "مزاحم نشوید"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "ویرایش {label}"
+
 msgid "Edit item"
 msgstr "ویرایش مورد"
+
+msgid "Edit profile"
+msgstr "ویرایش پروفایل"
 
 msgid "Emoji picker"
 msgstr "انتخاب‌گر شکلک"
 
 msgid "Enable interactive view"
 msgstr "فعال‌سازی نمای تعاملی"
+
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Enter"
 
 msgid "Enter link"
 msgstr "لینک را وارد کنید"
@@ -150,8 +221,15 @@ msgstr ""
 "خطا در دریافت منابع مرتبط. لطفاً در صورت داشتن هر گونه سؤال با مدیر سیستم "
 "خود تماس بگیرید."
 
-msgid "External documentation for {name}"
-msgstr "اسناد بیرونی برای {name}"
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "لغو"
+
+msgid "Estimating …"
+msgstr "در حال تخمین …"
+
+msgid "External documentation"
+msgstr "مستندات خارجی"
 
 msgid "Failed to add the item to the project"
 msgstr "موارد به پروژه اضافه نشد"
@@ -178,9 +256,6 @@ msgstr "غذا و نوشیدنی"
 msgid "Frequently used"
 msgstr "پرکاربرد"
 
-msgid "Global"
-msgstr "سراسری"
-
 msgid "Go back to the list"
 msgstr "برگشت به لیست"
 
@@ -193,11 +268,26 @@ msgstr "پنهان کردن جزئیات"
 msgid "Hide password"
 msgstr "پنهان کردن رمز عبور"
 
+msgid "Increment hours"
+msgstr "افزایش ساعت"
+
+msgid "Increment minutes"
+msgstr "افزایش دقیقه"
+
+msgid "Increment seconds"
+msgstr "افزایش ثانیه"
+
+msgid "Invalid date"
+msgstr "تاریخ نامعتبر"
+
 msgid "invisible"
 msgstr "مخفی"
 
 msgid "Keyboard navigation help"
 msgstr "راهنمای ناوبری صفحه کلید"
+
+msgid "Keyboard shortcuts"
+msgstr "کلیدهای میانبر"
 
 msgid "Light skin tone"
 msgstr "رنگ پوسته روشن"
@@ -207,7 +297,16 @@ msgstr "بارگذاری بیشتر \"{options}\""
 
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
-msgstr "در حال بارگذاری ..."
+msgstr "در حال بارگذاری …"
+
+msgid "Loading actions"
+msgstr "در حال بارگذاری کنش‌ها"
+
+msgid "Loading profile"
+msgstr "در حال بارگذاری پروفایل"
+
+msgid "Local time: {time}"
+msgstr "زمان محلی: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -222,11 +321,19 @@ msgstr "رنگ پوسته روشن متوسط"
 msgid "Medium skin tone"
 msgstr "رنگ پوسته متوسط"
 
-msgid "Message limit of {count} characters reached"
-msgstr "به حد مجاز پیام {count} نویسه (کاراکتر) رسیده است"
+msgid "Message limit of %n character reached"
+msgid_plural "Message limit of %n characters reached"
+msgstr[0] "به محدودیت %n نویسه‌ای پیام رسیدید"
+msgstr[1] "به محدودیت %n نویسه‌ای پیام رسیدید"
+
+msgid "Month picker"
+msgstr "انتخابگر ماه"
+
+msgid "Month picker overlay"
+msgstr "پوشش انتخابگر ماه"
 
 msgid "More items …"
-msgstr "موارد بیشتر ..."
+msgstr "موارد بیشتر …"
 
 msgid "More options"
 msgstr "گزینه‌های بیشتر"
@@ -234,11 +341,23 @@ msgstr "گزینه‌های بیشتر"
 msgid "Neutral skin color"
 msgstr "رنگ پوسته خنثی"
 
+msgid "New"
+msgstr "جدید"
+
 msgid "Next"
 msgstr "بعدی"
 
+msgid "Next month"
+msgstr "ماه بعد"
+
+msgid "Next year"
+msgstr "سال بعد"
+
 msgid "Nextcloud blue"
 msgstr "نکس کلود آبی"
+
+msgid "No color"
+msgstr "بی رنگ"
 
 msgid "No emoji found"
 msgstr "هیچ شکلکی یافت نشد"
@@ -248,6 +367,9 @@ msgstr "هیچ ارائه‌دهنده پیوندی یافت نشد"
 
 msgid "No results"
 msgstr "بدون هیچ نتیجه‌ای"
+
+msgid "Now"
+msgstr "اکنون"
 
 msgid "Objects"
 msgstr "اشیاء"
@@ -262,17 +384,35 @@ msgstr "الیوین"
 msgid "online"
 msgstr "برخط"
 
+msgid "Open hours overlay"
+msgstr "باز کردن پوشش ساعت"
+
 msgid "Open link to \"{resourceName}\""
 msgstr "باز کردن پیوند به «{resourceName}»"
 
 msgid "Open menu"
 msgstr "باز کردن فهرست"
 
+msgid "Open minutes overlay"
+msgstr "باز کردن پوشش دقیقه"
+
+msgid "Open months overlay"
+msgstr "باز کردن پوشش ماه‌ها"
+
 msgid "Open navigation"
 msgstr "باز کردن بخش ناوبری"
 
+msgid "Open seconds overlay"
+msgstr "باز کردن پوشش ثانیه"
+
 msgid "Open sidebar"
 msgstr "باز کردن نوار کنار"
+
+msgid "Open time picker"
+msgstr "باز کردن انتخابگر زمان"
+
+msgid "Open years overlay"
+msgstr "باز کردن پوشش سال‌ها"
 
 msgid "Options"
 msgstr "گزینه‌ها"
@@ -283,35 +423,42 @@ msgstr "گذرواژه امن است"
 msgid "Pause slideshow"
 msgstr "توقف نمایش اسلاید"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "متوقف شده"
+
 msgid "People & Body"
 msgstr "مردم و بدن"
 
-msgid "Pick a date"
-msgstr "انتخاب تاریخ"
-
-msgid "Pick a date and a time"
-msgstr "انتخاب تاریخ و زمان"
-
-msgid "Pick a month"
-msgstr "انتخاب ماه"
-
-msgid "Pick a time"
-msgstr "انتخاب زمان"
-
-msgid "Pick a week"
-msgstr "انتخاب هفته"
-
-msgid "Pick a year"
-msgstr "انتخاب سال"
+msgid "Pick"
+msgstr "انتخاب"
 
 msgid "Pick an emoji"
 msgstr "انتخاب شکلک"
 
-msgid "Please select a time zone:"
-msgstr "لطفا یک منطقهٔ زمانی را انتخاب کنید:"
+msgid "Pick file"
+msgstr "انتخاب فایل"
+
+msgid "Pick files"
+msgstr "انتخاب فایل ها"
+
+msgid "Pick folder"
+msgstr "انتخاب پوشه ها"
+
+msgid "Please choose a date"
+msgstr "لطفاً یک تاریخ انتخاب کنید"
 
 msgid "Previous"
 msgstr "قبلی"
+
+msgid "Previous month"
+msgstr "ماه قبل"
+
+msgid "Previous year"
+msgstr "سال قبل"
+
+msgid "Profile of {user}"
+msgstr "پروفایل {user}"
 
 msgid "Provider icon"
 msgstr "آیکون ارائه دهنده"
@@ -341,17 +488,17 @@ msgstr "ذخیرهٔ تغییرات"
 msgid "Search"
 msgstr "جستجو"
 
+msgid "Search …"
+msgstr "جستجو  ..."
+
 msgid "Search emoji"
 msgstr "جستجوی شکلک"
 
 msgid "Search for time zone"
-msgstr "جستجو برای منطقهٔ زمانی"
+msgstr "جستجوی منطقه زمانی"
 
 msgid "Search results"
 msgstr "نتایج جستجو"
-
-msgid "Search…"
-msgstr "جستجو..."
 
 #. FOR TRANSLATORS: If possible in your language an even shorter version of 'a
 #. few seconds ago'
@@ -365,17 +512,45 @@ msgstr "چند ثانیه پیش"
 msgid "Select a tag"
 msgstr "انتخاب یک برچسب"
 
+msgid "Select date"
+msgstr "انتخاب تاریخ"
+
+msgid "Select date and time"
+msgstr "انتخاب تاریخ و زمان"
+
+msgid "Select month"
+msgstr "انتخاب ماه"
+
 msgid "Select provider"
 msgstr "ارائه دهنده را انتخاب کنید"
 
+msgid "Select time"
+msgstr "انتخاب زمان"
+
+msgid "Select time range"
+msgstr "انتخاب بازه زمانی"
+
+msgid "Select week"
+msgstr "انتخاب هفته"
+
+msgid "Select year"
+msgstr "انتخاب سال"
+
 msgid "Selected"
 msgstr "انتخاب شده"
+
+msgid "Send message"
+msgstr "ارسال پیام"
 
 msgid "Settings"
 msgstr "تنظیمات"
 
 msgid "Settings navigation"
 msgstr "ناوبری تنظیمات"
+
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Shift"
 
 msgid "Show details"
 msgstr "نمایش جزئیات"
@@ -398,17 +573,43 @@ msgstr "انتخابگر هوشمند"
 msgid "Smileys & Emotion"
 msgstr "شکلک‌ها و احساسات"
 
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Space"
+
+msgid "Start call"
+msgstr "شروع تماس"
+
 msgid "Start slideshow"
 msgstr "شروع نمایش اسلاید"
 
 msgid "Start typing to search"
 msgstr "برای جستجو تایپ کنید"
 
+msgid "Steps"
+msgstr "مراحل"
+
 msgid "Submit"
 msgstr "ارسال"
 
+msgid "Switch AM/PM mode"
+msgstr "تغییر حالت ق.ظ/ب.ظ"
+
 msgid "Symbols"
 msgstr "نمادها"
+
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Time picker"
+msgstr "انتخابگر زمان"
+
+msgid "Time zone"
+msgstr "منطقه زمانی"
+
+msgid "Toggle overlay"
+msgstr "تغییر وضعیت پوشش"
 
 msgid "Travel & Places"
 msgstr "سفر و مکان‌ها"
@@ -425,15 +626,51 @@ msgstr "امکان جستجوی گروه وجود ندارد"
 msgid "Undo changes"
 msgstr "لغو تغییرات"
 
+msgid "Upload file"
+msgstr "بارگذاری فایل"
+
+msgid "Upload files"
+msgstr "بارگذاری فایل ها"
+
+msgid "Upload folder"
+msgstr "بارگذاری پوشه ها"
+
+msgid "Upload from device"
+msgstr "بارگذاری از دستگاه"
+
+msgid "Upload progress"
+msgstr "روند بارگذاری"
+
+msgid "Uploading …"
+msgstr "در حال بارگذاری   ..."
+
 msgid "User status: {status}"
 msgstr "وضعیت کاربر: {status}"
 
+msgid "View profile"
+msgstr "مشاهده پروفایل"
+
 msgid "View team"
 msgstr "مشاهده گروه"
+
+msgid "W"
+msgstr "و"
 
 #. TRANSLATORS: A color name for RGB(211, 169, 103)
 msgid "Whiskey"
 msgstr "ویسکی"
 
+msgid "White"
+msgstr "سفید"
+
+msgid "Widget height"
+msgstr "ارتفاع ابزارک"
+
 msgid "Write a message …"
-msgstr "یک پیام بنویسید ..."
+msgstr "نوشتن پیام ..."
+
+msgid "Year picker"
+msgstr "انتخابگر سال"
+
+msgid "Year picker overlay"
+msgstr "پوشش انتخابگر سال"
