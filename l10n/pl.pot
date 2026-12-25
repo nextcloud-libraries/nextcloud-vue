@@ -3,10 +3,11 @@
 # krz otr, 2026
 # Wojciech Anuszczyk, 2026
 # Bartosz Keller, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Bartosz Keller, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Polish (https://app.transifex.com/nextcloud/teams/64236/pl/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: pl\n"
@@ -137,6 +138,9 @@ msgstr "Zwiń menu"
 msgid "Color picker"
 msgstr "Wybierz kolor"
 
+msgid "Completed"
+msgstr "Ukończono"
+
 msgid "Confirm changes"
 msgstr "Potwierdź zmiany"
 
@@ -187,6 +191,11 @@ msgstr "Odznacz {option}"
 
 msgid "do not disturb"
 msgstr "nie przeszkadzać"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Edytuj {label}"
 
 msgid "Edit item"
 msgstr "Edytuj element"
@@ -580,6 +589,9 @@ msgstr "Rozpocznij pokaz slajdów"
 
 msgid "Start typing to search"
 msgstr "Zacznij pisać, aby wyszukać"
+
+msgid "Steps"
+msgstr "Kroki"
 
 msgid "Submit"
 msgstr "Wyślij"
