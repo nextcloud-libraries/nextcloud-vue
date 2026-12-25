@@ -1,11 +1,11 @@
-# 
 # Translators:
 # Joas Schilling, 2025
 # Иван Пешић, 2025
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Иван Пешић, 2025\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Serbian (https://app.transifex.com/nextcloud/teams/64236/sr/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sr\n"
@@ -49,6 +49,11 @@ msgstr "Било који линк"
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Све што се дели са истом групом људи ће се појавити овде"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "састављање"
+
 msgid "Avatar of {displayName}"
 msgstr "Аватар за {displayName}"
 
@@ -87,6 +92,9 @@ msgstr "Откажи"
 
 msgid "Cancel changes"
 msgstr "Откажи измене"
+
+msgid "Cancel uploads"
+msgstr "Обустави отпремања"
 
 msgid "Change name"
 msgstr "Измени назив"
@@ -127,11 +135,20 @@ msgstr "Сажми мени"
 msgid "Color picker"
 msgstr "Бирач боје"
 
+msgid "Completed"
+msgstr "Завршено"
+
 msgid "Confirm changes"
 msgstr "Потврдите измене"
 
 msgid "Connect items to a project to make them easier to find"
 msgstr "Повезује ставке у пројекат како би се лакше пронашле"
+
+msgid "Copied"
+msgstr "Копирано"
+
+msgid "Copy to clipboard"
+msgstr "Копирај у клипборд"
 
 #. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
 msgid "Ctrl"
@@ -172,8 +189,16 @@ msgstr "Уклони избор {option}"
 msgid "do not disturb"
 msgstr "не узнемиравај"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Уреди {label}"
+
 msgid "Edit item"
 msgstr "Уреди ставку"
+
+msgid "Edit profile"
+msgstr "Уреди профил"
 
 msgid "Emoji picker"
 msgstr "Бирач емођија"
@@ -198,6 +223,9 @@ msgstr ""
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Процењује се …"
 
 msgid "External documentation"
 msgstr "Спољна документација"
@@ -248,11 +276,17 @@ msgstr "Увећај минуте"
 msgid "Increment seconds"
 msgstr "Увећај секунде"
 
+msgid "Invalid date"
+msgstr "Неисправан датум"
+
 msgid "invisible"
 msgstr "невидљиво"
 
 msgid "Keyboard navigation help"
 msgstr "Помоћ за навигацију тастатуром"
+
+msgid "Keyboard shortcuts"
+msgstr "Пречице на тастатури"
 
 msgid "Light skin tone"
 msgstr "Светли тен коже"
@@ -263,6 +297,15 @@ msgstr "Учитај још „{options}”"
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Учитава се…"
+
+msgid "Loading actions"
+msgstr "Учитавају се радње"
+
+msgid "Loading profile"
+msgstr "Учитава се профил"
+
+msgid "Local time: {time}"
+msgstr "Локално време: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -297,6 +340,9 @@ msgstr "Још опција"
 
 msgid "Neutral skin color"
 msgstr "Неутрална боја коже"
+
+msgid "New"
+msgstr "Ново"
 
 msgid "Next"
 msgstr "Следеће"
@@ -377,6 +423,10 @@ msgstr "Лозинка је безбедна"
 msgid "Pause slideshow"
 msgstr "Паузирај слајд шоу"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "паузирано"
+
 msgid "People & Body"
 msgstr "Људи и тело"
 
@@ -385,6 +435,15 @@ msgstr "Изабери"
 
 msgid "Pick an emoji"
 msgstr "Изаберите емођи"
+
+msgid "Pick file"
+msgstr "Изаберите фајл"
+
+msgid "Pick files"
+msgstr "Изаберите фајлове"
+
+msgid "Pick folder"
+msgstr "Изаберите фолдер"
 
 msgid "Please choose a date"
 msgstr "Молимо вас да изаберете датум"
@@ -397,6 +456,9 @@ msgstr "Претходни месец"
 
 msgid "Previous year"
 msgstr "Претходна година"
+
+msgid "Profile of {user}"
+msgstr "Профил корисника {user}"
 
 msgid "Provider icon"
 msgstr "Икона пружаоца"
@@ -432,8 +494,8 @@ msgstr "Претражи…"
 msgid "Search emoji"
 msgstr "Претражи емођи"
 
-msgid "Search for timezone"
-msgstr "Претрага временске зоне"
+msgid "Search for time zone"
+msgstr "Претражи временске зоне"
 
 msgid "Search results"
 msgstr "Резултати претраге"
@@ -477,6 +539,9 @@ msgstr "Изаберите годину"
 msgid "Selected"
 msgstr "Изабрано"
 
+msgid "Send message"
+msgstr "Пошаљи поруку"
+
 msgid "Settings"
 msgstr "Поставке"
 
@@ -512,11 +577,17 @@ msgstr "Смајлији и емоције"
 msgid "Space"
 msgstr "Space"
 
+msgid "Start call"
+msgstr "Почни позив"
+
 msgid "Start slideshow"
 msgstr "Покрени слајд шоу"
 
 msgid "Start typing to search"
 msgstr "Покрените претрагу куцањем"
+
+msgid "Steps"
+msgstr "Кораци"
 
 msgid "Submit"
 msgstr "Поднеси"
@@ -534,7 +605,7 @@ msgstr "Tab"
 msgid "Time picker"
 msgstr "Бирач времена"
 
-msgid "Timezone"
+msgid "Time zone"
 msgstr "Временска зона"
 
 msgid "Toggle overlay"
@@ -555,8 +626,29 @@ msgstr "Група не може да се претражи"
 msgid "Undo changes"
 msgstr "Поништи измене"
 
+msgid "Upload file"
+msgstr "Отпреми фајл"
+
+msgid "Upload files"
+msgstr "Отпреми фајлове"
+
+msgid "Upload folder"
+msgstr "Отпреми фолдер"
+
+msgid "Upload from device"
+msgstr "Отпреми са уређаја"
+
+msgid "Upload progress"
+msgstr "Напредак отпремања"
+
+msgid "Uploading …"
+msgstr "Отпрема се …"
+
 msgid "User status: {status}"
 msgstr "Статус корисника: {status}"
+
+msgid "View profile"
+msgstr "Прикажи профил"
 
 msgid "View team"
 msgstr "Прикажи тим"
@@ -570,6 +662,9 @@ msgstr "Виски"
 
 msgid "White"
 msgstr "Бело"
+
+msgid "Widget height"
+msgstr "Висина виџета"
 
 msgid "Write a message …"
 msgstr "Напишите поруку…"
