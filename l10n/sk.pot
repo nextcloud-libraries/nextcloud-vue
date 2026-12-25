@@ -1,11 +1,10 @@
-# 
 # Translators:
-# Stanislav Prekop <prekop3@gmail.com>, 2024
-# Tomas Rusnak <linkermail@gmail.com>, 2025
+# Joas Schilling, 2025
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Tomas Rusnak <linkermail@gmail.com>, 2025\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Slovak (Slovakia) (https://app.transifex.com/nextcloud/teams/64236/sk_SK/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sk_SK\n"
@@ -36,6 +35,10 @@ msgstr "Aktivity"
 msgid "Add to a project"
 msgstr "Pridať do projektu"
 
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
+
 msgid "Animals & Nature"
 msgstr "Zvieratá a príroda"
 
@@ -44,6 +47,11 @@ msgstr "Akýkoľvek odkaz"
 
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Tu sa zobrazí čokoľvek zdieľané s rovnakou skupinou ľudí"
+
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "zostavovanie"
 
 msgid "Avatar of {displayName}"
 msgstr "Avatar {displayName}"
@@ -61,6 +69,9 @@ msgstr "Späť"
 msgid "Back to provider selection"
 msgstr "Späť na výber poskytovateľa"
 
+msgid "Black"
+msgstr "Čierna"
+
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
 msgstr "Modro fialová"
@@ -72,8 +83,17 @@ msgstr "Bostonská modrá"
 msgid "busy"
 msgstr "zaneprázdnený"
 
+msgid "Calendar icon"
+msgstr "Ikona kalendára"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
 msgid "Cancel changes"
 msgstr "Zrušiť zmeny"
+
+msgid "Cancel uploads"
+msgstr "Zrušiť nahrávanie"
 
 msgid "Change name"
 msgstr "Zmeniť názov"
@@ -90,6 +110,9 @@ msgstr "Vymazať vybraté"
 msgid "Clear text"
 msgstr "Vamazať text"
 
+msgid "Clear value"
+msgstr "Vymazať hodnotu"
+
 msgid "Close"
 msgstr "Zavrieť"
 
@@ -102,11 +125,17 @@ msgstr "Zavrieť bočný panel"
 msgid "Close Smart Picker"
 msgstr "Zavrieť inteligentný výber"
 
+msgid "Close time Picker"
+msgstr "Zavrieť výber času"
+
 msgid "Collapse menu"
 msgstr "Zbaliť menu"
 
 msgid "Color picker"
 msgstr "Výber farby"
+
+msgid "Completed"
+msgstr "Dokončené"
 
 msgid "Confirm changes"
 msgstr "Potvrdiť zmeny"
@@ -114,11 +143,40 @@ msgstr "Potvrdiť zmeny"
 msgid "Connect items to a project to make them easier to find"
 msgstr "Pridať položky do projektu pre jednoduchšie vyhľadávanie"
 
+msgid "Copied"
+msgstr "Skopírované"
+
+msgid "Copy to clipboard"
+msgstr "Kopírovať do schránky"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ctrl"
+
 msgid "Custom"
 msgstr "Vlastné"
 
 msgid "Dark skin tone"
 msgstr "Tmavý vzhľad"
+
+msgid "Datepicker input"
+msgstr "Pole výberu dátumu"
+
+msgid "Datepicker menu"
+msgstr "Ponuka výberu dátumu"
+
+msgid "Decrement hours"
+msgstr "Znížiť hodiny"
+
+msgid "Decrement minutes"
+msgstr "Znížiť minúty"
+
+msgid "Decrement seconds"
+msgstr "Znížiť sekundy"
+
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "Delete"
 
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
@@ -130,14 +188,26 @@ msgstr "Zrušiť výber {option}"
 msgid "do not disturb"
 msgstr "nerušiť"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Upraviť {label}"
+
 msgid "Edit item"
 msgstr "Upraviť položku"
+
+msgid "Edit profile"
+msgstr "Upraviť profil"
 
 msgid "Emoji picker"
 msgstr "Výber emodži"
 
 msgid "Enable interactive view"
 msgstr "Povoliť interaktívny pohľad"
+
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Enter"
 
 msgid "Enter link"
 msgstr "Vložiť link"
@@ -149,8 +219,15 @@ msgstr ""
 "Chyba pri získavaní súvisiacich zdrojov. V prípade otázok kontaktujte prosím"
 " svojho systemového administrátora."
 
-msgid "External documentation for {name}"
-msgstr "Externá dokumentácia pre {name}"
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "Esc"
+
+msgid "Estimating …"
+msgstr "Odhaduje sa …"
+
+msgid "External documentation"
+msgstr "Externá dokumentácia"
 
 msgid "Failed to add the item to the project"
 msgstr "Nepodarilo sa pridať položku do projektu"
@@ -177,9 +254,6 @@ msgstr "Jedlo a nápoje"
 msgid "Frequently used"
 msgstr "Často používané"
 
-msgid "Global"
-msgstr "Globálne"
-
 msgid "Go back to the list"
 msgstr "Späť na zoznam"
 
@@ -192,11 +266,26 @@ msgstr "Skryť detaily"
 msgid "Hide password"
 msgstr "Skryť heslo"
 
+msgid "Increment hours"
+msgstr "Zvýšiť hodiny"
+
+msgid "Increment minutes"
+msgstr "Zvýšiť minúty"
+
+msgid "Increment seconds"
+msgstr "Zvýšiť sekundy"
+
+msgid "Invalid date"
+msgstr "Neplatný dátum"
+
 msgid "invisible"
 msgstr "neviditeľný"
 
 msgid "Keyboard navigation help"
 msgstr "Pomoc pri navigácii pomocou klávesnice"
+
+msgid "Keyboard shortcuts"
+msgstr "Klávesové skratky"
 
 msgid "Light skin tone"
 msgstr "Svetlý vzhľad"
@@ -206,7 +295,16 @@ msgstr "Načítať viac \"{options}\""
 
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
-msgstr "Nahrávam ..."
+msgstr "Načítava sa …"
+
+msgid "Loading actions"
+msgstr "Načítavajú sa akcie"
+
+msgid "Loading profile"
+msgstr "Načítava sa profil"
+
+msgid "Local time: {time}"
+msgstr "Miestny čas: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -221,11 +319,21 @@ msgstr "Stredne svetlý vzhľad"
 msgid "Medium skin tone"
 msgstr "Stredný vzhľad"
 
-msgid "Message limit of {count} characters reached"
-msgstr "Limit správy na {count} znakov dosiahnutý"
+msgid "Message limit of %n character reached"
+msgid_plural "Message limit of %n characters reached"
+msgstr[0] "Dosiahnutý limit správy %n znak"
+msgstr[1] "Dosiahnutý limit správy %n znaky"
+msgstr[2] "Dosiahnutý limit správy %n znaku"
+msgstr[3] "Dosiahnutý limit správy %n znakov"
+
+msgid "Month picker"
+msgstr "Výber mesiaca"
+
+msgid "Month picker overlay"
+msgstr "Prekrytie výberu mesiaca"
 
 msgid "More items …"
-msgstr "Viac položiek..."
+msgstr "Ďalšie položky …"
 
 msgid "More options"
 msgstr "Viac možností"
@@ -233,11 +341,23 @@ msgstr "Viac možností"
 msgid "Neutral skin color"
 msgstr "Neutrálny vzhľad"
 
+msgid "New"
+msgstr "Nový"
+
 msgid "Next"
 msgstr "Ďalej"
 
+msgid "Next month"
+msgstr "Ďalší mesiac"
+
+msgid "Next year"
+msgstr "Ďalší rok"
+
 msgid "Nextcloud blue"
 msgstr "Nextcloud modrá"
+
+msgid "No color"
+msgstr "Bez farby"
 
 msgid "No emoji found"
 msgstr "Nenašli sa žiadne emodži"
@@ -247,6 +367,9 @@ msgstr "Žiaden odkaz poskytovateľa nebol nájdený"
 
 msgid "No results"
 msgstr "Žiadne výsledky"
+
+msgid "Now"
+msgstr "Teraz"
 
 msgid "Objects"
 msgstr "Objekty"
@@ -261,17 +384,35 @@ msgstr "Olivová"
 msgid "online"
 msgstr "Pripojený - online"
 
+msgid "Open hours overlay"
+msgstr "Otvoriť prekrytie hodín"
+
 msgid "Open link to \"{resourceName}\""
 msgstr "Otvoriť link v \"{resourceName}\""
 
 msgid "Open menu"
 msgstr "Otvoriť menu"
 
-msgid "Open navigation {shortcut}"
-msgstr "Otvoriť navigáciu {shortcut}"
+msgid "Open minutes overlay"
+msgstr "Otvoriť prekrytie minút"
+
+msgid "Open months overlay"
+msgstr "Otvoriť prekrytie mesiacov"
+
+msgid "Open navigation"
+msgstr "Otvoriť navigáciu"
+
+msgid "Open seconds overlay"
+msgstr "Otvoriť prekrytie sekúnd"
 
 msgid "Open sidebar"
 msgstr "Otvoriť bočný panel"
+
+msgid "Open time picker"
+msgstr "Otvoriť výber času"
+
+msgid "Open years overlay"
+msgstr "Otvoriť prekrytie rokov"
 
 msgid "Options"
 msgstr "možnosti"
@@ -282,35 +423,42 @@ msgstr "Heslo je bezpečné"
 msgid "Pause slideshow"
 msgstr "Pozastaviť prezentáciu"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "pozastavené"
+
 msgid "People & Body"
 msgstr "Ľudia a telo"
 
-msgid "Pick a date"
-msgstr "Vybrať dátum"
-
-msgid "Pick a date and a time"
-msgstr "Vybrať dátum a čas"
-
-msgid "Pick a month"
-msgstr "Vybrať mesiac"
-
-msgid "Pick a time"
-msgstr "Vybrať čas"
-
-msgid "Pick a week"
-msgstr "Vybrať týždeň"
-
-msgid "Pick a year"
-msgstr "Vybrať rok"
+msgid "Pick"
+msgstr "Vybrať"
 
 msgid "Pick an emoji"
 msgstr "Vybrať emodži"
 
-msgid "Please select a time zone:"
-msgstr "Prosím vyberte časovú zónu:"
+msgid "Pick file"
+msgstr "Vybrať súbor"
+
+msgid "Pick files"
+msgstr "Vybrať súbory"
+
+msgid "Pick folder"
+msgstr "Vybrať priečinok"
+
+msgid "Please choose a date"
+msgstr "Vyberte dátum"
 
 msgid "Previous"
 msgstr "Predchádzajúce"
+
+msgid "Previous month"
+msgstr "Predchádzajúci mesiac"
+
+msgid "Previous year"
+msgstr "Predchádzajúci rok"
+
+msgid "Profile of {user}"
+msgstr "Profil používateľa {user}"
 
 msgid "Provider icon"
 msgstr "Ikonka poskytovateľa"
@@ -340,17 +488,17 @@ msgstr "Uložiť zmeny"
 msgid "Search"
 msgstr "Hľadať"
 
+msgid "Search …"
+msgstr "Hľadať …"
+
 msgid "Search emoji"
 msgstr "Vyhľadať emoji"
 
 msgid "Search for time zone"
-msgstr "Vyhľadať časové pásmo"
+msgstr "Hľadať časové pásmo"
 
 msgid "Search results"
 msgstr "Výsledky vyhľadávania"
-
-msgid "Search…"
-msgstr "Vyhľadať..."
 
 #. FOR TRANSLATORS: If possible in your language an even shorter version of 'a
 #. few seconds ago'
@@ -364,17 +512,45 @@ msgstr "pred sekundami"
 msgid "Select a tag"
 msgstr "Vybrať štítok"
 
+msgid "Select date"
+msgstr "Vybrať dátum"
+
+msgid "Select date and time"
+msgstr "Vybrať dátum a čas"
+
+msgid "Select month"
+msgstr "Vybrať mesiac"
+
 msgid "Select provider"
 msgstr "Vybrať poskytovateľa"
 
+msgid "Select time"
+msgstr "Vybrať čas"
+
+msgid "Select time range"
+msgstr "Vybrať časový rozsah"
+
+msgid "Select week"
+msgstr "Vybrať týždeň"
+
+msgid "Select year"
+msgstr "Vybrať rok"
+
 msgid "Selected"
 msgstr "Vybraný"
+
+msgid "Send message"
+msgstr "Odoslať správu"
 
 msgid "Settings"
 msgstr "Nastavenia"
 
 msgid "Settings navigation"
 msgstr "Navigácia v nastaveniach"
+
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Shift"
 
 msgid "Show details"
 msgstr "Zobraziť detaily"
@@ -397,17 +573,43 @@ msgstr "Inteligentný výber"
 msgid "Smileys & Emotion"
 msgstr "Smajlíky a emócie"
 
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Medzerník"
+
+msgid "Start call"
+msgstr "Začať hovor"
+
 msgid "Start slideshow"
 msgstr "Začať prezentáciu"
 
 msgid "Start typing to search"
 msgstr "Začnite písať pre vyhľadávanie"
 
+msgid "Steps"
+msgstr "Kroky"
+
 msgid "Submit"
 msgstr "Odoslať"
 
+msgid "Switch AM/PM mode"
+msgstr "Prepnúť režim AM/PM"
+
 msgid "Symbols"
 msgstr "Symboly"
+
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Time picker"
+msgstr "Výber času"
+
+msgid "Time zone"
+msgstr "Časové pásmo"
+
+msgid "Toggle overlay"
+msgstr "Prepnúť prekrytie"
 
 msgid "Travel & Places"
 msgstr "Cestovanie a miesta"
@@ -424,15 +626,51 @@ msgstr "Skupinu sa nepodarilo nájsť"
 msgid "Undo changes"
 msgstr "Vrátiť zmeny"
 
+msgid "Upload file"
+msgstr "Nahrať súbor"
+
+msgid "Upload files"
+msgstr "Nahrať súbory"
+
+msgid "Upload folder"
+msgstr "Nahrať priečinok"
+
+msgid "Upload from device"
+msgstr "Nahrať zo zariadenia"
+
+msgid "Upload progress"
+msgstr "Priebeh nahrávania"
+
+msgid "Uploading …"
+msgstr "Nahráva sa …"
+
 msgid "User status: {status}"
 msgstr "Stav užívateľa: {status}"
 
+msgid "View profile"
+msgstr "Zobraziť profil"
+
 msgid "View team"
 msgstr "Zobraziť tím"
+
+msgid "W"
+msgstr "T"
 
 #. TRANSLATORS: A color name for RGB(211, 169, 103)
 msgid "Whiskey"
 msgstr "Whisky"
 
+msgid "White"
+msgstr "Biela"
+
+msgid "Widget height"
+msgstr "Výška miniaplikácie"
+
 msgid "Write a message …"
-msgstr "Napíšte správu…"
+msgstr "Napíšte správu …"
+
+msgid "Year picker"
+msgstr "Výber roka"
+
+msgid "Year picker overlay"
+msgstr "Prekrytie výberu roka"

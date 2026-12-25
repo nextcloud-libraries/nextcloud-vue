@@ -1,12 +1,12 @@
-# 
 # Translators:
 # Joas Schilling, 2025
 # 黃柏諺 <s8321414@gmail.com>, 2025
 # NelsonSu, 2026
+# pan93412 <pan93412@gmail.com>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: NelsonSu, 2026\n"
+"Last-Translator: pan93412 <pan93412@gmail.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/nextcloud/teams/64236/zh_TW/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_TW\n"
@@ -50,6 +50,11 @@ msgstr "任何連結"
 msgid "Anything shared with the same group of people will show up here"
 msgstr "與相同群組分享的所有內容都會顯示於此"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "正在組合"
+
 msgid "Avatar of {displayName}"
 msgstr "{displayName} 的大頭照"
 
@@ -89,6 +94,9 @@ msgstr "取消"
 msgid "Cancel changes"
 msgstr "取消變更"
 
+msgid "Cancel uploads"
+msgstr "取消上傳"
+
 msgid "Change name"
 msgstr "變更名稱"
 
@@ -127,6 +135,9 @@ msgstr "折疊選單"
 
 msgid "Color picker"
 msgstr "色彩挑選器"
+
+msgid "Completed"
+msgstr "完成"
 
 msgid "Confirm changes"
 msgstr "確認變更"
@@ -179,8 +190,16 @@ msgstr "取消選取 {option}"
 msgid "do not disturb"
 msgstr "請勿打擾"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "編輯 {label}"
+
 msgid "Edit item"
 msgstr "編輯項目"
+
+msgid "Edit profile"
+msgstr "編輯個人檔案"
 
 msgid "Emoji picker"
 msgstr "表情符號挑選器"
@@ -203,6 +222,9 @@ msgstr "取得相關資源時發生錯誤。如果有任何問題，請聯絡系
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Esc"
+
+msgid "Estimating …"
+msgstr "正在估算……"
 
 msgid "External documentation"
 msgstr "外部文件"
@@ -253,6 +275,9 @@ msgstr "分鐘遞增"
 msgid "Increment seconds"
 msgstr "秒遞增"
 
+msgid "Invalid date"
+msgstr "日期無效"
+
 msgid "invisible"
 msgstr "不可見"
 
@@ -271,6 +296,15 @@ msgstr "載入更多「{options}」"
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "載入中......"
+
+msgid "Loading actions"
+msgstr "正在載入動作"
+
+msgid "Loading profile"
+msgstr "正在載入個人檔案"
+
+msgid "Local time: {time}"
+msgstr "當地時間：{time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -303,6 +337,9 @@ msgstr "更多選項"
 
 msgid "Neutral skin color"
 msgstr "中性膚色"
+
+msgid "New"
+msgstr "新增"
 
 msgid "Next"
 msgstr "下一個"
@@ -383,6 +420,10 @@ msgstr "密碼安全"
 msgid "Pause slideshow"
 msgstr "暫停幻燈片"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "已暫停"
+
 msgid "People & Body"
 msgstr "人物"
 
@@ -412,6 +453,9 @@ msgstr "上個月"
 
 msgid "Previous year"
 msgstr "去年"
+
+msgid "Profile of {user}"
+msgstr "{user} 的個人檔案"
 
 msgid "Provider icon"
 msgstr "提供者圖示"
@@ -492,6 +536,9 @@ msgstr "選取年"
 msgid "Selected"
 msgstr "已選取"
 
+msgid "Send message"
+msgstr "傳送訊息"
+
 msgid "Settings"
 msgstr "設定"
 
@@ -527,11 +574,17 @@ msgstr "表情"
 msgid "Space"
 msgstr "空白鍵"
 
+msgid "Start call"
+msgstr "開始通話"
+
 msgid "Start slideshow"
 msgstr "開始幻燈片"
 
 msgid "Start typing to search"
 msgstr "開始輸入以進行搜尋"
+
+msgid "Steps"
+msgstr "步驟"
 
 msgid "Submit"
 msgstr "遞交"
@@ -579,11 +632,20 @@ msgstr "上傳多個檔案"
 msgid "Upload folder"
 msgstr "上傳資料夾"
 
+msgid "Upload from device"
+msgstr "從裝置上傳"
+
+msgid "Upload progress"
+msgstr "上傳進度"
+
 msgid "Uploading …"
 msgstr "上傳中......"
 
 msgid "User status: {status}"
 msgstr "使用者狀態：{status}"
+
+msgid "View profile"
+msgstr "檢視個人檔案"
 
 msgid "View team"
 msgstr "檢視團隊"
@@ -597,6 +659,9 @@ msgstr "威士忌"
 
 msgid "White"
 msgstr "白色"
+
+msgid "Widget height"
+msgstr "小工具高度"
 
 msgid "Write a message …"
 msgstr "編寫訊息……"

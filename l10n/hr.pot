@@ -1,10 +1,10 @@
-# 
 # Translators:
 # Nenad Lazarić, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Nenad Lazarić, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Croatian (https://app.transifex.com/nextcloud/teams/64236/hr/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: hr\n"
@@ -48,6 +48,11 @@ msgstr "Bilo koja poveznica"
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Sve što je podijeljeno s istom grupom ljudi prikazat će se ovdje"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "sastavljanje"
+
 msgid "Avatar of {displayName}"
 msgstr "Avatar od {displayName}"
 
@@ -87,6 +92,9 @@ msgstr "Otkaži"
 msgid "Cancel changes"
 msgstr "Otkaži promjene"
 
+msgid "Cancel uploads"
+msgstr "Otkaži učitavanja"
+
 msgid "Change name"
 msgstr "Promjeni naziv"
 
@@ -125,6 +133,9 @@ msgstr "Sakrij izbornik"
 
 msgid "Color picker"
 msgstr "Odabir boje"
+
+msgid "Completed"
+msgstr "Dovršeno"
 
 msgid "Confirm changes"
 msgstr "Potvrdi promjene"
@@ -177,8 +188,16 @@ msgstr "Odznači {option}"
 msgid "do not disturb"
 msgstr "ne smetaj"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Uredi {label}"
+
 msgid "Edit item"
 msgstr "Uredi stavku"
+
+msgid "Edit profile"
+msgstr "Uredi profil"
 
 msgid "Emoji picker"
 msgstr "Odabir emojija"
@@ -203,6 +222,9 @@ msgstr ""
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Procjenjivanje …"
 
 msgid "External documentation"
 msgstr "Vanjska dokumentacija"
@@ -253,6 +275,9 @@ msgstr "Povećaj minute"
 msgid "Increment seconds"
 msgstr "Povećaj sekunde"
 
+msgid "Invalid date"
+msgstr "Neispravan datum"
+
 msgid "invisible"
 msgstr "nevidljiv"
 
@@ -271,6 +296,15 @@ msgstr "Učitaj još „{options}”"
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Učitavanje …"
+
+msgid "Loading actions"
+msgstr "Učitavanje radnji"
+
+msgid "Loading profile"
+msgstr "Učitavanje profila"
+
+msgid "Local time: {time}"
+msgstr "Lokalno vrijeme: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -305,6 +339,9 @@ msgstr "Više mogućnosti"
 
 msgid "Neutral skin color"
 msgstr "Neutralna nijansa"
+
+msgid "New"
+msgstr "Novo"
 
 msgid "Next"
 msgstr "Sljedeće"
@@ -385,6 +422,10 @@ msgstr "Lozinka je zaštićena"
 msgid "Pause slideshow"
 msgstr "Pauziraj dijaprojekciju"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "pauzirano"
+
 msgid "People & Body"
 msgstr "Ljudi i tijelo"
 
@@ -414,6 +455,9 @@ msgstr "Prethodni mjesec"
 
 msgid "Previous year"
 msgstr "Prethodna godina"
+
+msgid "Profile of {user}"
+msgstr "Profil korisnika {user}"
 
 msgid "Provider icon"
 msgstr "Ikona pružatelja"
@@ -494,6 +538,9 @@ msgstr "Odaberi godinu"
 msgid "Selected"
 msgstr "Odabrano"
 
+msgid "Send message"
+msgstr "Pošalji poruku"
+
 msgid "Settings"
 msgstr "Postavke"
 
@@ -529,11 +576,17 @@ msgstr "Smajlići i emocije"
 msgid "Space"
 msgstr "Space"
 
+msgid "Start call"
+msgstr "Uputi poziv"
+
 msgid "Start slideshow"
 msgstr "Pokreni dijaprojekciju"
 
 msgid "Start typing to search"
 msgstr "Počnite tipkati za pretraživanje"
+
+msgid "Steps"
+msgstr "Koraci"
 
 msgid "Submit"
 msgstr "Pošalji"
@@ -581,11 +634,20 @@ msgstr "Prenesi datoteke"
 msgid "Upload folder"
 msgstr "Prenesi mapu"
 
+msgid "Upload from device"
+msgstr "Učitaj s uređaja"
+
+msgid "Upload progress"
+msgstr "Napredak učitavanja"
+
 msgid "Uploading …"
 msgstr "Prijenos u tijeku …"
 
 msgid "User status: {status}"
 msgstr "Status korisnika: {status}"
+
+msgid "View profile"
+msgstr "Prikaži profil"
 
 msgid "View team"
 msgstr "Prikaži tim"
@@ -599,6 +661,9 @@ msgstr "Whiskey"
 
 msgid "White"
 msgstr "Bijela"
+
+msgid "Widget height"
+msgstr "Visina widgeta"
 
 msgid "Write a message …"
 msgstr "Napiši poruku …"

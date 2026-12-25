@@ -1,10 +1,11 @@
 # Translators:
 # Joas Schilling, 2025
 # Balázs Meskó <meskobalazs@mailbox.org>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Balázs Meskó <meskobalazs@mailbox.org>, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Hungarian (Hungary) (https://app.transifex.com/nextcloud/teams/64236/hu_HU/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: hu_HU\n"
@@ -48,6 +49,11 @@ msgstr "Bármely hivatkozás"
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Minden, amit ugyanazzal a csoporttal oszt meg, itt fog megjelenni"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "összeállítás"
+
 msgid "Avatar of {displayName}"
 msgstr "{displayName} profilképe"
 
@@ -87,6 +93,9 @@ msgstr "Mégse"
 msgid "Cancel changes"
 msgstr "Változtatások elvetése"
 
+msgid "Cancel uploads"
+msgstr "Feltöltések megszakítása"
+
 msgid "Change name"
 msgstr "Név módosítása"
 
@@ -125,6 +134,9 @@ msgstr "Menü összecsukása"
 
 msgid "Color picker"
 msgstr "Színválasztó"
+
+msgid "Completed"
+msgstr "Befejezve"
 
 msgid "Confirm changes"
 msgstr "Változtatások megerősítése"
@@ -178,8 +190,16 @@ msgstr "{option} kijelölésének megszüntetése"
 msgid "do not disturb"
 msgstr "ne zavarjanak"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "{label} szerkesztése"
+
 msgid "Edit item"
 msgstr "Elem szerkesztése"
+
+msgid "Edit profile"
+msgstr "Profil szerkesztése"
 
 msgid "Emoji picker"
 msgstr "Emodzsiválasztó"
@@ -204,6 +224,9 @@ msgstr ""
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Becslés …"
 
 msgid "External documentation"
 msgstr "Külső dokumentáció"
@@ -254,6 +277,9 @@ msgstr "Percek növelése"
 msgid "Increment seconds"
 msgstr "Másodpercek növelése"
 
+msgid "Invalid date"
+msgstr "Érvénytelen dátum"
+
 msgid "invisible"
 msgstr "láthatatlan"
 
@@ -272,6 +298,15 @@ msgstr "További „{options}” betöltése"
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Betöltés…"
+
+msgid "Loading actions"
+msgstr "Műveletek betöltése"
+
+msgid "Loading profile"
+msgstr "Profil betöltése"
+
+msgid "Local time: {time}"
+msgstr "Helyi idő: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -305,6 +340,9 @@ msgstr "További lehetőségek"
 
 msgid "Neutral skin color"
 msgstr "Semleges bőrszín"
+
+msgid "New"
+msgstr "Új"
 
 msgid "Next"
 msgstr "Következő"
@@ -385,6 +423,10 @@ msgstr "A jelszó biztonságos"
 msgid "Pause slideshow"
 msgstr "Diavetítés szüneteltetése"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "szüneteltetve"
+
 msgid "People & Body"
 msgstr "Emberek és test"
 
@@ -414,6 +456,9 @@ msgstr "Előző hónap"
 
 msgid "Previous year"
 msgstr "Előző év"
+
+msgid "Profile of {user}"
+msgstr "{user} profilja"
 
 msgid "Provider icon"
 msgstr "Szolgáltató ikonja"
@@ -494,6 +539,9 @@ msgstr "Válasszon évet"
 msgid "Selected"
 msgstr "Kijelölve"
 
+msgid "Send message"
+msgstr "Üzenet küldése"
+
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -529,11 +577,17 @@ msgstr "Mosolyok és érzelmek"
 msgid "Space"
 msgstr "Szóköz"
 
+msgid "Start call"
+msgstr "Hívás indítása"
+
 msgid "Start slideshow"
 msgstr "Diavetítés indítása"
 
 msgid "Start typing to search"
 msgstr "Kezdjen gépelni a kereséshez"
+
+msgid "Steps"
+msgstr "Lépések"
 
 msgid "Submit"
 msgstr "Beküldés"
@@ -581,11 +635,20 @@ msgstr "Fájlok feltöltése"
 msgid "Upload folder"
 msgstr "Mappa feltöltése"
 
+msgid "Upload from device"
+msgstr "Feltöltés eszközről"
+
+msgid "Upload progress"
+msgstr "Feltöltési folyamat"
+
 msgid "Uploading …"
 msgstr "Feltöltés…"
 
 msgid "User status: {status}"
 msgstr "Felhasználó állapota: {status}"
+
+msgid "View profile"
+msgstr "Profil megtekintése"
 
 msgid "View team"
 msgstr "Csapat megtekintése"
@@ -599,6 +662,9 @@ msgstr "Whiskey"
 
 msgid "White"
 msgstr "Fehér"
+
+msgid "Widget height"
+msgstr "Widget magassága"
 
 msgid "Write a message …"
 msgstr "Írjon egy üzenetet…"

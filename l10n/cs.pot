@@ -1,10 +1,11 @@
 # Translators:
 # Joas Schilling, 2025
 # Pavel Borecki <pavel.borecki@gmail.com>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Czech (Czech Republic) (https://app.transifex.com/nextcloud/teams/64236/cs_CZ/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: cs_CZ\n"
@@ -134,6 +135,9 @@ msgstr "Sbalit nabídku"
 msgid "Color picker"
 msgstr "Výběr barev"
 
+msgid "Completed"
+msgstr "Dokončeno"
+
 msgid "Confirm changes"
 msgstr "Potvrdit změny"
 
@@ -184,6 +188,11 @@ msgstr "Zrušit výběr {option}"
 
 msgid "do not disturb"
 msgstr "nerušit"
+
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Upravit {label}"
 
 msgid "Edit item"
 msgstr "Upravit položku"
@@ -577,6 +586,9 @@ msgstr "Spustit prezentaci"
 
 msgid "Start typing to search"
 msgstr "Vyhledávejte psaním"
+
+msgid "Steps"
+msgstr "Kroky"
 
 msgid "Submit"
 msgstr "Odeslat"

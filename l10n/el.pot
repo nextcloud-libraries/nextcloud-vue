@@ -1,12 +1,12 @@
-# 
 # Translators:
 # Joas Schilling, 2025
-# Efstathios Iosifidis <iefstathios@gmail.com>, 2025
-# Γιάννος, 2025
+# Efstathios Iosifidis <eiosifidis@gmail.com>, 2025
+# ac8a127b4e32514af68813db2f21936d_cf77e36, 2025
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Γιάννος, 2025\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Greek (https://app.transifex.com/nextcloud/teams/64236/el/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
@@ -50,6 +50,11 @@ msgstr "Οποιοσδήποτε σύνδεσμος"
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Οτιδήποτε μοιράζεται με την ίδια ομάδα ατόμων θα εμφανίζεται εδώ"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "συναρμολόγηση"
+
 msgid "Avatar of {displayName}"
 msgstr "Άβαταρ του {displayName}"
 
@@ -88,6 +93,9 @@ msgstr "Ακύρωση"
 
 msgid "Cancel changes"
 msgstr "Ακύρωση αλλαγών"
+
+msgid "Cancel uploads"
+msgstr "Ακύρωση μεταφορτώσεων"
 
 msgid "Change name"
 msgstr "Αλλαγή ονόματος"
@@ -128,11 +136,20 @@ msgstr "Σύμπτυξη μενού"
 msgid "Color picker"
 msgstr "Επιλογέας χρώματος"
 
+msgid "Completed"
+msgstr "Ολοκληρώθηκε"
+
 msgid "Confirm changes"
 msgstr "Επιβεβαίωση αλλαγών"
 
 msgid "Connect items to a project to make them easier to find"
 msgstr "Συνδέστε αντικείμενα σε ένα έργο για να τα βρίσκετε πιο εύκολα"
+
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+msgid "Copy to clipboard"
+msgstr "Αντιγραφή στο πρόχειρο"
 
 #. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
 msgid "Ctrl"
@@ -173,8 +190,16 @@ msgstr "Αποεπιλογή {option}"
 msgid "do not disturb"
 msgstr "μην ενοχλείτε"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Επεξεργασία {label}"
+
 msgid "Edit item"
 msgstr "Επεξεργασία αντικειμένου"
+
+msgid "Edit profile"
+msgstr "Επεξεργασία προφίλ"
 
 msgid "Emoji picker"
 msgstr "Επιλογέας emoji"
@@ -199,6 +224,9 @@ msgstr ""
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Εκτίμηση …"
 
 msgid "External documentation"
 msgstr "Εξωτερική τεκμηρίωση"
@@ -249,11 +277,17 @@ msgstr "Αύξηση λεπτών"
 msgid "Increment seconds"
 msgstr "Αύξηση δευτερολέπτων"
 
+msgid "Invalid date"
+msgstr "Μη έγκυρη ημερομηνία"
+
 msgid "invisible"
 msgstr "αόρατο"
 
 msgid "Keyboard navigation help"
 msgstr "Βοήθεια πλοήγησης με πληκτρολόγιο"
+
+msgid "Keyboard shortcuts"
+msgstr "Συντομεύσεις πληκτρολογίου"
 
 msgid "Light skin tone"
 msgstr "Ανοιχτό θέμα"
@@ -264,6 +298,15 @@ msgstr "Φόρτωση περισσότερων \"{options}\""
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Φόρτωση  …"
+
+msgid "Loading actions"
+msgstr "Φόρτωση ενεργειών"
+
+msgid "Loading profile"
+msgstr "Φόρτωση προφίλ"
+
+msgid "Local time: {time}"
+msgstr "Τοπική ώρα: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -297,6 +340,9 @@ msgstr "Περισσότερες επιλογές"
 
 msgid "Neutral skin color"
 msgstr "Ουδέτερο χρώμα θέματος"
+
+msgid "New"
+msgstr "Νέο"
 
 msgid "Next"
 msgstr "Επόμενο"
@@ -377,6 +423,10 @@ msgstr "Το συνθηματικό είναι ασφαλές"
 msgid "Pause slideshow"
 msgstr "Παύση προβολής διαφανειών"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "σε παύση"
+
 msgid "People & Body"
 msgstr "Άνθρωποι & Σώμα"
 
@@ -385,6 +435,15 @@ msgstr "Επιλογή"
 
 msgid "Pick an emoji"
 msgstr "Επιλέξτε ένα emoji"
+
+msgid "Pick file"
+msgstr "Επιλογή αρχείου"
+
+msgid "Pick files"
+msgstr "Επιλογή αρχείων"
+
+msgid "Pick folder"
+msgstr "Επιλογή φακέλου"
 
 msgid "Please choose a date"
 msgstr "Παρακαλώ επιλέξτε μια ημερομηνία"
@@ -397,6 +456,9 @@ msgstr "Προηγούμενος μήνας"
 
 msgid "Previous year"
 msgstr "Προηγούμενο έτος"
+
+msgid "Profile of {user}"
+msgstr "Προφίλ του {user}"
 
 msgid "Provider icon"
 msgstr "Εικονίδιο παρόχου"
@@ -432,8 +494,8 @@ msgstr "Αναζήτηση …"
 msgid "Search emoji"
 msgstr "Αναζήτηση emoji"
 
-msgid "Search for timezone"
-msgstr "Αναζήτηση για ζώνη ώρας"
+msgid "Search for time zone"
+msgstr "Αναζήτηση ζώνης ώρας"
 
 msgid "Search results"
 msgstr "Αποτελέσματα αναζήτησης"
@@ -477,6 +539,9 @@ msgstr "Επιλογή έτους"
 msgid "Selected"
 msgstr "Επιλεγμένο"
 
+msgid "Send message"
+msgstr "Αποστολή μηνύματος"
+
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
@@ -512,11 +577,17 @@ msgstr "Φατσούλες & Συναίσθημα"
 msgid "Space"
 msgstr "Space"
 
+msgid "Start call"
+msgstr "Έναρξη κλήσης"
+
 msgid "Start slideshow"
 msgstr "Έναρξη προβολής διαφανειών"
 
 msgid "Start typing to search"
 msgstr "Ξεκινήστε να πληκτρολογείτε για αναζήτηση"
+
+msgid "Steps"
+msgstr "Βήματα"
 
 msgid "Submit"
 msgstr "Υποβολή"
@@ -534,7 +605,7 @@ msgstr "Tab"
 msgid "Time picker"
 msgstr "Επιλογή ώρας"
 
-msgid "Timezone"
+msgid "Time zone"
 msgstr "Ζώνη ώρας"
 
 msgid "Toggle overlay"
@@ -555,8 +626,29 @@ msgstr "Δεν είναι δυνατή η αναζήτηση της ομάδας
 msgid "Undo changes"
 msgstr "Αναίρεση Αλλαγών"
 
+msgid "Upload file"
+msgstr "Μεταφόρτωση αρχείου"
+
+msgid "Upload files"
+msgstr "Μεταφόρτωση αρχείων"
+
+msgid "Upload folder"
+msgstr "Μεταφόρτωση φακέλου"
+
+msgid "Upload from device"
+msgstr "Μεταφόρτωση από συσκευή"
+
+msgid "Upload progress"
+msgstr "Πρόοδος μεταφόρτωσης"
+
+msgid "Uploading …"
+msgstr "Μεταφόρτωση …"
+
 msgid "User status: {status}"
 msgstr "Κατάσταση χρήστη: {status}"
+
+msgid "View profile"
+msgstr "Προβολή προφίλ"
 
 msgid "View team"
 msgstr "Προβολή ομάδας"
@@ -570,6 +662,9 @@ msgstr "Ουίσκι"
 
 msgid "White"
 msgstr "Λευκό"
+
+msgid "Widget height"
+msgstr "Ύψος μικροεφαρμογής"
 
 msgid "Write a message …"
 msgstr "Γράψτε ένα μήνυμα …"

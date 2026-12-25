@@ -1,11 +1,11 @@
-# 
 # Translators:
-# thingumy, 2024
-# Jiri Grönroos <jiri.gronroos@iki.fi>, 2025
+# Joas Schilling, 2025
+# Jiri Grönroos <jiri.gronroos@iki.fi>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>, 2025\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Finnish (Finland) (https://app.transifex.com/nextcloud/teams/64236/fi_FI/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fi_FI\n"
@@ -36,8 +36,12 @@ msgstr "Aktiviteetit"
 msgid "Add to a project"
 msgstr "Lisää projektiin"
 
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
+
 msgid "Animals & Nature"
-msgstr "Eläimet & luonto"
+msgstr "Eläimet ja luonto"
 
 msgid "Any link"
 msgstr "Mikä tahansa linkki"
@@ -45,11 +49,16 @@ msgstr "Mikä tahansa linkki"
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Kaikki saman ryhmän kesken jaettu näkyy tässä"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "koostetaan"
+
 msgid "Avatar of {displayName}"
-msgstr "{displayName}n avatar"
+msgstr "Käyttäjän {displayName} avatar"
 
 msgid "Avatar of {displayName}, {status}"
-msgstr "{displayName}n avatar, {status}"
+msgstr "Käyttäjän {displayName} avatar, {status}"
 
 #. TRANSLATORS: User status if the user is currently away from keyboard
 msgid "away"
@@ -60,6 +69,9 @@ msgstr "Takaisin"
 
 msgid "Back to provider selection"
 msgstr "Takaisin toimittajavalintaan"
+
+msgid "Black"
+msgstr "Musta"
 
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
@@ -72,8 +84,17 @@ msgstr "Bostoninsininen"
 msgid "busy"
 msgstr "varattu"
 
+msgid "Calendar icon"
+msgstr "Kalenterikuvake"
+
+msgid "Cancel"
+msgstr "Peruuta"
+
 msgid "Cancel changes"
 msgstr "Peruuta muutokset"
+
+msgid "Cancel uploads"
+msgstr "Peruuta lähetykset"
 
 msgid "Change name"
 msgstr "Vaihda nimi"
@@ -90,6 +111,9 @@ msgstr "Tyhjennä valitut"
 msgid "Clear text"
 msgstr "Tyhjennä teksti"
 
+msgid "Clear value"
+msgstr "Tyhjennä arvo"
+
 msgid "Close"
 msgstr "Sulje"
 
@@ -102,11 +126,17 @@ msgstr "Sulje sivupalkki"
 msgid "Close Smart Picker"
 msgstr "Sulje älykas valitsin"
 
+msgid "Close time Picker"
+msgstr "Sulje aikavalitsin"
+
 msgid "Collapse menu"
 msgstr "Supista valikko"
 
 msgid "Color picker"
 msgstr "Värivalitsin"
+
+msgid "Completed"
+msgstr "Valmis"
 
 msgid "Confirm changes"
 msgstr "Vahvista muutokset"
@@ -114,11 +144,40 @@ msgstr "Vahvista muutokset"
 msgid "Connect items to a project to make them easier to find"
 msgstr "Yhdistä kohteet projektiin, jotta ne olisivat helpompia löytää"
 
+msgid "Copied"
+msgstr "Kopioitu"
+
+msgid "Copy to clipboard"
+msgstr "Kopioi leikepöydälle"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ctrl"
+
 msgid "Custom"
 msgstr "Mukautettu"
 
 msgid "Dark skin tone"
 msgstr "Tumma ihonväri"
+
+msgid "Datepicker input"
+msgstr "Päivävalitsimen syöte"
+
+msgid "Datepicker menu"
+msgstr "Päivävalitsimen valikko"
+
+msgid "Decrement hours"
+msgstr "Vähennä tunteja"
+
+msgid "Decrement minutes"
+msgstr "Vähennä minuutteja"
+
+msgid "Decrement seconds"
+msgstr "Vähennä sekunteja"
+
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "Delete"
 
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
@@ -130,14 +189,26 @@ msgstr "Poista valinta {option}"
 msgid "do not disturb"
 msgstr "älä häiritse"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Muokkaa: {label}"
+
 msgid "Edit item"
 msgstr "Muokkaa kohdetta"
+
+msgid "Edit profile"
+msgstr "Muokkaa profiilia"
 
 msgid "Emoji picker"
 msgstr "Emojivalitsin"
 
 msgid "Enable interactive view"
 msgstr "Näytä vuorovaikutteinen näkymä"
+
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Enter"
 
 msgid "Enter link"
 msgstr "Kirjoita linkki"
@@ -149,8 +220,15 @@ msgstr ""
 "Virhe resurssien haussa. Ota yhteyttä järjestelmän ylläpitäjään, mikäli "
 "sinulla on kysyttävää."
 
-msgid "External documentation for {name}"
-msgstr "Ulkoinen dokumentaatio {name}lle"
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Arvioidaan…"
+
+msgid "External documentation"
+msgstr "Ulkoinen dokumentaatio"
 
 msgid "Failed to add the item to the project"
 msgstr "Kohteiden lisääminen projektiin epäonnistui"
@@ -172,13 +250,10 @@ msgid "Flags"
 msgstr "Liput"
 
 msgid "Food & Drink"
-msgstr "Ruoka & juoma"
+msgstr "Ruoka ja juoma"
 
 msgid "Frequently used"
 msgstr "Usein käytetyt"
-
-msgid "Global"
-msgstr "Globaali"
 
 msgid "Go back to the list"
 msgstr "Takaisin listaan"
@@ -192,11 +267,26 @@ msgstr "Piilota yksityiskohdat"
 msgid "Hide password"
 msgstr "Piilota salasana"
 
+msgid "Increment hours"
+msgstr "Lisää tunteja"
+
+msgid "Increment minutes"
+msgstr "Lisää minuutteja"
+
+msgid "Increment seconds"
+msgstr "Lisää sekunteja"
+
+msgid "Invalid date"
+msgstr "Virheellinen päiväys"
+
 msgid "invisible"
 msgstr "näkymätön"
 
 msgid "Keyboard navigation help"
 msgstr "Näppäimistönavigoinnin ohje"
+
+msgid "Keyboard shortcuts"
+msgstr "Pikanäppäimet"
 
 msgid "Light skin tone"
 msgstr "Vaalea ihonväri"
@@ -206,7 +296,16 @@ msgstr "Lataa lisää \"{options}\""
 
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
-msgstr "Ladataan ..."
+msgstr "Ladataan …"
+
+msgid "Loading actions"
+msgstr "Ladataan toimintoja"
+
+msgid "Loading profile"
+msgstr "Ladataan profiilia"
+
+msgid "Local time: {time}"
+msgstr "Paikallinen aika: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -221,11 +320,19 @@ msgstr "Keskivaalea ihonväri"
 msgid "Medium skin tone"
 msgstr "Keskimääräinen ihonväri"
 
-msgid "Message limit of {count} characters reached"
-msgstr "Viestin {count}merkin raja saavutettu"
+msgid "Message limit of %n character reached"
+msgid_plural "Message limit of %n characters reached"
+msgstr[0] "%n merkin viestiraja saavutettu"
+msgstr[1] "%n merkin viestiraja saavutettu"
+
+msgid "Month picker"
+msgstr "Kuukausivalitsin"
+
+msgid "Month picker overlay"
+msgstr "Kuukausivalitsimen peitekerros"
 
 msgid "More items …"
-msgstr "Lisää kohteita…"
+msgstr "Lisää kohteita …"
 
 msgid "More options"
 msgstr "Lisää vaihtoehtoja"
@@ -233,11 +340,23 @@ msgstr "Lisää vaihtoehtoja"
 msgid "Neutral skin color"
 msgstr "Neutraali ihonväri"
 
+msgid "New"
+msgstr "Uusi"
+
 msgid "Next"
 msgstr "Seuraava"
 
+msgid "Next month"
+msgstr "Seuraava kuukausi"
+
+msgid "Next year"
+msgstr "Seuraava vuosi"
+
 msgid "Nextcloud blue"
 msgstr "Nextcloudin sininen"
+
+msgid "No color"
+msgstr "Ei väriä"
 
 msgid "No emoji found"
 msgstr "Emojia ei löytynyt"
@@ -247,6 +366,9 @@ msgstr "Linkin tarjoajia ei löydetty"
 
 msgid "No results"
 msgstr "Ei tuloksia"
+
+msgid "Now"
+msgstr "Nyt"
 
 msgid "Objects"
 msgstr "Esineet & asiat"
@@ -261,17 +383,35 @@ msgstr "Oliviini"
 msgid "online"
 msgstr "linjalla"
 
+msgid "Open hours overlay"
+msgstr "Avaa tuntien peitekerros"
+
 msgid "Open link to \"{resourceName}\""
 msgstr "Avaa linkki \"{resourceName}\""
 
 msgid "Open menu"
 msgstr "Avaa valikko"
 
-msgid "Open navigation {shortcut}"
-msgstr "Avaa navigaatio {shortcut}"
+msgid "Open minutes overlay"
+msgstr "Avaa minuuttien peitekerros"
+
+msgid "Open months overlay"
+msgstr "Avaa kuukausien peitekerros"
+
+msgid "Open navigation"
+msgstr "Avaa navigaatio"
+
+msgid "Open seconds overlay"
+msgstr "Avaa sekuntien peitekerros"
 
 msgid "Open sidebar"
 msgstr "Avaa sivupalkki"
+
+msgid "Open time picker"
+msgstr "Avaa aikavalitsin"
+
+msgid "Open years overlay"
+msgstr "Avaa vuosien peitekerros"
 
 msgid "Options"
 msgstr "Valinnat"
@@ -282,35 +422,42 @@ msgstr "Salasana on turvallinen"
 msgid "Pause slideshow"
 msgstr "Keskeytä diaesitys"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "keskeytetty"
+
 msgid "People & Body"
-msgstr "Ihmiset & keho"
+msgstr "Ihmiset ja keho"
 
-msgid "Pick a date"
-msgstr "Valitse päivä"
-
-msgid "Pick a date and a time"
-msgstr "Valitse päivä ja kellonaika"
-
-msgid "Pick a month"
-msgstr "Valitse kuukausi"
-
-msgid "Pick a time"
-msgstr "Valitse kellonaika"
-
-msgid "Pick a week"
-msgstr "Valitse viikko"
-
-msgid "Pick a year"
-msgstr "Valitse vuosi"
+msgid "Pick"
+msgstr "Valitse"
 
 msgid "Pick an emoji"
 msgstr "Valitse emoji"
 
-msgid "Please select a time zone:"
-msgstr "Valitse aikavyöhyke:"
+msgid "Pick file"
+msgstr "Valitse tiedosto"
+
+msgid "Pick files"
+msgstr "Valitse tiedostot"
+
+msgid "Pick folder"
+msgstr "Valitse kansio"
+
+msgid "Please choose a date"
+msgstr "Valitse päivä"
 
 msgid "Previous"
 msgstr "Edellinen"
+
+msgid "Previous month"
+msgstr "Edellinen kuukausi"
+
+msgid "Previous year"
+msgstr "Edellinen vuosi"
+
+msgid "Profile of {user}"
+msgstr "Käyttäjän {user} profiili"
 
 msgid "Provider icon"
 msgstr "Palveluntarjoajan kuvake"
@@ -340,6 +487,9 @@ msgstr "Tallenna muutokset"
 msgid "Search"
 msgstr "Etsi"
 
+msgid "Search …"
+msgstr "Hae …"
+
 msgid "Search emoji"
 msgstr "Etsi emojia"
 
@@ -348,9 +498,6 @@ msgstr "Etsi aikavyöhykettä"
 
 msgid "Search results"
 msgstr "Hakutulokset"
-
-msgid "Search…"
-msgstr "Hae..."
 
 #. FOR TRANSLATORS: If possible in your language an even shorter version of 'a
 #. few seconds ago'
@@ -364,17 +511,45 @@ msgstr "sekunteja sitten"
 msgid "Select a tag"
 msgstr "Valitse tunniste"
 
+msgid "Select date"
+msgstr "Valitse päivä"
+
+msgid "Select date and time"
+msgstr "Valitse päivä ja kellonaika"
+
+msgid "Select month"
+msgstr "Valitse kuukausi"
+
 msgid "Select provider"
 msgstr "Valitse tarjoaja"
 
+msgid "Select time"
+msgstr "Valitse kellonaika"
+
+msgid "Select time range"
+msgstr "Valitse aikaväli"
+
+msgid "Select week"
+msgstr "Valitse viikko"
+
+msgid "Select year"
+msgstr "Valitse vuosi"
+
 msgid "Selected"
 msgstr "Valittu"
+
+msgid "Send message"
+msgstr "Lähetä viesti"
 
 msgid "Settings"
 msgstr "Asetukset"
 
 msgid "Settings navigation"
 msgstr "Asetusten navigointi"
+
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Shift"
 
 msgid "Show details"
 msgstr "Näytä yksityiskohdat"
@@ -395,7 +570,14 @@ msgid "Smart Picker"
 msgstr "Älykäs valitsin"
 
 msgid "Smileys & Emotion"
-msgstr "Hymiöt & tunteet"
+msgstr "Hymiöt ja tunteet"
+
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Välilyönti"
+
+msgid "Start call"
+msgstr "Aloita puhelu"
 
 msgid "Start slideshow"
 msgstr "Aloita diaesitys"
@@ -403,14 +585,33 @@ msgstr "Aloita diaesitys"
 msgid "Start typing to search"
 msgstr "Aloita kirjoittaminen hakeaksesi"
 
+msgid "Steps"
+msgstr "Vaiheet"
+
 msgid "Submit"
 msgstr "Lähetä"
+
+msgid "Switch AM/PM mode"
+msgstr "Vaihda AM/PM-tila"
 
 msgid "Symbols"
 msgstr "Symbolit"
 
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Time picker"
+msgstr "Aikavalitsin"
+
+msgid "Time zone"
+msgstr "Aikavyöhyke"
+
+msgid "Toggle overlay"
+msgstr "Näytä tai piilota peitekerros"
+
 msgid "Travel & Places"
-msgstr "Matkustus & kohteet"
+msgstr "Matkustus ja kohteet"
 
 msgid "Type to search for existing projects"
 msgstr "Kirjoita etsiäksesi olemassaolevia projekteja"
@@ -424,15 +625,51 @@ msgstr "Ryhmää ei voi hakea"
 msgid "Undo changes"
 msgstr "Kumoa muutokset"
 
+msgid "Upload file"
+msgstr "Lähetä tiedosto"
+
+msgid "Upload files"
+msgstr "Lähetä tiedostoja"
+
+msgid "Upload folder"
+msgstr "Lähetä kansio"
+
+msgid "Upload from device"
+msgstr "Lähetä laitteelta"
+
+msgid "Upload progress"
+msgstr "Lähetyksen edistyminen"
+
+msgid "Uploading …"
+msgstr "Lähetetään…"
+
 msgid "User status: {status}"
 msgstr "Käyttäjän tila: {status}"
 
+msgid "View profile"
+msgstr "Näytä profiili"
+
 msgid "View team"
 msgstr "Näytä tiimi"
+
+msgid "W"
+msgstr "Vk"
 
 #. TRANSLATORS: A color name for RGB(211, 169, 103)
 msgid "Whiskey"
 msgstr "Viski"
 
+msgid "White"
+msgstr "Valkoinen"
+
+msgid "Widget height"
+msgstr "Pienoissovelluksen korkeus"
+
 msgid "Write a message …"
-msgstr "Kirjoita viesti…"
+msgstr "Kirjoita viesti …"
+
+msgid "Year picker"
+msgstr "Vuosivalitsin"
+
+msgid "Year picker overlay"
+msgstr "Vuosivalitsimen peitekerros"

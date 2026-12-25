@@ -1,11 +1,11 @@
-# 
 # Translators:
-# John Molakvoæ <skjnldsv@protonmail.com>, 2024
-# Roger Knutsen, 2024
+# Joas Schilling, 2025
+# Runar Ingebrigtsen <runar@rin.no>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Roger Knutsen, 2024\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Norwegian Bokmål (Norway) (https://app.transifex.com/nextcloud/teams/64236/nb_NO/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: nb_NO\n"
@@ -36,6 +36,10 @@ msgstr "Aktiviteter"
 msgid "Add to a project"
 msgstr "Legge til i et prosjekt"
 
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
+
 msgid "Animals & Nature"
 msgstr "Dyr og natur"
 
@@ -44,6 +48,11 @@ msgstr "Enhver lenke"
 
 msgid "Anything shared with the same group of people will show up here"
 msgstr "Alt som er delt med den samme gruppen vil vises her"
+
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "setter sammen"
 
 msgid "Avatar of {displayName}"
 msgstr "Avataren til {displayName}"
@@ -61,6 +70,9 @@ msgstr "Tilbake"
 msgid "Back to provider selection"
 msgstr "Tilbake til leverandørvalg"
 
+msgid "Black"
+msgstr "Svart"
+
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
 msgstr "Blå fiolett"
@@ -72,8 +84,17 @@ msgstr "Boston blå"
 msgid "busy"
 msgstr "opptatt"
 
+msgid "Calendar icon"
+msgstr "Kalenderikon"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
 msgid "Cancel changes"
 msgstr "Avbryt endringer"
+
+msgid "Cancel uploads"
+msgstr "Avbryt opplastninger"
 
 msgid "Change name"
 msgstr "Endre navn"
@@ -90,6 +111,9 @@ msgstr "Tøm merket"
 msgid "Clear text"
 msgstr "Fjern tekst"
 
+msgid "Clear value"
+msgstr "Tøm verdien"
+
 msgid "Close"
 msgstr "Lukk"
 
@@ -102,11 +126,17 @@ msgstr "Lukk sidepanel"
 msgid "Close Smart Picker"
 msgstr "Lukk Smart Velger"
 
+msgid "Close time Picker"
+msgstr "Lukk tidsvelger"
+
 msgid "Collapse menu"
 msgstr "Skjul meny"
 
 msgid "Color picker"
 msgstr "Fargevelger"
+
+msgid "Completed"
+msgstr "Fullført"
 
 msgid "Confirm changes"
 msgstr "Bekreft endringer"
@@ -114,11 +144,40 @@ msgstr "Bekreft endringer"
 msgid "Connect items to a project to make them easier to find"
 msgstr "Koble elementer til et prosjekt for å gjøre det enklere å finne dem"
 
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Copy to clipboard"
+msgstr "Kopier til utklippstavlen"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ctrl"
+
 msgid "Custom"
 msgstr "Tilpasset"
 
 msgid "Dark skin tone"
 msgstr "Mørk hudtone"
+
+msgid "Datepicker input"
+msgstr "Datovelgerfelt"
+
+msgid "Datepicker menu"
+msgstr "Datovelgermeny"
+
+msgid "Decrement hours"
+msgstr "Reduser timer"
+
+msgid "Decrement minutes"
+msgstr "Reduser minutter"
+
+msgid "Decrement seconds"
+msgstr "Reduser sekunder"
+
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "Delete"
 
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
@@ -130,14 +189,26 @@ msgstr "Opphev valg {option}"
 msgid "do not disturb"
 msgstr "ikke forstyrr"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Rediger {label}"
+
 msgid "Edit item"
 msgstr "Rediger"
+
+msgid "Edit profile"
+msgstr "Rediger profil"
 
 msgid "Emoji picker"
 msgstr "Emoji-velger"
 
 msgid "Enable interactive view"
 msgstr "Aktiver interaktiv visning"
+
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Enter"
 
 msgid "Enter link"
 msgstr "Skriv inn lenken"
@@ -149,8 +220,15 @@ msgstr ""
 "Feil ved henting av relaterte ressurser. Kontakt systemansvarlig hvis du har"
 " spørsmål."
 
-msgid "External documentation for {name}"
-msgstr "Ekstern dokumentasjon for {name}"
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "Estimerer …"
+
+msgid "External documentation"
+msgstr "Ekstern dokumentasjon"
 
 msgid "Failed to add the item to the project"
 msgstr "Kan ikke legge til elementet i prosjektet"
@@ -177,9 +255,6 @@ msgstr "Mat og drikke"
 msgid "Frequently used"
 msgstr "Ofte brukt"
 
-msgid "Global"
-msgstr "Global"
-
 msgid "Go back to the list"
 msgstr "Gå tilbake til listen"
 
@@ -192,11 +267,26 @@ msgstr "Skjul detaljer"
 msgid "Hide password"
 msgstr "Skjul passord"
 
+msgid "Increment hours"
+msgstr "Øk timer"
+
+msgid "Increment minutes"
+msgstr "Øk minutter"
+
+msgid "Increment seconds"
+msgstr "Øk sekunder"
+
+msgid "Invalid date"
+msgstr "Ugyldig dato"
+
 msgid "invisible"
 msgstr "usynlig"
 
 msgid "Keyboard navigation help"
 msgstr "Hjelp for tastaturnavigering"
+
+msgid "Keyboard shortcuts"
+msgstr "Tastatursnarveier"
 
 msgid "Light skin tone"
 msgstr "Lys hudtone"
@@ -206,7 +296,16 @@ msgstr "Last inn flere \"{options}\""
 
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
-msgstr "Laster inn..."
+msgstr "Laster …"
+
+msgid "Loading actions"
+msgstr "Laster handlinger"
+
+msgid "Loading profile"
+msgstr "Laster profil"
+
+msgid "Local time: {time}"
+msgstr "Lokal tid: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -221,11 +320,19 @@ msgstr "Middels lys hudtone"
 msgid "Medium skin tone"
 msgstr "Middels hudtone"
 
-msgid "Message limit of {count} characters reached"
-msgstr "Karakter begrensing {count} nådd i melding"
+msgid "Message limit of %n character reached"
+msgid_plural "Message limit of %n characters reached"
+msgstr[0] "Karaktergrense på %n tegn nådd"
+msgstr[1] "Karakterbegrensing %n nådd"
+
+msgid "Month picker"
+msgstr "Månedsvelger"
+
+msgid "Month picker overlay"
+msgstr "Månedsvelgeroverlegg"
 
 msgid "More items …"
-msgstr "Flere gjenstander..."
+msgstr "Flere gjenstander …"
 
 msgid "More options"
 msgstr "Flere alternativer"
@@ -233,11 +340,23 @@ msgstr "Flere alternativer"
 msgid "Neutral skin color"
 msgstr "Nøytral hudfarge"
 
+msgid "New"
+msgstr "Ny"
+
 msgid "Next"
 msgstr "Neste"
 
+msgid "Next month"
+msgstr "Neste måned"
+
+msgid "Next year"
+msgstr "Neste år"
+
 msgid "Nextcloud blue"
 msgstr "Nextcloud-blå"
+
+msgid "No color"
+msgstr "Ingen farge"
 
 msgid "No emoji found"
 msgstr "Fant ingen emoji"
@@ -247,6 +366,9 @@ msgstr "Finner ingen lenkeleverandør"
 
 msgid "No results"
 msgstr "Ingen resultater"
+
+msgid "Now"
+msgstr "Nå"
 
 msgid "Objects"
 msgstr "Objekter"
@@ -261,17 +383,35 @@ msgstr "Olivin"
 msgid "online"
 msgstr "tilkoblet"
 
+msgid "Open hours overlay"
+msgstr "Åpne timeoverlegg"
+
 msgid "Open link to \"{resourceName}\""
 msgstr "Åpne lenken til \"{resourceName}\""
 
 msgid "Open menu"
 msgstr "Åpne meny"
 
+msgid "Open minutes overlay"
+msgstr "Åpne minuttoverlegg"
+
+msgid "Open months overlay"
+msgstr "Åpne månedsoverlegg"
+
 msgid "Open navigation"
 msgstr "Åpne navigasjon"
 
+msgid "Open seconds overlay"
+msgstr "Åpne sekundoverlegg"
+
 msgid "Open sidebar"
 msgstr "Åpne sidefelt"
+
+msgid "Open time picker"
+msgstr "Åpne tidsvelger"
+
+msgid "Open years overlay"
+msgstr "Åpne årsoverlegg"
 
 msgid "Options"
 msgstr "Alternativer"
@@ -282,35 +422,42 @@ msgstr "Passordet er sikkert"
 msgid "Pause slideshow"
 msgstr "Pause lysbildefremvisning"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "pauset"
+
 msgid "People & Body"
 msgstr "Mennesker og kropp"
 
-msgid "Pick a date"
-msgstr "Velg en dato"
-
-msgid "Pick a date and a time"
-msgstr "Velg en dato og et tidspunkt"
-
-msgid "Pick a month"
-msgstr "Velg en måned"
-
-msgid "Pick a time"
-msgstr "Velg et tidspunkt"
-
-msgid "Pick a week"
-msgstr "Velg en uke"
-
-msgid "Pick a year"
-msgstr "Velg et år"
+msgid "Pick"
+msgstr "Velg"
 
 msgid "Pick an emoji"
 msgstr "Velg en emoji"
 
-msgid "Please select a time zone:"
-msgstr "Vennligst velg tidssone"
+msgid "Pick file"
+msgstr "Velg fil"
+
+msgid "Pick files"
+msgstr "Velg filer"
+
+msgid "Pick folder"
+msgstr "Velg mappe"
+
+msgid "Please choose a date"
+msgstr "Velg en dato"
 
 msgid "Previous"
 msgstr "Forrige"
+
+msgid "Previous month"
+msgstr "Forrige måned"
+
+msgid "Previous year"
+msgstr "Forrige år"
+
+msgid "Profile of {user}"
+msgstr "Profilen til {user}"
 
 msgid "Provider icon"
 msgstr "Leverandørikon"
@@ -340,6 +487,9 @@ msgstr "Lagre endringer"
 msgid "Search"
 msgstr "Søk"
 
+msgid "Search …"
+msgstr "Søk …"
+
 msgid "Search emoji"
 msgstr "Søk emoji"
 
@@ -348,9 +498,6 @@ msgstr "Søk etter tidssone"
 
 msgid "Search results"
 msgstr "Søkeresultater"
-
-msgid "Search…"
-msgstr "Søk..."
 
 #. FOR TRANSLATORS: If possible in your language an even shorter version of 'a
 #. few seconds ago'
@@ -364,17 +511,45 @@ msgstr "sekunder siden"
 msgid "Select a tag"
 msgstr "Velg en merkelapp"
 
+msgid "Select date"
+msgstr "Velg en dato"
+
+msgid "Select date and time"
+msgstr "Velg en dato og et tidspunkt"
+
+msgid "Select month"
+msgstr "Velg en måned"
+
 msgid "Select provider"
 msgstr "Velg leverandør"
 
+msgid "Select time"
+msgstr "Velg tidspunkt"
+
+msgid "Select time range"
+msgstr "Velg tidsspenn"
+
+msgid "Select week"
+msgstr "Velg uke"
+
+msgid "Select year"
+msgstr "Velg år"
+
 msgid "Selected"
 msgstr "Valgt"
+
+msgid "Send message"
+msgstr "Send melding"
 
 msgid "Settings"
 msgstr "Innstillinger"
 
 msgid "Settings navigation"
 msgstr "Navigasjonsinstillinger"
+
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Shift"
 
 msgid "Show details"
 msgstr "Vis detaljer"
@@ -397,17 +572,43 @@ msgstr "Smart Velger"
 msgid "Smileys & Emotion"
 msgstr "Smilefjes og følelser"
 
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Space"
+
+msgid "Start call"
+msgstr "Start samtale"
+
 msgid "Start slideshow"
 msgstr "Start lysbildefremvisning"
 
 msgid "Start typing to search"
 msgstr "Start å skrive for å søke"
 
+msgid "Steps"
+msgstr "Trinn"
+
 msgid "Submit"
 msgstr "Send"
 
+msgid "Switch AM/PM mode"
+msgstr "Bytt AM/PM-modus"
+
 msgid "Symbols"
 msgstr "Symboler"
+
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tabulator"
+
+msgid "Time picker"
+msgstr "Tidsvelger"
+
+msgid "Time zone"
+msgstr "Tidssone"
+
+msgid "Toggle overlay"
+msgstr "Vis/skjul overlegg"
 
 msgid "Travel & Places"
 msgstr "Reise og steder"
@@ -424,15 +625,51 @@ msgstr "Kunne ikke søke i gruppen"
 msgid "Undo changes"
 msgstr "Tilbakestill endringer"
 
+msgid "Upload file"
+msgstr "Last opp fil"
+
+msgid "Upload files"
+msgstr "Last opp filer"
+
+msgid "Upload folder"
+msgstr "Last opp mappe"
+
+msgid "Upload from device"
+msgstr "Last opp fra enhet"
+
+msgid "Upload progress"
+msgstr "Fremdrift, opplasting"
+
+msgid "Uploading …"
+msgstr "Laster opp …"
+
 msgid "User status: {status}"
 msgstr "Brukerstatus: {status}"
 
+msgid "View profile"
+msgstr "Vis profil"
+
 msgid "View team"
 msgstr "Se lag"
+
+msgid "W"
+msgstr "U"
 
 #. TRANSLATORS: A color name for RGB(211, 169, 103)
 msgid "Whiskey"
 msgstr "Whiskey"
 
+msgid "White"
+msgstr "Hvit"
+
+msgid "Widget height"
+msgstr "Widget-høyde"
+
 msgid "Write a message …"
-msgstr "Skriv en melding..."
+msgstr "Skriv en melding …"
+
+msgid "Year picker"
+msgstr "Årsvelger"
+
+msgid "Year picker overlay"
+msgstr "Årsvelgeroverlegg"
