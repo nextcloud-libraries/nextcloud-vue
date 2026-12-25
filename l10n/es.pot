@@ -1,13 +1,12 @@
-# 
 # Translators:
-# John Molakvoæ <skjnldsv@protonmail.com>, 2023
-# FranciscoFJ <dev-ooo@satel-sa.com>, 2023
-# Next Cloud <nextcloud.translator.es@cgj.es>, 2023
-# Julio C. Ortega, 2024
+# Joas Schilling, 2025
+# FranciscoFJ <dev-ooo@satel-sa.com>, 2025
+# Javier Llorente <javier@opensuse.org>, 2025
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Julio C. Ortega, 2024\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/nextcloud/teams/64236/es/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
@@ -32,11 +31,15 @@ msgstr "Acapulco"
 msgid "Actions"
 msgstr "Acciones"
 
-msgid "Actions for item with name \"{name}\""
-msgstr "Acciones para el ítem con nombre \"{name}\""
-
 msgid "Activities"
 msgstr "Actividades"
+
+msgid "Add to a project"
+msgstr "Agregar a un proyecto"
+
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
 
 msgid "Animals & Nature"
 msgstr "Animales y naturaleza"
@@ -48,6 +51,11 @@ msgid "Anything shared with the same group of people will show up here"
 msgstr ""
 "Cualquier cosa que esté compartida con el mismo grupo de personas se "
 "mostrará aquí"
+
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "ensamblando"
 
 msgid "Avatar of {displayName}"
 msgstr "Avatar de {displayName}"
@@ -65,6 +73,9 @@ msgstr "Atrás"
 msgid "Back to provider selection"
 msgstr "Volver a la selección de proveedor"
 
+msgid "Black"
+msgstr "Negro"
+
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
 msgstr "Violeta Azul"
@@ -76,8 +87,17 @@ msgstr "Azul Boston"
 msgid "busy"
 msgstr "ocupado"
 
+msgid "Calendar icon"
+msgstr "Icono de calendario"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
 msgid "Cancel changes"
 msgstr "Cancelar cambios"
+
+msgid "Cancel uploads"
+msgstr "Cancelar subidas"
 
 msgid "Change name"
 msgstr "Cambiar nombre"
@@ -94,6 +114,9 @@ msgstr "Limpiar selección"
 msgid "Clear text"
 msgstr "Limpiar texto"
 
+msgid "Clear value"
+msgstr "Borrar valor"
+
 msgid "Close"
 msgstr "Cerrar"
 
@@ -106,20 +129,58 @@ msgstr "Cerrar barra lateral"
 msgid "Close Smart Picker"
 msgstr "Cerrar selector inteligente"
 
+msgid "Close time Picker"
+msgstr "Cerrar selector de hora"
+
 msgid "Collapse menu"
 msgstr "Ocultar menú"
 
 msgid "Color picker"
 msgstr "Selector de color"
 
+msgid "Completed"
+msgstr "Completado"
+
 msgid "Confirm changes"
 msgstr "Confirmar cambios"
+
+msgid "Connect items to a project to make them easier to find"
+msgstr "Conecte elementos a un proyecto para encontrarlos más fácilmente"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Copy to clipboard"
+msgstr "Copiar al portapapeles"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ctrl"
 
 msgid "Custom"
 msgstr "Personalizado"
 
 msgid "Dark skin tone"
 msgstr "Tono de piel obscuro"
+
+msgid "Datepicker input"
+msgstr "Campo del selector de fecha"
+
+msgid "Datepicker menu"
+msgstr "Menú del selector de fecha"
+
+msgid "Decrement hours"
+msgstr "Disminuir horas"
+
+msgid "Decrement minutes"
+msgstr "Disminuir minutos"
+
+msgid "Decrement seconds"
+msgstr "Disminuir segundos"
+
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "Supr"
 
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
@@ -131,8 +192,16 @@ msgstr "Deseleccionar {option}"
 msgid "do not disturb"
 msgstr "no molestar"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Editar {label}"
+
 msgid "Edit item"
 msgstr "Editar elemento"
+
+msgid "Edit profile"
+msgstr "Editar perfil"
 
 msgid "Emoji picker"
 msgstr "Selector de emojis"
@@ -140,8 +209,12 @@ msgstr "Selector de emojis"
 msgid "Enable interactive view"
 msgstr "Habilitar vista interactiva"
 
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Intro"
+
 msgid "Enter link"
-msgstr "Ingrese enlace"
+msgstr "Introduzca enlace"
 
 msgid ""
 "Error getting related resources. Please contact your system administrator if"
@@ -150,8 +223,24 @@ msgstr ""
 "Error al obtener recursos relacionados. Por favor, contacte a su "
 "administrador del sistema si tiene alguna pregunta."
 
-msgid "External documentation for {name}"
-msgstr "Documentación externa para {name}"
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "Esc"
+
+msgid "Estimating …"
+msgstr "Calculando …"
+
+msgid "External documentation"
+msgstr "Documentación externa"
+
+msgid "Failed to add the item to the project"
+msgstr "No se pudo añadir el elemento al proyecto"
+
+msgid "Failed to create a project"
+msgstr "No se pudo crear un proyecto"
+
+msgid "Failed to rename the project"
+msgstr "No se pudo renombrar el proyecto"
 
 msgid "Favorite"
 msgstr "Favorito"
@@ -169,17 +258,29 @@ msgstr "Comida y bebida"
 msgid "Frequently used"
 msgstr "Usado con frecuencia"
 
-msgid "Global"
-msgstr "Global"
-
 msgid "Go back to the list"
 msgstr "Volver a la lista"
 
 msgid "Gold"
 msgstr "Oro"
 
+msgid "Hide details"
+msgstr "Ocultar detalles"
+
 msgid "Hide password"
 msgstr "Ocultar contraseña"
+
+msgid "Increment hours"
+msgstr "Aumentar horas"
+
+msgid "Increment minutes"
+msgstr "Aumentar minutos"
+
+msgid "Increment seconds"
+msgstr "Aumentar segundos"
+
+msgid "Invalid date"
+msgstr "Fecha no válida"
 
 msgid "invisible"
 msgstr "invisible"
@@ -187,11 +288,27 @@ msgstr "invisible"
 msgid "Keyboard navigation help"
 msgstr "Ayuda de navegación del teclado"
 
+msgid "Keyboard shortcuts"
+msgstr "Atajos de teclado"
+
 msgid "Light skin tone"
 msgstr "Tono de piel claro"
 
 msgid "Load more \"{options}\""
 msgstr "Cargar más \"{options}\""
+
+#. TRANSLATORS: The button is in a loading state
+msgid "Loading …"
+msgstr "Cargando …"
+
+msgid "Loading actions"
+msgstr "Cargando acciones"
+
+msgid "Loading profile"
+msgstr "Cargando perfil"
+
+msgid "Local time: {time}"
+msgstr "Hora local: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -206,11 +323,20 @@ msgstr "Tono de piel medio claro"
 msgid "Medium skin tone"
 msgstr "Tono de piel medio"
 
-msgid "Message limit of {count} characters reached"
-msgstr "Se ha alcanzado el límite de {count} caracteres en el mensaje"
+msgid "Message limit of %n character reached"
+msgid_plural "Message limit of %n characters reached"
+msgstr[0] "Se alcanzó el límite de %n carácter del mensaje"
+msgstr[1] "Se alcanzó el límite de %n caracteres del mensaje"
+msgstr[2] "Se alcanzó el límite de %n caracteres del mensaje"
+
+msgid "Month picker"
+msgstr "Selector de mes"
+
+msgid "Month picker overlay"
+msgstr "Superposición del selector de mes"
 
 msgid "More items …"
-msgstr "Más ítems ..."
+msgstr "Más elementos …"
 
 msgid "More options"
 msgstr "Más opciones"
@@ -218,11 +344,23 @@ msgstr "Más opciones"
 msgid "Neutral skin color"
 msgstr "Color de piel neutral"
 
+msgid "New"
+msgstr "Nuevo"
+
 msgid "Next"
 msgstr "Siguiente"
 
+msgid "Next month"
+msgstr "Mes siguiente"
+
+msgid "Next year"
+msgstr "Año siguiente"
+
 msgid "Nextcloud blue"
 msgstr "Azul Nextcloud"
+
+msgid "No color"
+msgstr "Sin color"
 
 msgid "No emoji found"
 msgstr "No se encontró ningún emoji"
@@ -232,6 +370,9 @@ msgstr "No se encontró ningún proveedor de enlaces"
 
 msgid "No results"
 msgstr " Ningún resultado"
+
+msgid "Now"
+msgstr "Ahora"
 
 msgid "Objects"
 msgstr "Objetos"
@@ -246,17 +387,35 @@ msgstr "Olivino"
 msgid "online"
 msgstr "en línea"
 
+msgid "Open hours overlay"
+msgstr "Abrir superposición de horas"
+
 msgid "Open link to \"{resourceName}\""
 msgstr "Abrir enlace a \"{resourceName}\""
 
 msgid "Open menu"
 msgstr "Abrir menú"
 
+msgid "Open minutes overlay"
+msgstr "Abrir superposición de minutos"
+
+msgid "Open months overlay"
+msgstr "Abrir superposición de meses"
+
 msgid "Open navigation"
 msgstr "Abrir navegación"
 
+msgid "Open seconds overlay"
+msgstr "Abrir superposición de segundos"
+
 msgid "Open sidebar"
 msgstr "Abrir barra lateral"
+
+msgid "Open time picker"
+msgstr "Abrir selector de hora"
+
+msgid "Open years overlay"
+msgstr "Abrir superposición de años"
 
 msgid "Options"
 msgstr "Opciones"
@@ -267,35 +426,42 @@ msgstr "La contraseña es segura"
 msgid "Pause slideshow"
 msgstr "Pausar la presentación "
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "pausado"
+
 msgid "People & Body"
 msgstr "Personas y Cuerpo"
 
-msgid "Pick a date"
-msgstr "Seleccione una fecha"
-
-msgid "Pick a date and a time"
-msgstr "Seleccione una fecha y hora"
-
-msgid "Pick a month"
-msgstr "Seleccione un mes"
-
-msgid "Pick a time"
-msgstr "Seleccione una hora"
-
-msgid "Pick a week"
-msgstr "Seleccione una semana"
-
-msgid "Pick a year"
-msgstr "Seleccione un año"
+msgid "Pick"
+msgstr "Elegir"
 
 msgid "Pick an emoji"
 msgstr "Elegir un emoji"
 
-msgid "Please select a time zone:"
-msgstr "Por favor elija un huso horario:"
+msgid "Pick file"
+msgstr "Elegir archivo"
+
+msgid "Pick files"
+msgstr "Elegir archivos"
+
+msgid "Pick folder"
+msgstr "Elegir carpeta"
+
+msgid "Please choose a date"
+msgstr "Elija una fecha"
 
 msgid "Previous"
 msgstr "Anterior"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "Previous year"
+msgstr "Año anterior"
+
+msgid "Profile of {user}"
+msgstr "Perfil de {user}"
 
 msgid "Provider icon"
 msgstr "Ícono del proveedor"
@@ -312,6 +478,9 @@ msgstr "Recursos relacionados"
 msgid "Related team resources"
 msgstr "Recursos de equipo relacionados"
 
+msgid "Rename project"
+msgstr "Renombrar proyecto"
+
 #. TRANSLATORS: A color name for RGB(191, 103, 139)
 msgid "Rosy brown"
 msgstr "Marrón rosáceo"
@@ -321,6 +490,9 @@ msgstr "Guardar cambios"
 
 msgid "Search"
 msgstr "Buscar"
+
+msgid "Search …"
+msgstr "Buscar …"
 
 msgid "Search emoji"
 msgstr "Buscar emoji"
@@ -343,17 +515,48 @@ msgstr "segundos atrás"
 msgid "Select a tag"
 msgstr "Seleccione una etiqueta"
 
+msgid "Select date"
+msgstr "Seleccionar fecha"
+
+msgid "Select date and time"
+msgstr "Seleccionar fecha y hora"
+
+msgid "Select month"
+msgstr "Seleccionar mes"
+
 msgid "Select provider"
 msgstr "Seleccione proveedor"
 
+msgid "Select time"
+msgstr "Seleccionar hora"
+
+msgid "Select time range"
+msgstr "Seleccionar intervalo de tiempo"
+
+msgid "Select week"
+msgstr "Seleccionar semana"
+
+msgid "Select year"
+msgstr "Seleccionar año"
+
 msgid "Selected"
 msgstr "Seleccionado"
+
+msgid "Send message"
+msgstr "Enviar mensaje"
 
 msgid "Settings"
 msgstr "Ajustes"
 
 msgid "Settings navigation"
 msgstr "Navegación de ajustes"
+
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Show details"
+msgstr "Mostrar detalles"
 
 msgid "Show password"
 msgstr "Mostrar contraseña"
@@ -373,20 +576,49 @@ msgstr "Selector inteligente"
 msgid "Smileys & Emotion"
 msgstr "Smileys y emoticonos"
 
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Espacio"
+
+msgid "Start call"
+msgstr "Comenzar llamada"
+
 msgid "Start slideshow"
 msgstr "Iniciar la presentación"
 
 msgid "Start typing to search"
 msgstr "Comience a escribir para buscar"
 
+msgid "Steps"
+msgstr "Pasos"
+
 msgid "Submit"
 msgstr "Enviar"
+
+msgid "Switch AM/PM mode"
+msgstr "Cambiar modo AM/PM"
 
 msgid "Symbols"
 msgstr "Símbolos"
 
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Time picker"
+msgstr "Selector de hora"
+
+msgid "Time zone"
+msgstr "Huso horario"
+
+msgid "Toggle overlay"
+msgstr "Mostrar u ocultar superposición"
+
 msgid "Travel & Places"
 msgstr "Viajes y lugares"
+
+msgid "Type to search for existing projects"
+msgstr "Escriba para buscar proyectos existentes"
 
 msgid "Type to search time zone"
 msgstr "Escriba para buscar un huso horario"
@@ -397,15 +629,51 @@ msgstr "No es posible buscar en el grupo"
 msgid "Undo changes"
 msgstr "Deshacer cambios"
 
+msgid "Upload file"
+msgstr "Subir archivo"
+
+msgid "Upload files"
+msgstr "Subir archivos"
+
+msgid "Upload folder"
+msgstr "Subir carpeta"
+
+msgid "Upload from device"
+msgstr "Subir desde dispositivo"
+
+msgid "Upload progress"
+msgstr "Progreso de la subida"
+
+msgid "Uploading …"
+msgstr "Subiendo …"
+
 msgid "User status: {status}"
 msgstr "Estatus del usuario: {status}"
 
+msgid "View profile"
+msgstr "Ver perfil"
+
 msgid "View team"
 msgstr "Ver equipo"
+
+msgid "W"
+msgstr "W"
 
 #. TRANSLATORS: A color name for RGB(211, 169, 103)
 msgid "Whiskey"
 msgstr "Whiskey"
 
+msgid "White"
+msgstr "Blanco"
+
+msgid "Widget height"
+msgstr "Altura del widget"
+
 msgid "Write a message …"
-msgstr "Escriba un mensaje ..."
+msgstr "Escribir un mensaje …"
+
+msgid "Year picker"
+msgstr "Selector de año"
+
+msgid "Year picker overlay"
+msgstr "Superposición del selector de año"
