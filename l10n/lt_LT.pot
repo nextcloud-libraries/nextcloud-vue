@@ -2,10 +2,11 @@
 # Joas Schilling, 2025
 # Moo, 2026
 # Modestas Girdzevicius <modestas.girdzevicius@gmail.com>, 2026
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: Modestas Girdzevicius <modestas.girdzevicius@gmail.com>, 2026\n"
+"Last-Translator: Andy Scherzinger <info@andy-scherzinger.de>, 2026\n"
 "Language-Team: Lithuanian (Lithuania) (https://app.transifex.com/nextcloud/teams/64236/lt_LT/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: lt_LT\n"
@@ -50,6 +51,11 @@ msgid "Anything shared with the same group of people will show up here"
 msgstr ""
 "Čia bus rodomi visi įrašai, kuriais pasidalinta su ta pačia žmonių grupe"
 
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "surinkimas"
+
 msgid "Avatar of {displayName}"
 msgstr "{displayName} avataras"
 
@@ -89,6 +95,9 @@ msgstr "Atsisakyti"
 msgid "Cancel changes"
 msgstr "Atsisakyti pakeitimų"
 
+msgid "Cancel uploads"
+msgstr "Atšaukti įkėlimus"
+
 msgid "Change name"
 msgstr "Pakeisti vardą"
 
@@ -127,6 +136,9 @@ msgstr "Suskleisti meniu"
 
 msgid "Color picker"
 msgstr "Spalvos parinkiklis"
+
+msgid "Completed"
+msgstr "Baigta"
 
 msgid "Confirm changes"
 msgstr "Patvirtinti pakeitimus"
@@ -179,8 +191,16 @@ msgstr "Panaikinkite {option} pasirinkimą"
 msgid "do not disturb"
 msgstr "netrukdyti"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Taisyti: {label}"
+
 msgid "Edit item"
 msgstr "Taisyti elementą"
+
+msgid "Edit profile"
+msgstr "Taisyti profilį"
 
 msgid "Emoji picker"
 msgstr "Emociukų parinkiklis"
@@ -205,6 +225,9 @@ msgstr ""
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
 msgstr "Išeiti"
+
+msgid "Estimating …"
+msgstr "Apskaičiuojama …"
 
 msgid "External documentation"
 msgstr "Išorinė dokumentacija"
@@ -255,6 +278,9 @@ msgstr "Padidinkite minutes"
 msgid "Increment seconds"
 msgstr "Padidinkite sekundes"
 
+msgid "Invalid date"
+msgstr "Netinkama data"
+
 msgid "invisible"
 msgstr "nematomas"
 
@@ -273,6 +299,15 @@ msgstr "Įkelti daugiau \"{options}\""
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "Įkeliama …"
+
+msgid "Loading actions"
+msgstr "Įkeliami veiksmai"
+
+msgid "Loading profile"
+msgstr "Įkeliamas profilis"
+
+msgid "Local time: {time}"
+msgstr "Vietinis laikas: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -308,6 +343,9 @@ msgstr "Daugiau parinkčių"
 
 msgid "Neutral skin color"
 msgstr "Neutrali odos spalva"
+
+msgid "New"
+msgstr "Naujas"
 
 msgid "Next"
 msgstr "Kitas"
@@ -388,6 +426,10 @@ msgstr "Slaptažodis yra saugus"
 msgid "Pause slideshow"
 msgstr "Pristabdyti skaidrių rodymą"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "sustabdyta"
+
 msgid "People & Body"
 msgstr "Žmonės ir kūnas"
 
@@ -417,6 +459,9 @@ msgstr "Ankstesnis mėnesis"
 
 msgid "Previous year"
 msgstr "Ankstesni metai"
+
+msgid "Profile of {user}"
+msgstr "{user} profilis"
 
 msgid "Provider icon"
 msgstr "Tiekėjo piktograma"
@@ -497,6 +542,9 @@ msgstr "Pasirinkti metus"
 msgid "Selected"
 msgstr "Pasirinkta"
 
+msgid "Send message"
+msgstr "Siųsti žinutę"
+
 msgid "Settings"
 msgstr "Nustatymai"
 
@@ -532,11 +580,17 @@ msgstr "Šypsenos ir emocijos"
 msgid "Space"
 msgstr "\"Space\""
 
+msgid "Start call"
+msgstr "Pradėti skambutį"
+
 msgid "Start slideshow"
 msgstr "Pradėti skaidrių rodymą"
 
 msgid "Start typing to search"
 msgstr "Rašykite norėdami atlikti paiešką"
+
+msgid "Steps"
+msgstr "Žingsniai"
 
 msgid "Submit"
 msgstr "Pateikti"
@@ -584,11 +638,20 @@ msgstr "Įkelti failus"
 msgid "Upload folder"
 msgstr "Įkelti aplanką"
 
+msgid "Upload from device"
+msgstr "Įkelti iš įrenginio"
+
+msgid "Upload progress"
+msgstr "Įkėlimo eiga"
+
 msgid "Uploading …"
 msgstr "Įkeliama  ..."
 
 msgid "User status: {status}"
 msgstr "Naudotojo būsena: {status}"
+
+msgid "View profile"
+msgstr "Peržiūrėti profilį"
 
 msgid "View team"
 msgstr "Peržiūrėti komandą"
@@ -602,6 +665,9 @@ msgstr "\"Whiskey\""
 
 msgid "White"
 msgstr "Balta"
+
+msgid "Widget height"
+msgstr "Valdiklio aukštis"
 
 msgid "Write a message …"
 msgstr "Rašyti žinutę  …"
