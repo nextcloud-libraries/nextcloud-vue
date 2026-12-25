@@ -48,6 +48,49 @@ describe('NcCheckboxRadioSwitch', () => {
 		expect(wrapper.findComponent({ name: 'NcCheckboxContent' }).find('#' + labelById).exists()).toBe(true)
 	})
 
+	it('does not set aria-labelledby when there is no default slot content', () => {
+		const wrapper = mount(NcCheckboxRadioSwitch, {
+			props: {
+				id: 'option-3',
+			},
+		})
+
+		expect(wrapper.find('input').attributes('aria-labelledby')).toBeUndefined()
+	})
+
+	it('does not set aria-labelledby when aria-label is set', () => {
+		const wrapper = mount(NcCheckboxRadioSwitch, {
+			props: {
+				id: 'test-id',
+				ariaLabel: 'My label',
+			},
+			slots: {
+				default: 'Test',
+			},
+		})
+
+		const input = wrapper.find('input')
+		expect(input.attributes('aria-labelledby')).toBeUndefined()
+		expect(input.attributes('aria-label')).toBe('My label')
+	})
+
+	it('sets aria-labelledby to an element that exists when default slot is given', () => {
+		const wrapper = mount(NcCheckboxRadioSwitch, {
+			props: {
+				id: 'option-3',
+			},
+			slots: {
+				default: 'Option 3',
+			},
+		})
+
+		const labelById = wrapper.find('input').attributes('aria-labelledby')
+		expect(labelById).toBeDefined()
+		const labelElement = wrapper.find('#' + labelById)
+		expect(labelElement.exists()).toBe(true)
+		expect(labelElement.text()).toBe('Option 3')
+	})
+
 	it('does not set id on button content', () => {
 		const wrapper = mount(NcCheckboxRadioSwitch, {
 			props: {
