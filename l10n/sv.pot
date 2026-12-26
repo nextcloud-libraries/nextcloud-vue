@@ -320,7 +320,7 @@ msgid "Medium light skin tone"
 msgstr "Medelljus hudton"
 
 msgid "Medium skin tone"
-msgstr "Medelljus hudton"
+msgstr "Medeltonad hud"
 
 msgid "Message limit of %n character reached"
 msgid_plural "Message limit of %n characters reached"
