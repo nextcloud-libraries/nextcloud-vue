@@ -133,7 +133,7 @@
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/vite-config": "^2.5.0",
     "@playwright/experimental-ct-vue": "^1.62.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/gettext-parser": "^9.0.0",
     "@types/node": "^26.6.12",
     "@types/webpack-env": "^1.18.8",
