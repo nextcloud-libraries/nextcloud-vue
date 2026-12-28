@@ -3,8 +3,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type { MountResult } from '@playwright/experimental-ct-vue'
+
 import { expect, test } from '@playwright/experimental-ct-vue'
 import NcDateTimePicker from '../../../../src/components/NcDateTimePicker/NcDateTimePicker.vue'
+import InModalStory from './InModal.story.vue'
 
 test('aria-label set on input element', async ({ mount, page }) => {
 	await mount(NcDateTimePicker, {
@@ -259,4 +262,91 @@ test('Shows no presets for a type that does not support them', async ({ mount, p
 	await page.getByRole('textbox').click()
 	await expect(page.getByRole('dialog', { name: 'Datepicker menu' })).toBeVisible()
 	await expect(page.getByRole('button', { name: 'Morning' })).toHaveCount(0)
+})
+
+test.describe('Menu in the body, picker in a modal', () => {
+	let component: MountResult<typeof InModalStory>
+	let modal: ReturnType<typeof component.getByRole>
+	let input: ReturnType<typeof component.getByRole>
+	let menu: ReturnType<typeof component.getByRole>
+
+	test.beforeEach(async ({ mount, page }) => {
+		component = await mount(InModalStory)
+		modal = page.getByRole('dialog', { name: 'My modal' })
+		input = page.getByRole('textbox', { name: 'Date' })
+		menu = page.getByRole('dialog', { name: 'Datepicker menu' })
+		// The modal traps the focus once it is shown
+		await expect(modal.locator(':focus')).toBeVisible()
+	})
+
+	test('Pick a date with the keyboard', async ({ page }) => {
+		await input.press('Enter')
+		await expect(menu).toBeVisible()
+
+		await page.keyboard.press('Tab')
+		await expect(menu.locator(':focus')).toBeVisible()
+		await menu.locator('[data-test-id="dp-2026-12-24"]').press('Enter')
+
+		await expect(menu).toBeHidden()
+		await expect(input).toHaveValue('Thu Dec 24 2026')
+		await expect(input).toBeFocused()
+	})
+
+	test('Escape only closes the menu after an arrow key changed the month', async ({ page }) => {
+		await input.press('Enter')
+		await menu.locator('[data-test-id="dp-2026-12-24"]').press('ArrowRight')
+		await expect(menu.getByRole('button', { name: 'Open months overlay' })).toHaveText('Jan')
+
+		await page.keyboard.press('Escape')
+
+		await expect(menu).toBeHidden()
+		await expect(input).toBeFocused()
+		await expect(modal).toBeVisible()
+	})
+
+	test('Go to the next month twice with the keyboard', async ({ page }) => {
+		await input.press('Enter')
+
+		await menu.getByRole('button', { name: 'Next month' }).press('Enter')
+		await page.keyboard.press('Enter')
+
+		await expect(menu.getByRole('button', { name: 'Open months overlay' })).toHaveText('Feb')
+	})
+
+	test('Tab closes the menu after its last element', async ({ page }) => {
+		await input.press('Enter')
+		await menu.getByRole('gridcell').last().focus()
+
+		await page.keyboard.press('Tab')
+
+		await expect(menu).toBeHidden()
+		await expect(modal.getByRole('button', { name: 'After' })).toBeFocused()
+	})
+
+	test('Escape only closes the menu after an hour was picked', async ({ page }) => {
+		await component.update({ props: { type: 'time' } })
+		await input.press('Enter')
+		await menu.getByRole('button', { name: 'Open hours overlay' }).click()
+		await menu.getByRole('gridcell', { name: '08' }).click()
+
+		await page.keyboard.press('Escape')
+
+		await expect(menu).toBeHidden()
+		await expect(input).toBeFocused()
+		await expect(modal).toBeVisible()
+	})
+
+	test('Escape only closes the menu while the list of months is open', async ({ page }) => {
+		// The library does not focus the list if a date can be typed
+		await component.update({ props: { typeable: true } })
+		await input.click()
+		await menu.getByRole('button', { name: 'Open months overlay' }).click()
+		await expect(menu.getByRole('gridcell', { name: 'Mar' })).toBeVisible()
+		await expect(menu.getByRole('button', { name: 'Open months overlay' })).toBeHidden()
+
+		await page.keyboard.press('Escape')
+
+		await expect(menu).toBeHidden()
+		await expect(modal).toBeVisible()
+	})
 })
