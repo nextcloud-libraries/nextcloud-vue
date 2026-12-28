@@ -164,8 +164,9 @@ export default {
 			return Math.round(this.resizedHeight ?? this.customWidgetHeight)
 		},
 
+		// A reference the viewer can't access has nothing to interact with
 		hasInteractiveView() {
-			return isWidgetRegistered(this.reference.richObjectType) && hasInteractiveView(this.reference.richObjectType)
+			return isWidgetRegistered(this.reference.richObjectType) && hasInteractiveView(this.reference.richObjectType) && this.reference.accessible
 		},
 
 		noAccess() {
