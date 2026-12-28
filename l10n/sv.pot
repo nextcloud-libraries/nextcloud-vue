@@ -637,7 +637,7 @@ msgid "Upload folder"
 msgstr "Ladda upp mapp"
 
 msgid "Upload from device"
-msgstr "Ladda upp från enhet"
+msgstr "Ladda upp från enheten"
 
 msgid "Upload progress"
 msgstr "Uppladdningsförlopp"
