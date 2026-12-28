@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type { FocusTrap } from 'focus-trap'
 import type { ContactsMenuAction } from './functions/contactsMenu/index.ts'
 
 declare global {
@@ -22,6 +23,7 @@ declare global {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		OCP: any
 		oc_userconfig?: { avatar?: { version?: number } }
+		_nc_focus_trap?: FocusTrap[]
 		_nc_vue_element_id?: number
 		_nc_contacts_menu_hooks: { [id: string]: ContactsMenuAction }
 	}
