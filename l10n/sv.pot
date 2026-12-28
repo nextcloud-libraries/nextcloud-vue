@@ -108,7 +108,7 @@ msgid "Clear search"
 msgstr "Rensa sökningen"
 
 msgid "Clear selected"
-msgstr "Rensa valda"
+msgstr "Avmarkera valda objekt"
 
 msgid "Clear text"
 msgstr "Rensa text"
@@ -224,7 +224,7 @@ msgstr ""
 
 #. TRANSLATORS: Escape key on keyboard
 msgid "Escape"
-msgstr "Esc"
+msgstr "Escape"
 
 msgid "Estimating …"
 msgstr "Beräknar …"
@@ -285,10 +285,10 @@ msgid "invisible"
 msgstr "osynlig"
 
 msgid "Keyboard navigation help"
-msgstr "Hjälp för tangentbordsnavigering"
+msgstr "Hjälp med tangentbordsnavigering"
 
 msgid "Keyboard shortcuts"
-msgstr "Kortkommandon"
+msgstr "Snabbtangenter"
 
 msgid "Light skin tone"
 msgstr "Ljus hudton"
