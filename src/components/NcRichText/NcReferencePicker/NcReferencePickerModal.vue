@@ -39,6 +39,7 @@
 				ref="referencePicker"
 				:initialProvider="initialProvider"
 				:focusOnCreate="focusOnCreate"
+				:contextText="contextText"
 				@providerSelected="onProviderSelect"
 				@submit="onSubmit"
 				@pick="onPick"
@@ -91,6 +92,15 @@ export default {
 		isInsideViewer: {
 			type: Boolean,
 			default: false,
+		},
+
+		/**
+		 * Text the picker was opened for, for example what the user wrote in front of the "/".
+		 * Custom picker elements receive it and can start from it.
+		 */
+		contextText: {
+			type: String,
+			default: undefined,
 		},
 	},
 

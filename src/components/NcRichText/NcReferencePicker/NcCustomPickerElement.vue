@@ -24,6 +24,14 @@ export default {
 			type: Object,
 			required: true,
 		},
+
+		/**
+		 * Text the picker was opened for, handed to the custom picker element
+		 */
+		contextText: {
+			type: String,
+			default: undefined,
+		},
 	},
 
 	emits: [
@@ -57,7 +65,11 @@ export default {
 				this.$refs.domElement.innerHTML = ''
 			}
 
-			const renderFunctionResult = renderCustomPickerElement(this.$refs.domElement, { providerId: this.provider.id, accessible: false })
+			const renderFunctionResult = renderCustomPickerElement(this.$refs.domElement, {
+				providerId: this.provider.id,
+				accessible: false,
+				contextText: this.contextText,
+			})
 			// this works whether renderCustomPickerElement returns a promise or a value
 			Promise.resolve(renderFunctionResult).then((result) => {
 				this.renderResult = result

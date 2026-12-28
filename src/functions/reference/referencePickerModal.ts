@@ -12,8 +12,10 @@ import { getProvider } from './providerHelper.js'
  *
  * @param providerId - Optional ID of initial selected provider
  * @param isInsideViewer - Should be true if this function is called while the Viewer is displayed
+ * @param contextText - Optional text the picker is opened for, for example what the user wrote in front of the "/".
+ *                      Custom picker elements receive it and can start from it.
  */
-export async function getLinkWithPicker(providerId?: string, isInsideViewer?: boolean): Promise<string> {
+export async function getLinkWithPicker(providerId?: string, isInsideViewer?: boolean, contextText?: string): Promise<string> {
 	const modalId = 'referencePickerModal'
 	const modalElement = document.createElement('div')
 	modalElement.id = modalId
@@ -24,6 +26,7 @@ export async function getLinkWithPicker(providerId?: string, isInsideViewer?: bo
 	const view = createApp(NcReferencePickerModal, {
 		initialProvider,
 		isInsideViewer,
+		contextText,
 		onCancel() {
 			view.unmount()
 			reject(new Error('User cancellation'))
@@ -49,8 +52,10 @@ export async function getLinkWithPicker(providerId?: string, isInsideViewer?: bo
  * @template T - Expected shape of the resolved reference, must include `link: string`
  * @param providerId - Optional ID of initial selected provider
  * @param isInsideViewer - Should be true if this function is called while the Viewer is displayed
+ * @param contextText - Optional text the picker is opened for, for example what the user wrote in front of the "/".
+ *                      Custom picker elements receive it and can start from it.
  */
-export async function getReferenceWithPicker<T extends { link: string }>(providerId?: string, isInsideViewer?: boolean): Promise<T> {
+export async function getReferenceWithPicker<T extends { link: string }>(providerId?: string, isInsideViewer?: boolean, contextText?: string): Promise<T> {
 	const modalId = 'referencePickerModal'
 	const modalElement = document.createElement('div')
 	modalElement.id = modalId
@@ -61,6 +66,7 @@ export async function getReferenceWithPicker<T extends { link: string }>(provide
 	const view = createApp(NcReferencePickerModal, {
 		initialProvider,
 		isInsideViewer,
+		contextText,
 		onCancel() {
 			view.unmount()
 			reject(new Error('User cancellation'))
