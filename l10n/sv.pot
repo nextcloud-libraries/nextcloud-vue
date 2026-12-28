@@ -429,7 +429,7 @@ msgid "paused"
 msgstr "pausad"
 
 msgid "People & Body"
-msgstr "Människor och kroppar"
+msgstr "Människor och kropp"
 
 msgid "Pick"
 msgstr "Välj"
@@ -468,7 +468,7 @@ msgid "Purple"
 msgstr "Lila"
 
 msgid "Raw link {options}"
-msgstr "Oformaterad länk {options}"
+msgstr "Rå länk {options}"
 
 msgid "Related resources"
 msgstr "Relaterade resurser"
@@ -594,7 +594,7 @@ msgid "Submit"
 msgstr "Skicka"
 
 msgid "Switch AM/PM mode"
-msgstr "Växla mellan AM och PM"
+msgstr "Växla mellan förmiddag och eftermiddag"
 
 msgid "Symbols"
 msgstr "Symboler"
