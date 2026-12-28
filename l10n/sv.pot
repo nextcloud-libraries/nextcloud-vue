@@ -49,7 +49,7 @@ msgid "Any link"
 msgstr "Valfri länk"
 
 msgid "Anything shared with the same group of people will show up here"
-msgstr "Allt som delas med samma grupp av personer visas här"
+msgstr "Allt som delas med samma grupp visas här"
 
 #. TRANSLATORS: State of the current upload - chunks of the uploaded files are
 #. being assembled into the final file
@@ -70,7 +70,7 @@ msgid "Back"
 msgstr "Tillbaka"
 
 msgid "Back to provider selection"
-msgstr "Tillbaka till leverantörsvalet"
+msgstr "Tillbaka till valet av leverantör"
 
 msgid "Black"
 msgstr "Svart"
@@ -138,7 +138,7 @@ msgid "Color picker"
 msgstr "Färgväljare"
 
 msgid "Completed"
-msgstr "Slutfört"
+msgstr "Slutförd"
 
 msgid "Confirm changes"
 msgstr "Bekräfta ändringar"
@@ -294,7 +294,7 @@ msgid "Light skin tone"
 msgstr "Ljus hudton"
 
 msgid "Load more \"{options}\""
-msgstr "Läs in fler \"{options}\""
+msgstr "Läs in fler ”{options}”"
 
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
