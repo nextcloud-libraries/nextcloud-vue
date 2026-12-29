@@ -241,6 +241,7 @@ const cleanSvg = computed(() => {
 			'icon-vue--directional': directional,
 			'icon-vue--inline': inline,
 		}"
+		:style="{ '--icon-svg-wrapper-size': iconSize }"
 		role="img">
 		<svg v-if="!cleanSvg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 			<path :d="path" />
@@ -273,10 +274,10 @@ const cleanSvg = computed(() => {
 
 	&:deep(svg) {
 		fill: currentColor;
-		width: v-bind('iconSize');
-		height: v-bind('iconSize');
-		max-width: v-bind('iconSize');
-		max-height: v-bind('iconSize');
+		width: var(--icon-svg-wrapper-size);
+		height: var(--icon-svg-wrapper-size);
+		max-width: var(--icon-svg-wrapper-size);
+		max-height: var(--icon-svg-wrapper-size);
 	}
 
 	&--directional:deep(svg:dir(rtl)) {

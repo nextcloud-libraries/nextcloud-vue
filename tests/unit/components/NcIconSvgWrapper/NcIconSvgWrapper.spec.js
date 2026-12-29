@@ -58,4 +58,16 @@ describe('NcIconSvgWrapper', () => {
 		const svg = wrapper.get('svg')
 		expect(svg.find('script').exists()).toBeFalsy()
 	})
+
+	it('should pass the size to the styles', async () => {
+		const wrapper = mountNcIconSvgWrapper({ svg: SVG_ICON })
+		const getSize = () => wrapper.element.style.getPropertyValue('--icon-svg-wrapper-size')
+		expect(getSize()).toBe('20px')
+
+		await wrapper.setProps({ size: 32 })
+		expect(getSize()).toBe('32px')
+
+		await wrapper.setProps({ size: 'auto' })
+		expect(getSize()).toBe('auto')
+	})
 })
