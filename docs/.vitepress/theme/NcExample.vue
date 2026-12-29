@@ -14,6 +14,8 @@ defineProps<{
 	code: string
 	/** The compiled example */
 	component: Component
+	/** Id of the example, used to scope its styles */
+	exampleId: string
 }>()
 
 // The REPL is only used in the browser, so it is not bundled for the server (SSR)
@@ -45,7 +47,7 @@ onErrorCaptured((err) => {
 			ref="repl"
 			:code="code"
 			@change="replState = $event" />
-		<div v-else class="nc-example__preview nc-example-scope vp-raw">
+		<div v-else class="nc-example__preview nc-example-scope vp-raw" :class="exampleId">
 			<div v-if="error" class="nc-example__error" role="alert">
 				{{ error.message }}
 			</div>
