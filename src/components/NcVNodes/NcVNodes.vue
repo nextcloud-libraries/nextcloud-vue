@@ -52,30 +52,10 @@ export default {
 ```
 </docs>
 
-<script setup lang="ts">
-import type { Slot, VNode } from 'vue'
+<script lang="ts">
+import type { PropType, Slot, SlotsType, VNode } from 'vue'
 
-const props = defineProps<{
-	/**
-	 * The vnodes to render
-	 */
-	vnodes?: VNode | VNode[]
-}>()
-
-const slots = defineSlots<{
-	/**
-	 * The content to render if no vnodes are given
-	 */
-	default?: Slot
-}>()
-
-/**
- * Render the given vnodes or the default slot
- */
-function render() {
-	const vnodes = props.vnodes || slots.default?.({})
-	return Array.isArray(vnodes) ? preferSingleVNode(vnodes) : vnodes
-}
+import { defineComponent } from 'vue'
 
 /**
  * Single root lets the parent scope id reach the element, like RouterLink custom
@@ -85,8 +65,32 @@ function render() {
 function preferSingleVNode(vnodes: VNode[]) {
 	return vnodes.length === 1 ? vnodes[0] : vnodes
 }
-</script>
 
-<template>
-	<component :is="render" />
-</template>
+export default defineComponent({
+	name: 'NcVNodes',
+
+	props: {
+		/**
+		 * The vnodes to render
+		 */
+		vnodes: {
+			type: [Array, Object] as PropType<VNode | VNode[]>,
+			default: undefined,
+		},
+	},
+
+	slots: Object as SlotsType<{
+		/**
+		 * The content to render if no vnodes are given
+		 */
+		default?: Slot
+	}>,
+
+	setup(props, { slots }) {
+		return () => {
+			const vnodes = props.vnodes || slots.default?.({})
+			return Array.isArray(vnodes) ? preferSingleVNode(vnodes) : vnodes
+		}
+	},
+})
+</script>
