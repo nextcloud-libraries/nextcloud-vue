@@ -461,6 +461,7 @@ export default {
 	beforeUnmount() {
 		this.clearFocusTrap()
 		this.clearEscapeStopPropagation()
+		this.skipFloatingVueAimingCheck()
 	},
 
 	methods: {
@@ -489,6 +490,17 @@ export default {
 			const triggerElements = triggerContainer.querySelectorAll('[data-popper-shown]')
 			for (const el of triggerElements) {
 				el.removeAttribute('aria-describedby')
+			}
+		},
+
+		/**
+		 * Skip the pointer aiming check that floating-vue runs when it hides a hover popover on unmount.
+		 * The check reads the layout, which forces a reflow for each popover, e.g. for every avatar in a long list.
+		 */
+		skipFloatingVueAimingCheck() {
+			const popper = this.$refs.popover?.$refs.popper
+			if (popper) {
+				popper.$_isAimingPopper = () => false
 			}
 		},
 
