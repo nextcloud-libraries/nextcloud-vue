@@ -111,7 +111,7 @@ msgid "Clear selected"
 msgstr "Avmarkera valda objekt"
 
 msgid "Clear text"
-msgstr "Rensa text"
+msgstr "Rensa markeringen"
 
 msgid "Clear value"
 msgstr "Rensa värdet"
@@ -314,10 +314,10 @@ msgid "Mariner"
 msgstr "Marinblå"
 
 msgid "Medium dark skin tone"
-msgstr "Medelmörk hudton"
+msgstr "Mörkt medeltonad hud"
 
 msgid "Medium light skin tone"
-msgstr "Medelljus hudton"
+msgstr "Ljust medeltonad hud"
 
 msgid "Medium skin tone"
 msgstr "Medeltonad hud"
