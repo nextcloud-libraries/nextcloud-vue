@@ -1100,6 +1100,11 @@ export default {
 					}).then(({ x, y }) => {
 						Object.assign(dropdownMenu.style, {
 							left: `${x}px`,
+							// Floating UI positions from the physical left edge.
+							// Clear any `right` (e.g. `inset-inline-start` resolving
+							// to `right: 0` in RTL), which would otherwise win over
+							// `left` and pin the menu to the viewport's right edge.
+							right: 'auto',
 							top: `${y}px`,
 							width: `${component.$refs.toggle.getBoundingClientRect().width}px`,
 						})
@@ -1633,11 +1638,14 @@ export default {
 	padding: 4px !important;
 
 	&--floating {
-		/* Fallback styles overidden by programmatically set inline styles */
+		/* Fallback styles overidden by programmatically set inline styles.
+		   Physical `left`, not `inset-inline-start`: Floating UI sets an
+		   inline `left`, and in RTL `inset-inline-start: 0` would also
+		   set `right: 0`, which wins over `left` when width is set. */
 		width: max-content;
 		position: absolute;
 		top: 0;
-		inset-inline-start: 0;
+		left: 0;
 
 		// Top placement: the menu is detached from the select (gap for the
 		// floating label), so it keeps a full border on all sides
