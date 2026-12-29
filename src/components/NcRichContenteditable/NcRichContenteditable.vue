@@ -161,9 +161,9 @@ export default {
 	computed: {
 		text() {
 			return this.message
-					.replace('@Test01', '{user-1}')
-					.replace('@Test02', '{user-2}')
-					.replace('@Test@User', '{user-3}')
+					.replace(/@"?Test01"?/, '{user-1}')
+					.replace(/@"?Test02"?/, '{user-2}')
+					.replace(/@"?Test@User"?/, '{user-3}')
 					.replace('@"Test Offline"', '{user-4}')
 					.replace('@"Test DND"', '{user-5}')
 		},
