@@ -332,7 +332,7 @@ import {
 } from '@nextcloud/l10n'
 import VueDatePicker from '@vuepic/vue-datepicker'
 import { parse } from 'date-fns/parse'
-import { computed, useTemplateRef, warn, watch, watchEffect } from 'vue'
+import { computed, ref, useTemplateRef, warn, watch, watchEffect } from 'vue'
 import NcIconSvgWrapper from '../NcIconSvgWrapper/NcIconSvgWrapper.vue'
 import NcTimezonePicker from '../NcTimezonePicker/NcTimezonePicker.vue'
 import { t } from '../../l10n.ts'
@@ -529,6 +529,7 @@ watchEffect(() => {
 
 const targetElement = useTemplateRef('target')
 const pickerInstance = useTemplateRef('picker')
+const isPickerOpen = ref(false)
 
 /**
  * Mapping of the model-value prop to the format expected by the library.
@@ -870,6 +871,17 @@ function cancelSelection() {
 }
 
 /**
+ * Let VueDatePicker dismiss its menu without also closing a containing modal.
+ *
+ * @param event - The Escape key event
+ */
+function onPickerEscape(event: KeyboardEvent) {
+	if (isPickerOpen.value && event.target instanceof HTMLInputElement && !event.isComposing) {
+		event.preventDefault()
+	}
+}
+
+/**
  * Calculate the min/max time restrictions based on the selected date(s) and provided min/max dates.
  */
 const calcMinMaxTime = computed(() => {
@@ -920,7 +932,7 @@ function sameDay(a: Date, b: Date): boolean {
 </script>
 
 <template>
-	<div class="vue-date-time-picker__wrapper">
+	<div class="vue-date-time-picker__wrapper" @keydown.esc.capture="onPickerEscape">
 		<!-- :readonly="dateFnsLocaleIsLoading" avoids discarding user input if the locale finishes loading after the user started input. -->
 		<VueDatePicker
 			ref="picker"
@@ -954,6 +966,8 @@ function sameDay(a: Date, b: Date): boolean {
 			:weekNumbers="showWeekNumber ? { type: 'iso' } : undefined"
 			:weekStart
 			v-bind="pickerType"
+			@open="isPickerOpen = true"
+			@closed="isPickerOpen = false"
 			@update:modelValue="onUpdateModelValue"
 			@blur="emit('blur')">
 			<template #action-buttons>

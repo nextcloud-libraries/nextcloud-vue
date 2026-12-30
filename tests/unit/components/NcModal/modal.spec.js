@@ -5,6 +5,8 @@
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { h } from 'vue'
+import NcDateTimePicker from '../../../../src/components/NcDateTimePicker/NcDateTimePicker.vue'
 import NcModal from '../../../../src/components/NcModal/NcModal.vue'
 import { getTrapStack } from '../../../../src/utils/focusTrap.ts'
 
@@ -69,6 +71,66 @@ describe('NcModal', () => {
 			mount(NcModal, { props: { container: null, name: 'modal', show: true }, global: { stubs: { transition } } })
 			await flushPromises()
 			expect(getTrapStack()).toHaveLength(1)
+		})
+
+		it('dismisses the date picker before closing the modal with Escape', async () => {
+			const wrapper = mount(NcModal, {
+				attachTo: document.body,
+				props: { container: null, name: 'modal', show: true },
+				global: { stubs: { transition } },
+				slots: { default: () => h(NcDateTimePicker, { modelValue: new Date(2026, 11, 29) }) },
+			})
+
+			try {
+				await flushPromises()
+				const input = wrapper.get('input')
+				input.element.focus()
+				await input.trigger('click')
+				await flushPromises()
+				expect(document.activeElement).toBe(input.element)
+				expect(document.querySelector('[aria-label="Datepicker menu"]')).not.toBeNull()
+				input.element.dispatchEvent(new KeyboardEvent('keydown', {
+					key: 'Escape',
+					bubbles: true,
+					cancelable: true,
+				}))
+				await flushPromises()
+				expect(document.querySelector('[aria-label="Datepicker menu"]')).toBeNull()
+				expect(wrapper.emitted('update:show')).toBeUndefined()
+
+				await input.trigger('keydown', { key: 'Escape' })
+				expect(wrapper.emitted('update:show')).toEqual([[false]])
+			} finally {
+				wrapper.unmount()
+			}
+		})
+
+		it.each([
+			{ context: 'when Escape reaches the modal', shouldClose: true },
+			{ context: 'when the input handles Escape', stopPropagation: true },
+			{ context: 'while composing text', isComposing: true },
+			{ context: 'when noClose is set', noClose: true },
+		])('handles Escape from a focused input $context', async ({ shouldClose, stopPropagation, isComposing, noClose }) => {
+			const wrapper = mount(NcModal, {
+				attachTo: document.body,
+				props: { container: null, name: 'modal', show: true, noClose },
+				global: { stubs: { transition } },
+				slots: { default: '<input aria-label="Filter files">' },
+			})
+
+			try {
+				await flushPromises()
+				const input = wrapper.get('input')
+				input.element.focus()
+				expect(document.activeElement).toBe(input.element)
+				if (stopPropagation) {
+					input.element.addEventListener('keydown', (event) => event.stopPropagation(), { once: true })
+				}
+				await input.trigger('keydown', { key: 'Escape', isComposing })
+				expect(wrapper.emitted('update:show')).toEqual(shouldClose ? [[false]] : undefined)
+			} finally {
+				wrapper.unmount()
+			}
 		})
 	})
 
