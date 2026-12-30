@@ -8,6 +8,7 @@
 
 import { expect, test } from '@playwright/experimental-ct-vue'
 import NcRichText from '../../../../src/components/NcRichText/NcRichText.vue'
+import NcUserBubble from '../../../../src/components/NcUserBubble/NcUserBubble.vue'
 
 test.describe('XML-like text (escaped and unescaped)', () => {
 	const TEST = '<span>text</span> &lt;span&gt;text&lt;/span&gt;'
@@ -718,5 +719,135 @@ test.describe('tables', () => {
 		await expect(component.locator('th')).toHaveCount(3)
 		await expect(component.locator('tr')).toHaveCount(3)
 		await expect(component.locator('td')).toHaveCount(6)
+	})
+})
+
+test.describe('mixed direction markdown', () => {
+	const TEST = [
+		'English first line',
+		'',
+		'وهذا سطر عربي يجب أن يكون من اليمين إلى اليسار.',
+		'',
+		'# عنوان عربي',
+		'',
+		'- English item',
+		'- عنصر عربي في القائمة',
+		'',
+		'> اقتباس عربي يجب أن يبدأ من اليمين.',
+		'',
+		'```js',
+		'const x = "code stays LTR"',
+		'```',
+	].join('\n')
+
+	test('each block picks its own direction', async ({ mount }) => {
+		const component = await mount(NcRichText, {
+			props: {
+				text: TEST,
+				useExtendedMarkdown: true,
+			},
+		})
+
+		const arabicParagraph = component.getByText('وهذا سطر عربي')
+		await expect(arabicParagraph).toHaveCSS('unicode-bidi', 'plaintext')
+
+		const arabicHeading = component.getByRole('heading', { name: 'عنوان عربي' })
+		await expect(arabicHeading).toHaveCSS('unicode-bidi', 'plaintext')
+
+		const list = component.locator('ul')
+		await expect(list).toHaveAttribute('dir', 'auto')
+		await expect(list).toHaveCSS('direction', 'ltr')
+
+		const arabicItem = component.locator('li', { hasText: 'عنصر عربي' })
+		await expect(arabicItem).not.toHaveAttribute('dir', 'auto')
+		await expect(arabicItem).toHaveCSS('direction', 'ltr')
+		await expect(arabicItem).toHaveCSS('unicode-bidi', 'normal')
+
+		const arabicQuote = component.locator('blockquote')
+		await expect(arabicQuote).toHaveAttribute('dir', 'auto')
+		await expect(arabicQuote).toHaveCSS('direction', 'rtl')
+
+		await expect(component.locator('pre')).toHaveCSS('direction', 'ltr')
+	})
+
+	test('nested lists inherit the top list direction', async ({ mount }) => {
+		const component = await mount(NcRichText, {
+			props: {
+				text: '- عنصر عربي أول\n  - English nested item\n  - عنصر متداخل',
+				useExtendedMarkdown: true,
+			},
+		})
+
+		const topList = component.locator('ul').first()
+		await expect(topList).toHaveAttribute('dir', 'auto')
+		await expect(topList).toHaveCSS('direction', 'rtl')
+
+		const nestedList = component.locator('li > ul')
+		await expect(nestedList).not.toHaveAttribute('dir', 'auto')
+		await expect(nestedList).toHaveCSS('direction', 'rtl')
+		await expect(nestedList.locator('li').first()).toHaveCSS('direction', 'rtl')
+	})
+
+	test('placeholders do not define the list direction', async ({ mount }) => {
+		const component = await mount(NcRichText, {
+			props: {
+				text: '- {user-1} كتب هذا العنصر العربي أولًا\n\nSeparator paragraph\n\n- {name} كتب هذا العنصر العربي أيضًا',
+				arguments: {
+					'user-1': {
+						component: NcUserBubble,
+						props: { displayName: 'Test01', user: 'Test01' },
+					},
+					name: 'John',
+				},
+				useExtendedMarkdown: true,
+			},
+		})
+
+		// Both placeholders are English, but the Arabic content after
+		// them decides the direction of each list
+		const lists = component.locator('ul')
+		await expect(lists).toHaveCount(2)
+		await expect(lists.nth(0)).toHaveCSS('direction', 'rtl')
+		await expect(lists.nth(1)).toHaveCSS('direction', 'rtl')
+
+		// The string placeholder resolves its own direction instead
+		await expect(component.locator('span[dir="auto"]', { hasText: 'John' })).toHaveCSS('direction', 'ltr')
+	})
+
+	test('a list inside a blockquote defines the quote direction', async ({ mount }) => {
+		const component = await mount(NcRichText, {
+			props: {
+				text: '> - عنصر عربي داخل الاقتباس\n> - English quoted item',
+				useExtendedMarkdown: true,
+			},
+		})
+
+		// Only the outermost element resolves the direction: the quote
+		// follows the Arabic list content, the list itself inherits
+		const quote = component.locator('blockquote')
+		await expect(quote).toHaveAttribute('dir', 'auto')
+		await expect(quote).toHaveCSS('direction', 'rtl')
+
+		const list = component.locator('blockquote > ul')
+		await expect(list).not.toHaveAttribute('dir', 'auto')
+		await expect(list).toHaveCSS('direction', 'rtl')
+		await expect(list.locator('li').first()).toHaveCSS('direction', 'rtl')
+	})
+
+	test('a blockquote inside a list inherits the list direction', async ({ mount }) => {
+		const component = await mount(NcRichText, {
+			props: {
+				text: '- English item\n- Second item\n  > اقتباس عربي متداخل داخل القائمة',
+				useExtendedMarkdown: true,
+			},
+		})
+
+		const list = component.locator('ul')
+		await expect(list).toHaveAttribute('dir', 'auto')
+		await expect(list).toHaveCSS('direction', 'ltr')
+
+		const quote = component.locator('blockquote')
+		await expect(quote).not.toHaveAttribute('dir', 'auto')
+		await expect(quote).toHaveCSS('direction', 'ltr')
 	})
 })
