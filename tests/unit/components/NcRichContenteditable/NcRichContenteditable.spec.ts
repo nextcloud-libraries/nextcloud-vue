@@ -74,6 +74,21 @@ describe('NcRichContenteditable', () => {
 		expect(wrapper.emitted('paste')).toHaveLength(1)
 	})
 
+	it('should not let the autocompletion handle pasted input', async () => {
+		const { contentEditable, wrapper } = mountNcRichContenteditable()
+		// Registered after the component's own listeners, like Tribute.js does on attach
+		const lateListener = vi.fn()
+		contentEditable().element.addEventListener('input', lateListener)
+
+		contentEditable().element.innerHTML = '/path/to/file'
+		contentEditable().element.dispatchEvent(new InputEvent('input', { inputType: 'insertFromPaste', bubbles: true }))
+		expect(lateListener).not.toHaveBeenCalled()
+		expect(wrapper.emitted('update:modelValue')).toBeDefined()
+
+		contentEditable().element.dispatchEvent(new InputEvent('input', { inputType: 'insertText', bubbles: true }))
+		expect(lateListener).toHaveBeenCalledOnce()
+	})
+
 	it('should emit "submit" on Enter', async () => {
 		const { contentEditable, inputValue, wrapper } = mountNcRichContenteditable()
 
