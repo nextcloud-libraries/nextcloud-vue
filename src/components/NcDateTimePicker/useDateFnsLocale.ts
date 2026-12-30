@@ -26,7 +26,8 @@ export function resetDateFnsLocaleCache(): void {
 
 /**
  * Try to load the corresponding locale from date-fns for {@link getCanonicalLocale()}.
- * Fall back to {@link enUS} while loading, if the requested locale does not exist or could not be loaded.
+ * Without an exact match load the closest locale of the same language and script.
+ * Fall back to {@link enUS} while loading, if no such locale exists or could not be loaded.
  */
 export default function useDateFnsLocale(): { isLoading: Ref<boolean>, locale: Ref<Locale> } {
 	const localeCode = getCanonicalLocale()
@@ -68,21 +69,71 @@ export default function useDateFnsLocale(): { isLoading: Ref<boolean>, locale: R
  * @param localeCode Locale code (e.g, "nl-BE")
  */
 async function loadDateFnsLocale(localeCode: string): Promise<Locale> {
+	const dateFnsLocaleCode = findDateFnsLocaleCode(localeCode)
+	if (dateFnsLocaleCode === undefined) {
+		logger.warn('Found no locale to load.', { localeCode })
+		return FALLBACK_LOCALE
+	}
+
+	if (dateFnsLocaleCode === FALLBACK_LOCALE.code) {
+		return FALLBACK_LOCALE
+	}
+
+	try {
+		return await loader[dateFnsLocaleCode]()
+	} catch (error) {
+		logger.warn('Failed to load locale.', { localeCode: dateFnsLocaleCode, error })
+		return FALLBACK_LOCALE
+	}
+}
+
+/**
+ * Find the date-fns locale closest to the given locale code.
+ * Only locales of the same language and script are considered (e.g., "zh-CN" for "zh-Hans-SG", but not "zh-TW").
+ * Among those prefer the locale of the same region (e.g., "zh-TW" for "zh-Hant-TW"),
+ * then the locale whose dates and times `Intl` formats most alike (e.g., "en-GB" for "en-NL").
+ *
+ * @param localeCode Locale code (e.g, "zh-Hans-CN")
+ */
+function findDateFnsLocaleCode(localeCode: string): string | undefined {
 	if (localeCode in loader) {
-		try {
-			return await loader[localeCode]()
-		} catch (error) {
-			logger.warn('Failed to load locale.', { localeCode, error })
-			return FALLBACK_LOCALE
-		}
+		return localeCode
 	}
 
-	if (localeCode.includes('-')) {
-		// Try without region
-		const shortLocale = localeCode.split('-')[0]
-		return loadDateFnsLocale(shortLocale)
+	let requestedLocale: Intl.Locale
+	try {
+		requestedLocale = new Intl.Locale(localeCode).maximize()
+	} catch {
+		return undefined
 	}
 
-	logger.warn('Found no locale to load.', { localeCode })
-	return FALLBACK_LOCALE
+	const requestedFormats = getIntlFormats(localeCode)
+	const candidates = [FALLBACK_LOCALE.code, ...Object.keys(loader)]
+		.map((code) => ({ code, locale: new Intl.Locale(code).maximize() }))
+		.filter(({ locale }) => locale.language === requestedLocale.language && locale.script === requestedLocale.script)
+		.map(({ code, locale }) => ({
+			code,
+			isSameRegion: locale.baseName === requestedLocale.baseName,
+			matchingFormats: getIntlFormats(code).filter((format, index) => format === requestedFormats[index]).length,
+		}))
+		// On a tie prefer the less specific locale, like "de" over "de-AT" for "de-CH"
+		.sort((a, b) => Number(b.isSameRegion) - Number(a.isSameRegion)
+			|| b.matchingFormats - a.matchingFormats
+			|| a.code.length - b.code.length
+			|| a.code.localeCompare(b.code))
+
+	return candidates[0]?.code
+}
+
+/**
+ * Format a sample date and time with the styles the picker uses by default.
+ *
+ * @param localeCode Locale code (e.g, "en-GB")
+ */
+function getIntlFormats(localeCode: string): string[] {
+	const sampleDate = new Date(Date.UTC(2026, 10, 19, 13, 30))
+	return [
+		new Intl.DateTimeFormat(localeCode, { dateStyle: 'medium', timeZone: 'UTC' }).format(sampleDate),
+		new Intl.DateTimeFormat(localeCode, { timeStyle: 'short', timeZone: 'UTC' }).format(sampleDate),
+	]
 }
