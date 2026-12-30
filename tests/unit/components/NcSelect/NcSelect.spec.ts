@@ -230,4 +230,74 @@ describe('NcSelect', () => {
 			expect(wrapper.find('#sel-helper-text').classes()).toContain('select__helper-text--success')
 		})
 	})
+
+	describe('aria attributes of the app', () => {
+		it('merges aria-describedby with the id of the helper text on the combobox', () => {
+			const wrapper = mount(NcSelect, {
+				props: { inputLabel: 'Label', options, inputId: 'sel', helperText: 'Pick your favourite' },
+				attrs: { 'aria-describedby': 'description error' },
+			})
+
+			expect(wrapper.find('[role="combobox"]').attributes('aria-describedby')).toBe('sel-helper-text description error')
+			expect(wrapper.attributes('aria-describedby')).toBeUndefined()
+		})
+
+		it('passes aria-describedby to the combobox without helper text', () => {
+			const wrapper = mount(NcSelect, {
+				props: { inputLabel: 'Label', options },
+				attrs: { 'aria-describedby': 'description' },
+			})
+
+			expect(wrapper.find('[role="combobox"]').attributes('aria-describedby')).toBe('description')
+		})
+
+		it('passes aria-invalid, aria-errormessage and aria-required to the combobox', () => {
+			const wrapper = mount(NcSelect, {
+				props: { inputLabel: 'Label', options },
+				attrs: { 'aria-invalid': 'true', 'aria-errormessage': 'error', 'aria-required': 'true' },
+			})
+
+			const combobox = wrapper.find('[role="combobox"]')
+			expect(combobox.attributes('aria-invalid')).toBe('true')
+			expect(combobox.attributes('aria-errormessage')).toBe('error')
+			expect(combobox.attributes('aria-required')).toBe('true')
+			expect(wrapper.attributes('aria-invalid')).toBeUndefined()
+			expect(wrapper.attributes('aria-errormessage')).toBeUndefined()
+			expect(wrapper.attributes('aria-required')).toBeUndefined()
+		})
+
+		it('marks the combobox as invalid in the error state', async () => {
+			const wrapper = mount(NcSelect, {
+				props: { inputLabel: 'Label', options },
+			})
+
+			expect(wrapper.find('[role="combobox"]').attributes('aria-invalid')).toBeUndefined()
+
+			await wrapper.setProps({ error: true })
+			expect(wrapper.find('[role="combobox"]').attributes('aria-invalid')).toBe('true')
+		})
+
+		it('keeps other attributes on the root element', () => {
+			const wrapper = mount(NcSelect, {
+				props: { inputLabel: 'Label', options },
+				attrs: { class: 'custom-class', 'data-test': 'select', 'aria-invalid': 'true' },
+			})
+
+			expect(wrapper.classes()).toContain('custom-class')
+			expect(wrapper.classes()).toContain('nc-select')
+			expect(wrapper.attributes('data-test')).toBe('select')
+			expect(wrapper.find('[role="combobox"]').attributes('data-test')).toBeUndefined()
+		})
+
+		it('updates the attributes when they change', async () => {
+			const wrapper = mount(NcSelect, {
+				props: { inputLabel: 'Label', options },
+				attrs: { 'data-test': 'select' },
+			})
+
+			await wrapper.setProps({ 'data-test': 'changed', 'aria-invalid': 'true' })
+			expect(wrapper.attributes('data-test')).toBe('changed')
+			expect(wrapper.find('[role="combobox"]').attributes('aria-invalid')).toBe('true')
+		})
+	})
 })
