@@ -8,6 +8,8 @@ In general it is recommended to use the native date picker (see `NcDateTimePicke
 But some use cases are not covered by the native date selector, like selecting ranges or selecting a timezone.
 For those cases this component can be used.
 
+The attributes `aria-invalid`, `aria-required` and `required` are set on the input instead of the root element.
+
 ### General examples
 ```vue
 <template>
@@ -332,7 +334,7 @@ import {
 } from '@nextcloud/l10n'
 import VueDatePicker from '@vuepic/vue-datepicker'
 import { parse } from 'date-fns/parse'
-import { computed, useTemplateRef, warn, watch, watchEffect } from 'vue'
+import { computed, useAttrs, useTemplateRef, warn, watch, watchEffect } from 'vue'
 import NcIconSvgWrapper from '../NcIconSvgWrapper/NcIconSvgWrapper.vue'
 import NcTimezonePicker from '../NcTimezonePicker/NcTimezonePicker.vue'
 import { t } from '../../l10n.ts'
@@ -350,6 +352,8 @@ export interface NcDateTimePickerPreset {
 	/** The date, or for a range picker the start and end date, the preset selects */
 	value: Date | [Date, Date]
 }
+
+defineOptions({ inheritAttrs: false })
 
 /**
  * The preselected IANA time zone ID for the time zone picker,
@@ -853,6 +857,30 @@ const ariaLabels = computed(() => ({
 	yearPicker: (overlay: boolean) => overlay ? t('Year picker overlay') : t('Year picker'),
 }))
 
+const attrs = useAttrs()
+
+/**
+ * Attributes of the app that the date picker library can set on its input, instead of the root element.
+ */
+const INPUT_ATTRIBUTES = ['aria-invalid', 'aria-required', 'required']
+
+const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs)
+	.filter(([key]) => !INPUT_ATTRIBUTES.includes(key))))
+
+const isInvalid = computed(() => isAriaStateSet(attrs['aria-invalid']))
+
+const isRequired = computed(() => isAriaStateSet(attrs['aria-required'])
+	|| (attrs.required !== undefined && attrs.required !== false))
+
+/**
+ * Whether an ARIA state attribute is set to a value other than false.
+ *
+ * @param value - Value of the attribute
+ */
+function isAriaStateSet(value: unknown): boolean {
+	return value !== undefined && value !== null && value !== false && value !== '' && value !== 'false'
+}
+
 /**
  * Select the current value.
  * This is used by the confirmation button if `confirmation` was set.
@@ -920,7 +948,7 @@ function sameDay(a: Date, b: Date): boolean {
 </script>
 
 <template>
-	<div class="vue-date-time-picker__wrapper">
+	<div class="vue-date-time-picker__wrapper" v-bind="rootAttrs">
 		<!-- :readonly="dateFnsLocaleIsLoading" avoids discarding user input if the locale finishes loading after the user started input. -->
 		<VueDatePicker
 			ref="picker"
@@ -938,6 +966,8 @@ function sameDay(a: Date, b: Date): boolean {
 			:formatLocale="dateFnsLocale"
 			:is24
 			:readonly="dateFnsLocaleIsLoading"
+			:required="isRequired"
+			:state="isInvalid ? false : undefined"
 			:minDate="calcMinMaxTime.minDate"
 			:maxDate="calcMinMaxTime.maxDate"
 			:minTime="calcMinMaxTime.minTime"
