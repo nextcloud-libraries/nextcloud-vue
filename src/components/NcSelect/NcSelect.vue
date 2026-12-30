@@ -377,6 +377,43 @@ export default {
 </style>
 ```
 
+### Description and error message outside the select
+
+The attributes `aria-describedby`, `aria-errormessage`, `aria-invalid` and `aria-required` are set on the combobox input instead of the root element.
+`aria-describedby` is merged with the helper text, and the `error` prop also sets `aria-invalid`.
+
+```vue
+<template>
+	<div>
+		<p id="select-description">The team that reviews your request.</p>
+		<NcSelect v-model="value"
+			input-label="Team"
+			:options="options"
+			aria-describedby="select-description select-error"
+			aria-errormessage="select-error"
+			:aria-invalid="value === null ? 'true' : undefined" />
+		<p v-if="value === null" id="select-error" class="error">Select a team.</p>
+	</div>
+</template>
+
+<script>
+export default {
+	data() {
+		return {
+			options: ['Design', 'Engineering', 'Support'],
+			value: null,
+		}
+	},
+}
+</script>
+
+<style>
+.error {
+	color: var(--color-text-error);
+}
+</style>
+```
+
 ### No wrap example
 
 The `noWrap` prop is set to `true` and the `max-width` of the multiselect
@@ -497,7 +534,7 @@ export default {
 			'select--legacy': isLegacy,
 			'select--no-wrap': noWrap,
 		}"
-		v-bind="propsToForward"
+		v-bind="{ ...rootAttrs, ...propsToForward }"
 		@search="search = $event"
 		@update:modelValue="$emit('update:modelValue', $event)">
 		<template v-if="multiple && !labelOutside && inputLabel" #header>
@@ -533,7 +570,10 @@ export default {
 				:readonly="attributes.readonly"
 				:autocomplete="attributes.autocomplete"
 				:aria-label="attributes['aria-label']"
-				:aria-describedby="[attributes['aria-describedby'], helperText ? `${inputId}-helper-text` : null].filter(Boolean).join(' ') || undefined"
+				:aria-describedby="[attributes['aria-describedby'], helperText ? `${inputId}-helper-text` : null, $attrs['aria-describedby']].filter(Boolean).join(' ') || undefined"
+				:aria-errormessage="$attrs['aria-errormessage']"
+				:aria-invalid="$attrs['aria-invalid'] ?? (error || undefined)"
+				:aria-required="$attrs['aria-required']"
 				:aria-autocomplete="attributes['aria-autocomplete']"
 				:aria-controls="attributes['aria-controls']"
 				:aria-owns="attributes['aria-owns']"
@@ -631,6 +671,11 @@ import { t } from '../../l10n.ts'
 import { createElementId } from '../../utils/createElementId.ts'
 import { isLegacy } from '../../utils/legacy.ts'
 
+/**
+ * Attributes of the app that describe the combobox, so they are set on the input instead of the root element.
+ */
+const INPUT_ATTRIBUTES = ['aria-describedby', 'aria-errormessage', 'aria-invalid', 'aria-required']
+
 export default {
 	name: 'NcSelect',
 
@@ -642,6 +687,8 @@ export default {
 		NcTextField,
 		VueSelect,
 	},
+
+	inheritAttrs: false,
 
 	props: {
 		// Add VueSelect props to $props
@@ -1141,6 +1188,11 @@ export default {
 				label: this.localLabel,
 			}
 			return propsToForward
+		},
+
+		rootAttrs() {
+			return Object.fromEntries(Object.entries(this.$attrs)
+				.filter(([key]) => !INPUT_ATTRIBUTES.includes(key)))
 		},
 	},
 
