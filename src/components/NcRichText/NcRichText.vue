@@ -577,6 +577,32 @@ export default {
 				.value
 		},
 
+		/**
+		 * Remove dir="auto" from nested lists and quotes
+		 *
+		 * Only the outermost list or quote resolves the direction from
+		 * its content. A nested element with dir="auto" is skipped when
+		 * the parent searches for its first strong character, so the
+		 * parent would fall back to the inherited direction instead of
+		 * following the nested content. Nested elements inherit the
+		 * direction resolved by their outermost ancestor.
+		 *
+		 * @param {unknown} node - VNode, array of VNodes or text
+		 */
+		removeNestedDirAuto(node) {
+			if (Array.isArray(node)) {
+				node.forEach((child) => this.removeNestedDirAuto(child))
+				return
+			}
+			if (!node || typeof node !== 'object') {
+				return
+			}
+			if (['ul', 'ol', 'blockquote'].includes(String(node.type)) && node.props) {
+				delete node.props.dir
+			}
+			this.removeNestedDirAuto(node.children)
+		},
+
 		createElement(type, props, key) {
 			// Modified code from vue/jsx-runtime
 			if (key) {
@@ -592,6 +618,20 @@ export default {
 				// Levelling down headings to start from <h4>
 				if (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(String(type))) {
 					type = `h${Math.min(+String(type)[1] + 3, 6)}`
+				}
+
+				// Lists and quotes carry markers, checkboxes and a border
+				// that follow the direction property, so let them resolve
+				// their direction from their content. Only the outermost
+				// list or quote does so: nested ones inherit its
+				// direction, otherwise their content would be ignored
+				// when the parent resolves its own direction. A list
+				// resolves as one unit: its items must not split by
+				// direction. Other blocks are covered by
+				// unicode-bidi: plaintext.
+				if (['ul', 'ol', 'blockquote'].includes(String(type))) {
+					this.removeNestedDirAuto(children)
+					props.dir = 'auto'
 				}
 
 				let nestedNode = null
@@ -670,19 +710,24 @@ export default {
 				return h(type, props, children)
 			}
 
+			// Placeholders must not define the direction of the
+			// surrounding block: dir="auto" resolves their own
+			// direction from their content and excludes them from the
+			// parent's first strong character search
 			const placeholder = this.arguments[type.slice(1)]
 			if (!placeholder) {
-				return h('span', { ...props, class: 'rich-text--fallback' }, [`{${type.slice(1)}}`])
+				return h('span', { ...props, dir: 'auto', class: 'rich-text--fallback' }, [`{${type.slice(1)}}`])
 			}
 
 			if (!placeholder.component) {
-				return h('span', { ...props }, [placeholder])
+				return h('span', { ...props, dir: 'auto' }, [placeholder])
 			}
 
 			return h(
 				(typeof placeholder.component === 'string') ? resolveComponent(placeholder.component) : placeholder.component,
 				{
 					...props,
+					dir: 'auto',
 					...placeholder.props,
 					class: 'rich-text--component',
 				},
@@ -738,6 +783,33 @@ export default {
 	h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre {
 		margin-top: 0;
 		margin-block-end: 1em;
+	}
+
+	// Let each block pick its own direction from its first strong
+	// character, so mixed LTR/RTL content renders per block instead
+	// of inheriting one direction for the whole text. The code block
+	// wrapper is excluded: code always renders LTR (see pre below).
+	p:not(.rich-text__code-block),
+	blockquote,
+	h1, h2, h3, h4, h5, h6 {
+		unicode-bidi: plaintext;
+		text-align: start;
+	}
+
+	// A list resolves its direction as one unit (dir="auto" on the
+	// list element): items, their paragraphs and nested lists match
+	// the parent list instead of splitting by item direction.
+	ul, ol {
+		text-align: start;
+	}
+
+	li,
+	li ul,
+	li ol,
+	li p:not(.rich-text__code-block) {
+		direction: inherit;
+		unicode-bidi: normal;
+		text-align: start;
 	}
 
 	h1, h2, h3, h4, h5, h6 {
