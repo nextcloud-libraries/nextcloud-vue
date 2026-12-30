@@ -245,7 +245,7 @@ onUnmounted(stopSwipe)
 useHotKey('Escape', (event) => {
 	const trapStack = getTrapStack()
 	// Only close the most recent focus trap modal
-	if (focusTrap && trapStack.at(-1) === focusTrap && !event.isComposing) {
+	if (focusTrap && trapStack.at(-1) === focusTrap && !event.isComposing && !event.defaultPrevented) {
 		close()
 	}
 }, { allowInModal: true, allowInInput: true })
