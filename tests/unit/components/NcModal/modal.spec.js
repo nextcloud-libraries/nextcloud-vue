@@ -70,6 +70,23 @@ describe('NcModal', () => {
 			await flushPromises()
 			expect(getTrapStack()).toHaveLength(1)
 		})
+
+		it('is not activated when the modal is unmounted before it has faded in', async () => {
+			let afterEnter
+			const slowTransition = {
+				emits: ['afterEnter'],
+				mounted() {
+					afterEnter = () => this.$.vnode.props.onAfterEnter()
+				},
+				render() {
+					return this.$slots.default()
+				},
+			}
+			const wrapper = mount(NcModal, { props: { container: null, name: 'modal', show: true }, global: { stubs: { transition: slowTransition } } })
+			wrapper.unmount()
+			await expect(afterEnter()).resolves.toBeUndefined()
+			expect(getTrapStack()).toHaveLength(0)
+		})
 	})
 
 	describe('the name in the header', () => {

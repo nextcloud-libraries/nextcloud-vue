@@ -404,9 +404,14 @@ async function useFocusTrap() {
 	// wait until all children are mounted and available in the DOM before focusTrap can be added
 	await nextTick()
 
+	// `v-show` makes the transition persisted, so it also ends after the modal was unmounted while fading in
+	if (!maskElement.value) {
+		return
+	}
+
 	const options: FocusTrapOptions = {
 		allowOutsideClick: true,
-		fallbackFocus: maskElement.value!,
+		fallbackFocus: maskElement.value,
 		trapStack: getTrapStack(),
 		// Esc can be used without stop in content or additionalTrapElements where it should not deactivate modal's focus trap.
 		// Focus trap is deactivated on modal close anyway.
@@ -414,7 +419,7 @@ async function useFocusTrap() {
 		setReturnFocus: props.setReturnFocus,
 	}
 	// Init focus trap
-	focusTrap = createFocusTrap([maskElement.value!, ...props.additionalTrapElements], options)
+	focusTrap = createFocusTrap([maskElement.value, ...props.additionalTrapElements], options)
 	focusTrap.activate()
 }
 
