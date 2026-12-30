@@ -435,7 +435,7 @@ function handleEsc(): void {
 }
 
 // Put the toggle behind NcAppSidebar on small screens
-@media only screen and (max-width: $breakpoint-small-mobile) {
+@media only screen and (max-width: $breakpoint-small-mobile - 1px) {
 	.app-navigation {
 		z-index: 1400;
 	}
