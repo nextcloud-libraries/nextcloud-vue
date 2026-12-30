@@ -1,11 +1,13 @@
-# 
 # Translators:
 # Joas Schilling, 2025
 # artur25 <arturdiogo1997@hotmail.com>, 2025
+# Sara Pestana, 2026
+# Luis Filipe Teixeira <lufilte@gmail.com>, 2026
+# Ricardo Simões <xmcorporation@gmail.com>, 2026
 # 
 msgid ""
 msgstr ""
-"Last-Translator: artur25 <arturdiogo1997@hotmail.com>, 2025\n"
+"Last-Translator: Ricardo Simões <xmcorporation@gmail.com>, 2026\n"
 "Language-Team: Portuguese (Portugal) (https://app.transifex.com/nextcloud/teams/64236/pt_PT/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: pt_PT\n"
@@ -36,6 +38,10 @@ msgstr "Atividades"
 msgid "Add to a project"
 msgstr "Adicionar a um projeto"
 
+#. TRANSLATORS: Alt key on keyboard (Windows/Linux)
+msgid "Alt"
+msgstr "Alt"
+
 msgid "Animals & Nature"
 msgstr "Animais e Natureza"
 
@@ -45,6 +51,11 @@ msgstr "Qualquer hiperligação"
 msgid "Anything shared with the same group of people will show up here"
 msgstr ""
 "Qualquer coisa partilhada com o mesmo grupo de pessoas irá aparecer aqui"
+
+#. TRANSLATORS: State of the current upload - chunks of the uploaded files are
+#. being assembled into the final file
+msgid "assembling"
+msgstr "montagem"
 
 msgid "Avatar of {displayName}"
 msgstr "Avatar de {displayName}"
@@ -61,6 +72,9 @@ msgstr "Anterior"
 
 msgid "Back to provider selection"
 msgstr "Voltar à seleção de fornecedor"
+
+msgid "Black"
+msgstr "Preto"
 
 #. TRANSLATORS: A color name for RGB(91, 100, 179)
 msgid "Blue Violet"
@@ -81,6 +95,9 @@ msgstr "Cancelar"
 
 msgid "Cancel changes"
 msgstr "Cancelar alterações"
+
+msgid "Cancel uploads"
+msgstr "Cancelar envios"
 
 msgid "Change name"
 msgstr "Alterar nome"
@@ -121,11 +138,24 @@ msgstr "Ocultar menu"
 msgid "Color picker"
 msgstr "seletor de cores"
 
+msgid "Completed"
+msgstr "Concluído"
+
 msgid "Confirm changes"
 msgstr "Confirmar alterações"
 
 msgid "Connect items to a project to make them easier to find"
 msgstr "Ligar itens a um projeto para serem mais facilmente encontrados"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Copy to clipboard"
+msgstr "Copiar para a área de transferência"
+
+#. TRANSLATORS: Ctrl key on keyboard (Windows/Linux)
+msgid "Ctrl"
+msgstr "Ctrl"
 
 msgid "Custom"
 msgstr "Personalizado"
@@ -148,6 +178,10 @@ msgstr "Diminuir minutos"
 msgid "Decrement seconds"
 msgstr "Diminuir segundos"
 
+#. TRANSLATORS: Delete key on keyboard
+msgid "Delete"
+msgstr "Eliminar"
+
 #. TRANSLATORS: A color name for RGB(136, 85, 168)
 msgid "Deluge"
 msgstr "Deluge"
@@ -158,14 +192,26 @@ msgstr "Desmarcar {option}"
 msgid "do not disturb"
 msgstr "não incomodar"
 
+#. TRANSLATORS: {label} is the field's label, e.g. "Device name". Read by
+#. screen readers on the button that opens the input.
+msgid "Edit {label}"
+msgstr "Editar {label}"
+
 msgid "Edit item"
 msgstr "Editar item"
+
+msgid "Edit profile"
+msgstr "Editar perfil"
 
 msgid "Emoji picker"
 msgstr "seletor de emoji"
 
 msgid "Enable interactive view"
 msgstr "Ativar vista interativa"
+
+#. TRANSLATORS: Enter key on keyboard
+msgid "Enter"
+msgstr "Enter"
 
 msgid "Enter link"
 msgstr "Inserir hiperligação"
@@ -177,8 +223,15 @@ msgstr ""
 "Erro ao obter os recursos relacionados. Por favor, contacte o administrador "
 "do sistema se tiver quaisquer  perguntas."
 
-msgid "External documentation for {name}"
-msgstr "Documentação externa para {name}"
+#. TRANSLATORS: Escape key on keyboard
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Estimating …"
+msgstr "A estimar …"
+
+msgid "External documentation"
+msgstr "Documentação externa"
 
 msgid "Failed to add the item to the project"
 msgstr "Não foi possível adicionar item ao projeto"
@@ -205,10 +258,6 @@ msgstr "Comida e Bebida"
 msgid "Frequently used"
 msgstr "Mais utilizados"
 
-#. TRANSLATORS: This refers to global timezones in the timezone picker
-msgid "Global"
-msgstr "Global"
-
 msgid "Go back to the list"
 msgstr "Voltar para a lista"
 
@@ -230,11 +279,17 @@ msgstr "Aumentar minutos"
 msgid "Increment seconds"
 msgstr "Aumentar segundos"
 
+msgid "Invalid date"
+msgstr "Data inválida"
+
 msgid "invisible"
 msgstr "invisível"
 
 msgid "Keyboard navigation help"
 msgstr "Ajuda à navegação no teclado"
+
+msgid "Keyboard shortcuts"
+msgstr "Atalhos de teclado"
 
 msgid "Light skin tone"
 msgstr "Tom de pele claro"
@@ -245,6 +300,15 @@ msgstr "Carregar mais \"{options}\""
 #. TRANSLATORS: The button is in a loading state
 msgid "Loading …"
 msgstr "A carregar..."
+
+msgid "Loading actions"
+msgstr "A carregar ações"
+
+msgid "Loading profile"
+msgstr "A carregar perfil"
+
+msgid "Local time: {time}"
+msgstr "Hora local: {time}"
 
 #. TRANSLATORS: A color name for RGB(45, 115, 190)
 msgid "Mariner"
@@ -272,13 +336,16 @@ msgid "Month picker overlay"
 msgstr "Janela do seletor de mês"
 
 msgid "More items …"
-msgstr "Mais itens…"
+msgstr "Mais itens …"
 
 msgid "More options"
 msgstr "Mais opções"
 
 msgid "Neutral skin color"
 msgstr "Cor de pele neutra"
+
+msgid "New"
+msgstr "Novo"
 
 msgid "Next"
 msgstr "Seguinte"
@@ -291,6 +358,9 @@ msgstr "Próximo ano"
 
 msgid "Nextcloud blue"
 msgstr "Nextcloud azul"
+
+msgid "No color"
+msgstr "Sem cor"
 
 msgid "No emoji found"
 msgstr "Nenhum emoji encontrado"
@@ -356,6 +426,10 @@ msgstr "A palavra-passe é segura"
 msgid "Pause slideshow"
 msgstr "Pausar diaporama"
 
+#. TRANSLATORS: State of the current upload - it is paused
+msgid "paused"
+msgstr "em pausa"
+
 msgid "People & Body"
 msgstr "Pessoas e Corpo"
 
@@ -364,6 +438,15 @@ msgstr "Selecionar"
 
 msgid "Pick an emoji"
 msgstr "Escolha um emoji"
+
+msgid "Pick file"
+msgstr "Selecionar ficheiro"
+
+msgid "Pick files"
+msgstr "Selecionar ficheiros"
+
+msgid "Pick folder"
+msgstr "Selecionar pasta"
 
 msgid "Please choose a date"
 msgstr "Por favor, escolha uma data"
@@ -376,6 +459,9 @@ msgstr "Mês anterior"
 
 msgid "Previous year"
 msgstr "Ano anterior"
+
+msgid "Profile of {user}"
+msgstr "Perfil de {user}"
 
 msgid "Provider icon"
 msgstr "Ícone do fornecedor"
@@ -405,17 +491,17 @@ msgstr "Gravar alterações"
 msgid "Search"
 msgstr "Pesquisar"
 
+msgid "Search …"
+msgstr "Pesquisar …"
+
 msgid "Search emoji"
 msgstr "Pesquisar emoji"
 
-msgid "Search for timezone"
+msgid "Search for time zone"
 msgstr "Pesquisar fuso horário"
 
 msgid "Search results"
 msgstr "Resultados da pesquisa"
-
-msgid "Search…"
-msgstr "Procurar..."
 
 #. FOR TRANSLATORS: If possible in your language an even shorter version of 'a
 #. few seconds ago'
@@ -456,11 +542,18 @@ msgstr "Selecionar ano"
 msgid "Selected"
 msgstr "Selecionado"
 
+msgid "Send message"
+msgstr "Enviar mensagem"
+
 msgid "Settings"
 msgstr "Definições"
 
 msgid "Settings navigation"
 msgstr "Navegação de configurações"
+
+#. TRANSLATORS: Shift key on keyboard
+msgid "Shift"
+msgstr "Shift"
 
 msgid "Show details"
 msgstr "Ver detalhes"
@@ -483,11 +576,21 @@ msgstr "Smart Picker"
 msgid "Smileys & Emotion"
 msgstr "Sorrisos e Emoções"
 
+#. TRANSLATORS: Space key on keyboard
+msgid "Space"
+msgstr "Barra de espaços"
+
+msgid "Start call"
+msgstr "Iniciar chamada"
+
 msgid "Start slideshow"
 msgstr "Iniciar diaporama"
 
 msgid "Start typing to search"
 msgstr "Comece a digitar para pesquisar"
+
+msgid "Steps"
+msgstr "Passos"
 
 msgid "Submit"
 msgstr "Submeter"
@@ -498,10 +601,14 @@ msgstr "Alternar modo AM/PM"
 msgid "Symbols"
 msgstr "Símbolos"
 
+#. TRANSLATORS: Tab key on keyboard
+msgid "Tab"
+msgstr "Tab"
+
 msgid "Time picker"
 msgstr "Seletor de hora"
 
-msgid "Timezone"
+msgid "Time zone"
 msgstr "Fuso horário"
 
 msgid "Toggle overlay"
@@ -522,8 +629,29 @@ msgstr "Não é possível pesquisar o grupo"
 msgid "Undo changes"
 msgstr "Anular alterações"
 
+msgid "Upload file"
+msgstr "Carregar ficheiro"
+
+msgid "Upload files"
+msgstr "Carregar ficheiros"
+
+msgid "Upload folder"
+msgstr "Carregar pasta"
+
+msgid "Upload from device"
+msgstr "Enviar de dispositivo"
+
+msgid "Upload progress"
+msgstr "Progresso do envio"
+
+msgid "Uploading …"
+msgstr "A carregar …"
+
 msgid "User status: {status}"
 msgstr "Estado do utilizador: {status}"
+
+msgid "View profile"
+msgstr "Ver perfil"
 
 msgid "View team"
 msgstr "Ver equipa"
@@ -535,8 +663,14 @@ msgstr "S"
 msgid "Whiskey"
 msgstr "Whiskey"
 
+msgid "White"
+msgstr "Branco"
+
+msgid "Widget height"
+msgstr "Altura do widget"
+
 msgid "Write a message …"
-msgstr "Escreva uma mensagem..."
+msgstr "Escreva uma mensagem …"
 
 msgid "Year picker"
 msgstr "Seletor de ano"
