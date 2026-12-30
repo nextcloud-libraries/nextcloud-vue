@@ -356,7 +356,10 @@ function stopResize() {
 			v-bind="referenceWidgetLinkProps"
 			rel="noopener noreferrer"
 			class="widget-default">
-			<img v-if="reference.openGraphObject.thumb" class="widget-default--image" :src="reference.openGraphObject.thumb">
+			<div v-if="reference.openGraphObject.thumb" class="widget-default--image">
+				<img class="widget-default--image-backdrop" :src="reference.openGraphObject.thumb" alt="">
+				<img class="widget-default--image-preview" :src="reference.openGraphObject.thumb" alt="">
+			</div>
 			<div class="widget-default--details">
 				<p class="widget-default--name">
 					{{ reference.openGraphObject.name }}
@@ -486,10 +489,31 @@ function stopResize() {
 	}
 
 	&--image {
+		position: relative;
 		width: 40%;
-		background-position: center;
-		background-size: cover;
-		background-repeat: no-repeat;
+		// Keep the image recognizable when there is little text next to it
+		min-height: calc(2 * var(--default-clickable-area));
+		overflow: hidden;
+	}
+
+	// Out of flow, so that a tall image does not set the card height
+	&--image-backdrop,
+	&--image-preview {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	&--image-backdrop {
+		object-fit: cover;
+		filter: blur(16px);
+		// Push the faded edges of the blur out of view
+		transform: scale(1.5);
+	}
+
+	&--image-preview {
+		object-fit: contain;
 	}
 
 	&--name {
