@@ -10,6 +10,7 @@ import { DOCS } from './lib/components.ts'
 import { componentsHotReloadPlugin } from './lib/componentsHotReload.ts'
 import { examplesMarkdownPlugin, examplesVitePlugin } from './lib/examples.ts'
 import { copyReplBundle, replBundlePlugin } from './lib/replBundle.ts'
+import { componentSearchSections } from './lib/search.ts'
 import { serverStylesPlugin, writeServerStyles } from './lib/serverStyles.ts'
 import { componentsSidebar, pagesSidebar } from './lib/sidebar.ts'
 import { defines, libraryAliases, libraryPlugins, scssOptions } from './lib/viteShared.ts'
@@ -57,6 +58,11 @@ export default defineConfig({
 		outline: [2, 3],
 		search: {
 			provider: 'local',
+			options: {
+				miniSearch: {
+					_splitIntoSections: componentSearchSections,
+				},
+			},
 		},
 
 		nav: [
