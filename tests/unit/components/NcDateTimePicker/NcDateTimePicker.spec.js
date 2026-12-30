@@ -202,4 +202,52 @@ describe('NcDateTimePicker.vue', () => {
 			expect(warnHandler.mock.calls.some(([message]) => message.includes('presets'))).toBe(false)
 		})
 	})
+
+	describe('Attributes of the app', () => {
+		it('passes aria-invalid to the input', () => {
+			const wrapper = mount(NcDateTimePicker, { attrs: { 'aria-invalid': 'true' } })
+
+			expect(wrapper.find('input').attributes('aria-invalid')).toBe('true')
+			expect(wrapper.attributes('aria-invalid')).toBeUndefined()
+		})
+
+		it.for([undefined, 'false'])('does not mark the input as invalid for aria-invalid %s', (ariaInvalid) => {
+			const wrapper = mount(NcDateTimePicker, { attrs: { 'aria-invalid': ariaInvalid } })
+
+			expect(wrapper.find('input').attributes('aria-invalid')).toBeUndefined()
+		})
+
+		it.for([
+			['aria-required', 'true'],
+			['required', ''],
+		])('makes the input required for %s', ([name, value]) => {
+			const wrapper = mount(NcDateTimePicker, { attrs: { [name]: value } })
+
+			expect(wrapper.find('input').attributes('required')).toBe('')
+			expect(wrapper.attributes(name)).toBeUndefined()
+		})
+
+		it('does not make the input required by default', () => {
+			const wrapper = mount(NcDateTimePicker)
+
+			expect(wrapper.find('input').attributes('required')).toBeUndefined()
+		})
+
+		it('keeps other attributes on the root element', () => {
+			const wrapper = mount(NcDateTimePicker, { attrs: { class: 'custom-class', 'data-test': 'picker', 'aria-invalid': 'true' } })
+
+			expect(wrapper.classes()).toContain('custom-class')
+			expect(wrapper.classes()).toContain('vue-date-time-picker__wrapper')
+			expect(wrapper.attributes('data-test')).toBe('picker')
+			expect(wrapper.find('input').attributes('data-test')).toBeUndefined()
+		})
+
+		it('updates the attributes when they change', async () => {
+			const wrapper = mount(NcDateTimePicker, { attrs: { 'data-test': 'picker' } })
+
+			await wrapper.setProps({ 'data-test': 'changed', 'aria-invalid': 'true' })
+			expect(wrapper.attributes('data-test')).toBe('changed')
+			expect(wrapper.find('input').attributes('aria-invalid')).toBe('true')
+		})
+	})
 })
