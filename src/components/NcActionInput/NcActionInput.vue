@@ -187,7 +187,6 @@ For the `NcSelect` component, all events will be passed through. Please see the 
 							:modelValue="modelValue"
 							:placeholder="text"
 							:disabled="disabled"
-							:appendToBody="false"
 							:inputClass="{ focusable: isFocusable }"
 							class="action-input__multi"
 							v-bind="$attrs"
