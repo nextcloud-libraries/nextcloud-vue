@@ -9,16 +9,25 @@ import type { Slot } from 'vue'
 import { computed, provide, ref, warn } from 'vue'
 import NcFormBox from '../NcFormBox/NcFormBox.vue'
 import NcFormGroup from '../NcFormGroup/NcFormGroup.vue'
+import { createElementId } from '../../utils/createElementId.ts'
 import { INSIDE_RADIO_GROUP_KEY } from './useNcRadioGroup.ts'
 
 const modelValue = defineModel<string>({ required: false, default: '' })
 
-defineProps<{
+const props = defineProps<{
 	/**
 	 * Label of the radio group (accessible name).
 	 * It can be hidden visually if needed using `hide-label` prop.
 	 */
 	label: string
+
+	/**
+	 * Name of the radio inputs.
+	 * All inputs of the group share this name so browsers treat them as one radio group
+	 * (single tab stop and arrow-key navigation).
+	 * If not set, a unique name is generated automatically.
+	 */
+	name?: string
 
 	/**
 	 * If set the label of the button group will not be shown visually but only for accessibility purposes.
@@ -49,10 +58,12 @@ defineSlots<{
 }>()
 
 const buttonVariant = ref<boolean>()
+const generatedName = createElementId()
 
 provide(INSIDE_RADIO_GROUP_KEY, computed(() => ({
 	register,
 	modelValue: modelValue.value,
+	name: props.name ?? generatedName,
 	onUpdate,
 })))
 
