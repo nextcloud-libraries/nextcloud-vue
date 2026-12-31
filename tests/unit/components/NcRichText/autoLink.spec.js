@@ -122,6 +122,30 @@ describe('autoLink', () => {
 			expect(getRoute(router, '/nextcloud/index.php/apps/test/foo')).toBe(null)
 		})
 
+		it.each([
+			['https://cloud.ltd/', null],
+			['https://cloud.ltd/login', null],
+			['https://cloud.ltd/index.php/login', null],
+			['/settings', null],
+			['/apps/forms-other', null],
+			['/apps/forms-other/abc', null],
+			['https://cloud.ltd/apps/forms', '/'],
+			['https://cloud.ltd/apps/forms/abc', '/abc'],
+			['/apps/forms/abc', '/abc'],
+		])('should only get route for a link inside the router base: %s => %s', (link, expectedRoute) => {
+			getBaseUrl.mockReturnValue('https://cloud.ltd')
+			getRootUrl.mockReturnValue('')
+			const routerForms = createRouter({
+				history: createMemoryHistory('/apps/forms'),
+				routes: [
+					{ path: '/', name: 'root' },
+					{ path: '/:hash', name: 'edit' },
+				],
+			})
+
+			expect(getRoute(routerForms, link)).toBe(expectedRoute)
+		})
+
 		it('should not get route from relative link without a leading slash', async () => {
 			getBaseUrl.mockReturnValue('https://cloud.ltd/')
 			getRootUrl.mockReturnValue('')
