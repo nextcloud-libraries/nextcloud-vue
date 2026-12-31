@@ -686,8 +686,8 @@ export default {
 		},
 
 		/**
-		 * Append the dropdown element to the end of the body
-		 * and size/position it dynamically.
+		 * Append the dropdown outside clipped content and size/position it dynamically.
+		 * Inside a popover, the dropdown stays within the outer popover element.
 		 *
 		 * @see https://vue-select.org/api/props.html#appendtobody
 		 */
@@ -1057,11 +1057,14 @@ export default {
 			return (dropdownMenu, component, { width }) => {
 				dropdownMenu.style.width = width
 
+				// Escape the popover's scrollable area without treating option clicks as outside clicks.
+				component.$el.closest('.v-popper__popper')?.append(dropdownMenu)
+
 				const addClass = {
 					name: 'addClass',
 					fn(/* middlewareArgs */) {
 						// `nc-select__dropdown` scopes our menu styles: the menu is
-						// teleported to <body>, so it cannot be reached by the
+						// mounted outside the select, so it cannot be reached by the
 						// `.nc-select` root scope and would otherwise style every
 						// vue-select dropdown on the page (cross-version conflicts).
 						dropdownMenu.classList.add('vs__dropdown-menu--floating', 'nc-select__dropdown')
@@ -1617,7 +1620,7 @@ export default {
 	}
 }
 
-// Dropdown menu is teleported to <body>, so it can't live under the
+// The dropdown is mounted outside the select, so these styles can't live under the
 // `.nc-select` root scope. The `.nc-select__dropdown` class (added in
 // calculatePosition) scopes it instead, so these styles and CSS variables
 // only affect our menus and never leak to other vue-select instances.
