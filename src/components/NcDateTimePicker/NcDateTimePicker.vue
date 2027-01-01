@@ -845,7 +845,7 @@ const ariaLabels = computed(() => ({
 	prevMonth: t('Previous month'),
 	nextYear: t('Next year'),
 	prevYear: t('Previous year'),
-	weekDay: (day: number) => getDayNames()[day],
+	weekDay: (day: number) => getDayNames()[(day + weekStart) % 7],
 	clearInput: t('Clear value'),
 	calendarIcon: t('Calendar icon'),
 	timePicker: t('Time picker'),

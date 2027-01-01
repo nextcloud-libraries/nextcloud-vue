@@ -6,7 +6,7 @@
 import { setLocale } from '@nextcloud/l10n'
 import { mount } from '@vue/test-utils'
 import VueDatePicker from '@vuepic/vue-datepicker'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import NcDateTimePicker from '../../../../src/components/NcDateTimePicker/NcDateTimePicker.vue'
 import useDateFnsLocale, { resetDateFnsLocaleCache } from '../../../../src/components/NcDateTimePicker/useDateFnsLocale.ts'
@@ -175,6 +175,32 @@ describe('NcDateTimePicker.vue', () => {
 			const wrapper = mount(NcDateTimePicker, { props: { type: 'time', format } })
 
 			expect(wrapper.findComponent(VueDatePicker).props('is24')).toBe(is24)
+		})
+	})
+
+	describe('Weekday names of the calendar', () => {
+		beforeEach(() => {
+			vi.resetModules()
+			setLocale('en_US')
+		})
+
+		afterEach(() => {
+			vi.unstubAllGlobals()
+		})
+
+		it.for([
+			['Sunday', 0, ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']],
+			['Monday', 1, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']],
+			['Saturday', 6, ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']],
+		])('match the visible names if the week starts on %s', async ([, firstDay, names]) => {
+			vi.stubGlobal('firstDay', firstDay)
+			const { default: NcDateTimePicker } = await import('../../../../src/components/NcDateTimePicker/NcDateTimePicker.vue')
+			const wrapper = mount(NcDateTimePicker, { props: { type: 'date', inline: true } })
+			await nextTick()
+
+			const headers = wrapper.findAll('[data-test-id="calendar-header"]')
+			expect(headers.map((header) => header.text().charAt(0))).toEqual(names.map((name) => name.charAt(0)))
+			expect(headers.map((header) => header.attributes('aria-label'))).toEqual(names)
 		})
 	})
 
