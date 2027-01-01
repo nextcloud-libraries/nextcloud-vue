@@ -801,10 +801,19 @@ export default {
 			// do not hide if focus is kept within
 			// On component unmounting Vue 3 resets the template ref to null,
 			// so we can ignore this check
-			if (this.$refs['list-item']?.contains(event.relatedTarget)) {
+			const item = this.$refs['list-item']
+			if (item?.contains(event.relatedTarget)) {
 				return
 			}
-			this.hideActions()
+			// Removing the actions while focus is moving to another element deletes the
+			// focused button between its focusout and the next focusin, so a focus trap
+			// around the list can move focus back to its first element. Hide the actions
+			// once the new element has the focus.
+			setTimeout(() => {
+				if (!item?.contains(document.activeElement)) {
+					this.hideActions()
+				}
+			})
 		},
 
 		/**
